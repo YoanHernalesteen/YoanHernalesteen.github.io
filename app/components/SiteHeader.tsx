@@ -53,18 +53,43 @@ export function SiteHeader() {
 
         {/* Mobile : à droite du nom. Bureau : après la navigation (order-last). */}
         <div className="flex items-center gap-2 md:order-last">
-          {/* La même page dans l'autre langue, nommée dans cette langue. */}
-          {LANGS.filter((other) => other !== lang).map((other) => (
-            <Link
-              key={other}
-              to={pathInLang(pathname, other)}
-              hrefLang={other}
-              lang={other}
-              className="inline-flex min-h-11 items-center rounded-[10px] border border-line-strong bg-surface px-3 text-[15px] font-semibold"
-            >
-              {LANG_NAMES[other]}
-            </Link>
-          ))}
+          {/* FR | EN : la langue de la page est active, l'autre mène à la même
+              page traduite. Le nom complet, masqué, évite qu'un lecteur
+              d'écran épelle le code. */}
+          <div
+            role="group"
+            aria-label={t.header.languages}
+            className="flex rounded-[10px] border border-line-strong bg-surface p-0.5 font-mono text-sm font-semibold"
+          >
+            {LANGS.map((each) => {
+              const label = (
+                <>
+                  {each.toUpperCase()}
+                  <span className="sr-only"> {LANG_NAMES[each]}</span>
+                </>
+              );
+              return each === lang ? (
+                <span
+                  key={each}
+                  lang={each}
+                  aria-current="true"
+                  className="inline-flex min-h-10 items-center rounded-lg bg-ink px-2.5 text-bg"
+                >
+                  {label}
+                </span>
+              ) : (
+                <Link
+                  key={each}
+                  to={pathInLang(pathname, each)}
+                  hrefLang={each}
+                  lang={each}
+                  className="inline-flex min-h-10 items-center rounded-lg px-2.5 text-muted hover:text-ink"
+                >
+                  {label}
+                </Link>
+              );
+            })}
+          </div>
           <ThemeToggle />
           <button
             ref={toggleRef}
