@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 
+import { LANGS } from "~/i18n/types";
+
 import {
   cases,
   featuredCases,
@@ -119,18 +121,27 @@ describe("la liste des études de cas", () => {
 
   it("donne un texte alternatif à chaque visuel", () => {
     for (const c of cases) {
-      if (c.cover) expect(c.cover.alt.fr.trim(), c.slug).not.toBe("");
+      for (const lang of LANGS) {
+        if (c.cover) expect(c.cover.alt[lang].trim(), c.slug).not.toBe("");
+      }
     }
   });
 
-  it("a exactement un fichier MDX français par cas", () => {
+  it("a exactement un fichier MDX par cas, dans chaque langue", () => {
     // Glob paresseux : on lit seulement les noms de fichiers, sans les compiler.
-    const files = Object.keys(import.meta.glob("./cases/fr/*.mdx"));
-    const slugsFromFiles = files.map((path) =>
-      path.replace("./cases/fr/", "").replace(".mdx", ""),
-    );
+    const files = Object.keys(import.meta.glob("./cases/*/*.mdx"));
 
-    expect(slugsFromFiles.sort()).toEqual(cases.map((c) => c.slug).sort());
+    for (const lang of LANGS) {
+      const slugsFromFiles = files
+        .filter((path) => path.startsWith(`./cases/${lang}/`))
+        .map((path) =>
+          path.replace(`./cases/${lang}/`, "").replace(".mdx", ""),
+        );
+
+      expect(slugsFromFiles.sort(), lang).toEqual(
+        cases.map((c) => c.slug).sort(),
+      );
+    }
   });
 });
 

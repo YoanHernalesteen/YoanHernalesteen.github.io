@@ -1,0 +1,86 @@
+import podcastsDesktop from "../../../assets/cases/the-rolistes/podcasts-desktop.webp";
+import mobile from "../../../assets/cases/the-rolistes/mobile.webp";
+import annonceDesktop from "../../../assets/cases/the-rolistes/annonce-desktop.webp";
+
+## The context
+
+The Rolistes is a London-based podcast about tabletop role-playing games, with more than 60 episodes. It is aimed at role-players, beginners and veterans alike. In early 2021, the podcast's host asked me to build the website. I was learning React at the time and considering a career change, so I said yes. This project for a real client became my first React project, and it is what convinced me to become a developer. I have maintained it ever since.
+
+## The problem
+
+“I'm used to publishing on WordPress, but I want a website that reflects the podcast, where listeners can easily find the episodes, without changing the way I publish.”
+
+## The approach
+
+1. **2021, scoping and a first version in React + Bootstrap.** I defined the art direction with the podcast's host, then built the episode list with filters, the embedded player, SEO with React Helmet, the sitemap and the newsletter sign-up. Updates went through a local `.bat` script.
+
+<figure>
+  <img
+    src={podcastsDesktop}
+    alt="The site's Podcasts page: filters by show (All, The Rolistes Podcast, The Rolistes Present, Cafe Rolistes, Film Studies) above a grid of episode thumbnails."
+    loading="lazy"
+  />
+  <figcaption>The episode list, filterable by show.</figcaption>
+</figure>
+
+2. **July 2023, migration to Next.js.** The site moves to a static export, deployed to GitHub Pages by GitHub Actions. Pages are generated at build time, which removes the SEO limits of a client-side rendered React app.
+3. **2025–2026, maintenance.** Upgrade to Node 24, addition of announcements and a shop page.
+
+<figure>
+  <img
+    src={annonceDesktop}
+    alt="An announcement page on the site: the title, the date, the visuals and the text of the announcement, with links on the right to listen to, watch, follow and support the podcast, then recommended and recent episodes."
+    loading="lazy"
+  />
+  <figcaption>
+    An announcement, with its column of links and the recommended episodes.
+  </figcaption>
+</figure>
+
+4. **October–November 2026, a quality overhaul:**
+   - removing Redux and the catch-all route;
+   - adding a 404 page;
+   - cleaning up the XML export to remove sensitive data, and securing links;
+   - lazy loading and lighter images;
+   - generating the RSS feed at build time;
+   - gradual migration to TypeScript;
+   - an SEO component with Open Graph tags;
+   - setting up tests (Vitest + Testing Library) and Prettier in CI;
+   - automatic republishing of scheduled episodes.
+
+<figure>
+  <img
+    src={mobile}
+    alt="3 pages of the site on a phone: the home page with the latest episode, an episode page with its audio player, and the episode list with its filters."
+    loading="lazy"
+  />
+  <figcaption>
+    The site on mobile: the home page, an episode and the episode list.
+  </figcaption>
+</figure>
+
+## Decisions and trade-offs
+
+- **Keeping WordPress as the content source, through its XML export, rather than a headless CMS or content typed directly into the code.** The podcast's host already knew WordPress; forcing a new tool on them would have slowed publishing down. So the site and the RSS feed are generated from the WordPress export at build time. The trade-off: the export has to be cleaned up (removing sensitive data) and resynced with every update.
+- **A static export on GitHub Pages rather than server-side rendering (Vercel or a dedicated server).** Hosting is free and there is no server to maintain. The trade-off: a scheduled episode doesn't appear on its own. I solved this with a scheduled job that runs every hour and only triggers a build if an episode has just gone live.
+- **Removing Redux rather than keeping it.** With static generation, data already arrives through props. Redux added complexity for global state that didn't exist.
+- **Migrating to TypeScript file by file rather than all at once.** Only files changed for another reason move to TypeScript, which limits the risk on a site in production.
+
+## Results
+
+- 5 years of continuous maintenance (January 2021 → November 2026), 251 commits in total.
+- More than 60 episodes published through the site.
+- 71 automated tests across 9 files, all passing.
+- Hosting cost: €0 (GitHub Pages).
+- Publishing of scheduled episodes automated, checked every hour.
+- The site keeps pace with the project: the podcast's host has since launched their own board games. A shop page and the announcement of “Rosebois” are paving the way to feature them on the site.
+
+## What I would do differently
+
+- **Set up tests and TypeScript from the start.** The first tests arrived 5 years after launch. So the overhaul had to fix time zone bugs and broken links after the fact.
+- **Aim for static rendering from the very first version.** The SEO limits and deployment through a local script forced me to migrate in 2023.
+- **Formalise the scoping with the client.** A short written list of needs at the start would have avoided back-and-forth on the art direction and the features.
+
+## Further reading
+
+- [The website](https://rolistespod.com)

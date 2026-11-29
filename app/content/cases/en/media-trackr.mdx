@@ -1,0 +1,76 @@
+import recherche from "../../../assets/cases/media-trackr/recherche.webp";
+import chatbot from "../../../assets/cases/media-trackr/chatbot.webp";
+import ficheProfil from "../../../assets/cases/media-trackr/fiche-profil.webp";
+
+## The context
+
+Final project of the Le Wagon web development bootcamp, built by a team of 3 in 2 weeks, in December 2025. The stack was set: Ruby on Rails and Hotwire. I came up with the original idea and was the tech lead. I kept improving the app on my own after the bootcamp.
+
+## The problem
+
+“I watch films, read books and play video games, but I have to use a different app to track each one, and none of them helps me find what to discover next.”
+
+## The approach
+
+1. **Scoping**: the concept, the user journeys and the data model. _Me._
+2. **Foundations**: setting up the Rails app, the models and the first deployment on Heroku. _Me._
+3. **Lead role**: I reviewed and approved the team's pull requests. _Me._
+4. **Back end and data**: integrating the 3 external APIs, OMDb (films), Open Library (books) and IGDB (games), with handling of missing data (games without a publisher, books without a subject, etc.). _Me._
+5. **Recommendation chatbot**: one conversation per media item, connected to OpenAI with `ruby_llm`, with a prompt specific to each media type and a limited history. _Me._
+6. **Cross-cutting features**: real-time search with Turbo Streams, favourites (“Like” and “To watch”) and the media detail page. _Me._
+7. **The rest of the team**: collections, reviews with star ratings, the profile, statistics and authentication (Devise), as well as the visual identity and the interface (navigation, cards, image upload with Cloudinary).
+8. **After the bootcamp**: reworking how media items are saved to the database, so they are now created at search time, then moving to a responsive version for desktop. _Me, on my own._
+
+<figure>
+  <img
+    src={recherche}
+    alt="4 screens on a phone: the home page, with the tagline “Watch, play, read: collect!” and the “Start your collection” button, then 3 searches: films for “frankenstein”, games for “mario” and books for “murder”. Each result has its cover, its year, a media type icon, 3 icons (collection, favourite, to watch) and a details button."
+    loading="lazy"
+  />
+  <figcaption>
+    The home page, then search, one media type at a time: films, video games and
+    books.
+  </figcaption>
+</figure>
+
+<figure>
+  <img
+    src={chatbot}
+    alt="2 conversations with the chatbot on a phone: under the Home Alone poster, it introduces the film; under the Frankenstein poster, it suggests other monster games, including the Castlevania series."
+    loading="lazy"
+  />
+  <figcaption>
+    The chatbot, focused on one media item: it introduces it or recommends
+    similar titles.
+  </figcaption>
+</figure>
+
+<figure>
+  <img
+    src={ficheProfil}
+    alt="On the left, the page for the book Gone Girl, with its cover and 3 buttons: add to collection, to favourites, to watch. On the right, the profile summary: 10 media collected, 8 to watch, 10 liked, and recent activity."
+    loading="lazy"
+  />
+  <figcaption>A media page and the profile summary.</figcaption>
+</figure>
+
+## Decisions and trade-offs
+
+- **Querying 3 specialised APIs** rather than a single generic source. The data is richer for each media type, but it means handling 3 response formats and frequently missing fields.
+- **A chatbot focused on one specific media item** rather than a general-purpose assistant. The context stays short and the answer relevant, but the recommendations don't yet take the user's whole history into account. The conversation history is also limited to the last 10 messages to keep request sizes under control.
+- **Mobile first, as an installable web app**, rather than a version designed for desktop. That is the main intended use, and the desktop version was postponed until after the demo.
+
+## Results
+
+- An app delivered and presented in 2 weeks, covering 3 media types and integrating 3 external APIs plus OpenAI.
+- The project completed my Le Wagon bootcamp.
+- After the bootcamp, the app kept evolving: media items are saved at search time, and a desktop version now complements the mobile one.
+
+## What I would do differently
+
+- **Design media storage in the database from the start.** At first, we displayed API results directly, and everything had to be restructured in January.
+- **Write automated tests from the start.** The project had none, and many commits in the last week were bug fixes.
+
+## Further reading
+
+- [The live app](https://www.media-trackr.me)

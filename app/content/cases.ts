@@ -56,7 +56,7 @@ export const cases: readonly CaseStudy[] = [
     },
     summary: {
       fr: "Construire une partie des pages publiques de la refonte, la valider auprès de 12 membres seniors, puis relancer les membres avec Customer.io : abandons au paiement passés de 23 % à 15 % avec la refonte et les relances, absences aux ateliers divisées par 2.",
-      en: "Building part of the redesign's public pages, validating it with 12 senior members, then re-engaging members with Customer.io: checkout drop-off down from 23% to 15% with the redesign and the reminders, class no-shows halved.",
+      en: "Building part of the redesign's public pages, validating it with 12 senior members, then re-engaging members with Customer.io: checkout drop-off down from 23% to 15% with the redesign and the reminders, workshop no-shows halved.",
     },
     tracks: ["dev", "produit"],
     year: { fr: "2026", en: "2026" },
@@ -101,7 +101,7 @@ export const cases: readonly CaseStudy[] = [
     slug: "ellii-recommandation-ateliers",
     title: {
       fr: "Ellii : recommander les ateliers à programmer à partir des données",
-      en: "Ellii: recommending which classes to schedule from the data",
+      en: "Ellii: recommending which workshops to schedule from the data",
     },
     summary: {
       fr: "Prévoir, avant de publier une séance, son risque d'annulation et le nombre de participants attendus, pour aider l'équipe à construire le planning : +38 % de réservations sur les premières semaines, hors effet de la refonte.",
@@ -119,7 +119,7 @@ export const cases: readonly CaseStudy[] = [
       src: elliiRecommandationCover,
       alt: {
         fr: "L'onglet Diagnostic de l'outil : pour chaque atelier, le risque d'annulation, les inscrits et présents attendus, le rythme récent et la tendance.",
-        en: "The tool's Diagnostic tab: for each class, the cancellation risk, expected sign-ups and attendees, recent pace and trend.",
+        en: "The tool's Diagnostic tab: for each workshop, the cancellation risk, expected sign-ups and attendees, recent pace and trend.",
       },
     },
     brief: {

@@ -1,0 +1,92 @@
+import planning from "../../../assets/cases/jpp-speedrun/planning-jpp-2026.webp";
+import jppLive from "../../../assets/cases/jpp-speedrun/jpp-live.webp";
+import restreamLive from "../../../assets/cases/jpp-speedrun/restream-bbg-live.webp";
+import playlist from "../../../assets/cases/jpp-speedrun/playlist-youtube.webp";
+import { SocialLink } from "../../../components/SocialLink";
+
+export const youtube = "https://www.youtube.com/@JPP_Speedrun";
+export const twitch = "https://www.twitch.tv/jpp_speedrun";
+
+## The context
+
+JPP Speedrun is a French-speaking speedrun event I co-founded in 2026. In 2026, we ran 2 events: a live marathon with French-speaking runners, and the French restream of the BigBadGame-a-thon, broadcast over 2 weekends.
+
+The English-speaking speedrun scene makes plenty of room for games considered funny or bad, with Games Done Quick's “Awful” and “Silly” blocks, or the BigBadGame-a-thon. The French-speaking community, on the other hand, leaves very little room for them. That is where JPP came from: giving a stage to unloved and offbeat games. I set up the event with 4 other people.
+
+## The problem
+
+Like any new event, JPP was starting from scratch. Everything had to be put in place: the art direction, communication, the accounts and their security, a community, planning the first event, and a solid technical setup for the restream.
+
+## The approach
+
+In creating JPP, we had to set up an event, but also a community with its own identity: a name and an art direction. For a large part of the team, it was the first time they had helped organise an event of this kind. The work was organised around 4 workstreams:
+
+1. **Schedule**: choosing the runs and building the schedule.
+2. **Coordinate**: sharing out roles within the team.
+3. **Supervise the tech**: the live broadcast.
+4. **Run the live show**: the unexpected and the decisions made on the spot.
+
+For my part, I set up the broadcast processes and the submission forms, acted as the link with the restreams, and took part with the whole team in reviewing submissions and building the schedule.
+
+<figure>
+  <img
+    src={planning}
+    alt="The schedule of the JPP marathon on Saturday 28 March 2026: 28 runs from 10:00 to 22:50, each with its time, game, category and runner."
+    loading="lazy"
+  />
+  <figcaption>The schedule of the first marathon, on 28 March 2026.</figcaption>
+</figure>
+
+<figure>
+  <img
+    src={jppLive}
+    alt="A live run on JPP's channel: the game in the centre, the runner's camera, their name, the commentator, the timer, the estimate and the next run."
+    loading="lazy"
+  />
+  <figcaption>A live run during the marathon.</figcaption>
+</figure>
+
+## Decisions and trade-offs
+
+- **CryptPad for submissions, rather than Oengus or Google Forms.** Oengus is the most widely used tool in the community. CryptPad gave us more control over our forms, our data and our files. It also meant we didn't reveal ahead of the event which games might feature, and it didn't require creating an account to send a submission.
+- **Reusing the BBG's restream setup, rather than starting from scratch.** We knew several tools from taking part in other events. We contacted a member of the BBG team to reuse the foundations of their tools, then added our own improvements. Our participants found it very easy to use, and this collaboration created a strong bond between the JPP and BBG teams.
+
+<figure>
+  <img
+    src={restreamLive}
+    alt="The French restream of the BigBadGame-a-thon on JPP's channel: the current run, the runner's camera, the timer, the game details and the commentators."
+    loading="lazy"
+  />
+  <figcaption>
+    The French restream of the BigBadGame-a-thon, in September 2026.
+  </figcaption>
+</figure>
+
+## Results
+
+- **More than 70 submissions** for the first event, 29 hours of runs in total.
+- **28 runs broadcast back to back over more than 13 hours.**
+- **100 viewers on average** across the whole event.
+- **No critical technical issue**: no stream cut, no interruption.
+- Several people took up this kind of run, then submitted runs to international events.
+- The event led the JPP community to restream the BBG in French.
+- Our feedback form praised the quality of the event, the technical simplicity and the art direction. The only weak point raised: the transitions between runs were not quite clear enough for the commentators.
+
+<figure>
+  <img
+    src={playlist}
+    alt="The JPP 2026 YouTube playlist: each run published as a video, with its thumbnail in the event's colours."
+    loading="lazy"
+  />
+  <figcaption>Each run is then published on YouTube.</figcaption>
+</figure>
+
+## What I would do differently
+
+- **Test our tools more before the event.** CryptPad, which we used for submissions, had access problems. We should have tested it more thoroughly.
+- **Check the runners' connections.** For the first event, we didn't ask participants about their connection quality, which degraded some broadcasts.
+
+## Further reading
+
+- <SocialLink href={youtube}>The YouTube channel</SocialLink>
+- <SocialLink href={twitch}>The Twitch channel</SocialLink>

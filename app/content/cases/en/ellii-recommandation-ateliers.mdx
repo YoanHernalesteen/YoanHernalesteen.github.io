@@ -1,0 +1,122 @@
+import suggestions from "../../../assets/cases/ellii-recommandation-ateliers/suggestions.webp";
+import publicTab from "../../../assets/cases/ellii-recommandation-ateliers/public.webp";
+import simulation from "../../../assets/cases/ellii-recommandation-ateliers/simulation.webp";
+import reglages from "../../../assets/cases/ellii-recommandation-ateliers/reglages.webp";
+import fiabilite from "../../../assets/cases/ellii-recommandation-ateliers/fiabilite.webp";
+
+{/* Confidentialité : aucun nom ni classement d'animateurs ; chiffres de revenus en pourcentage, avec l'accord d'Ellii. */}
+{/* Captures de l'admin publiées avec l'accord d'Ellii : prénoms des animateurs et montants en euros floutés. */}
+
+## The context
+
+Ellii sells online workshops to seniors: yoga, languages, singing, gentle exercise… Members buy _elliixirs_, a virtual currency, then spend them to book a session. A session only goes ahead if it reaches a minimum number of bookings, 3 or 4 depending on the workshop; otherwise, it is cancelled. Scheduling was done by intuition, based on the slots instructors proposed. I led this project during my assignment.
+
+## The problem
+
+Over the previous 12 months, a large share of sessions had been cancelled, and far more still for workshops that need at least 4 sign-ups. Every cancellation costs everyone: the senior who had booked is disappointed, the instructor loses their session, the team loses time. So the question was: before publishing a session, can we predict its chances of being cancelled and its expected attendance? And use that to build a better schedule?
+
+## The approach
+
+In short: for each session, the tool estimates its chances of being cancelled and its expected attendance, based on what happened with similar sessions.
+
+1. **Explore the data.** I worked on an anonymised production dump, in an analysis repository separate from the app, without ever committing personal data. Before June 2026, cancellations had no reason attached. I rebuilt those reasons from the audit history, without touching production. Among the cancellations with no reason:
+   - most concerned sessions that had never been published;
+   - a notable share had been decided by an admin;
+   - only a minority were due to a lack of sign-ups.
+
+2. **Model.** The starting point is the fill rate of each instructor × workshop pair. When a pair has little history, the rate borrows from the history of the workshop, then of its category, then from the overall average. It is then recalibrated on the last 8 weeks and adjusted for 2 factors: nearby sessions aimed at the same audience, and the time between publication and the session. Finally, the rate is turned into a cancellation risk and an expected margin.
+
+3. **Validate.** I tested the model on 3 past periods it had not seen (backtesting), comparing its predictions with what actually happened. Once the model was ported into the app, I checked that the Rails code gave exactly the same figures as the prototype.
+
+4. **Propose.** I built a schedule for November 2026 from the model. The ranking relies on the cancellation risk and the expected attendance, not on the margin: attendance carries the most weight when partner contracts come up for renewal. I also set up a review of the slots proposed by instructors.
+
+<figure>
+  <img
+    src={suggestions}
+    alt="The Suggestions tab: counters (proposals to approve, sessions to promote, to cancel early, to add, workshops to scale back), the verdict on instructors' proposals, the sessions to promote with their chances of reaching the minimum, and the sessions to add week by week with their cancellation risk."
+    loading="lazy"
+  />
+  <figcaption>
+    The Suggestions tab. Instructors' first names are blurred.
+  </figcaption>
+</figure>
+
+<figure>
+  <img
+    src={publicTab}
+    alt="The Audience tab: for each activity, sessions per week, fill rate, share of full sessions, share of new members, their return rate, and advice on frequency."
+    loading="lazy"
+  />
+  <figcaption>
+    The Audience tab (Public): should an activity get an extra session?
+  </figcaption>
+</figure>
+
+5. **Integrate.** I split the work into 4 tickets and 4 pull requests (Rails, Minitest, Turbo/Stimulus). The result is an admin-only area with Diagnostic, Suggestions, Reliability and Simulation tabs, and editable settings. A nightly job recalculates the forecasts.
+
+<figure>
+  <img
+    src={simulation}
+    alt="The Simulation tab: a calendar of the number of sessions scheduled per day, the choice of a workshop and a time, then the cancellation risk, expected sign-ups and attendees, and the breakdown of the calculation."
+    loading="lazy"
+  />
+  <figcaption>
+    The Simulation tab: testing a session before creating it. First names and
+    amounts are blurred.
+  </figcaption>
+</figure>
+
+6. **Measure.** Each forecast is recorded at the moment of publication. The Reliability tab (Fiabilité) continuously compares it with what actually happened.
+
+## Decisions and trade-offs
+
+- **A tool the team can adjust, without being able to break the model.** The option set aside: hard-coding everything, so that every rule change goes through a developer. Conversely, making everything editable would have made it possible to break a validated model without realising it. So I split the settings in two:
+  - business rules can be changed by an admin, within fixed limits, with the recommended value shown alongside. You can see who made each change and when, and go back to the recommendation in one click;
+  - the model parameters, validated by the backtest, stay locked: they are only displayed.
+
+<figure>
+  <img
+    src={reglages}
+    alt="The Settings tab: each business rule with its description, the recommended value, the editable current value and a Save button."
+    loading="lazy"
+  />
+  <figcaption>
+    The editable settings (Réglages), with the recommended value alongside.
+    Amounts are blurred.
+  </figcaption>
+</figure>
+
+- **Supporting decisions rather than automating them.** The option set aside: letting the algorithm publish or cancel sessions by itself. Instead, the tool makes proposals and gives its reasons: promote a session, cancel it early, add some or remove some.
+  - Instructors' proposals get a verdict (Reliable, Watch, Risky, Blocked), with a reason and another possible day.
+  - An admin can exclude an instructor × workshop pair from the forecasts. They have to say why, and the tool keeps a record of who did it and when.
+
+  The reason: the team knows things the data doesn't, such as an instructor on holiday or a partner to keep happy.
+
+- **A tool that measures its own reliability.** The option set aside: validating the model once at delivery, then trusting it. Instead, each forecast is frozen at the moment of publication and continuously compared with the actual outcome. The reason: the audience and the offer change over time. If the model degrades, the team must see it before making bad decisions.
+
+<figure>
+  <img
+    src={fiabilite}
+    alt="The Reliability tab: across 214 sessions, predicted cancellations and unprofitable sessions compared with actual ones, and the quality of detection."
+    loading="lazy"
+  />
+  <figcaption>
+    The Reliability tab: forecasts compared with what happened. Amounts are
+    blurred.
+  </figcaption>
+</figure>
+
+## Results
+
+- The model was validated on the 3 test periods it had not seen, the last 2 running from July to mid-November 2026: its cancellation forecasts stayed close to reality, with an AUC of 0.80 then 0.81.
+
+  An AUC of 0.8 means that, in 80% of cases, the model rates a session that will be cancelled as riskier than a session that will go ahead.
+
+- The analysis brought out a publication rule: publish 3 to 4 weeks before the session, never less than 2.
+- **+38% bookings: the trend over the first weeks of November 2026.** The tool was deployed before 1 November, and the November schedule was built from its proposals. The comparison is with the same period a year earlier, once the estimated effect of the redesign is removed.
+- I delivered 4 pull requests and opened 5 follow-up tickets. One of them fixes an oversight spotted along the way: on publication, the daily session limits were not checked again.
+
+## What I would do differently
+
+- **Put the analysis under Git from day one.** My first scripts lived in a temporary folder, which was wiped 3 times. I lost time rebuilding them.
+- **Secure the reference data early.** Mid-project, new dumps stopped including the audit history. I had to keep an old dump aside to keep the figures comparable.

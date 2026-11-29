@@ -1,0 +1,69 @@
+import optionsEscalade from "../../../assets/cases/dont-nod-jusant-accessibilite/options-escalade.webp";
+import videoControles from "../../../assets/cases/dont-nod-jusant-accessibilite/video-controles.webp";
+import { YouTubeVideo } from "../../../components/YouTubeVideo";
+
+{/* Uniquement des éléments publics : le jeu sorti, ses menus, la presse. Pas de documents internes. */}
+
+## The context
+
+Jusant is a contemplative climbing game released by Don't Nod in 2023, built with Unreal Engine 5. Alongside level design, I designed the control-related accessibility options, as well as the keyboard and mouse controls. The project lasted 3 years; the accessibility work, around 6 months.
+
+## The problem
+
+To climb, players had to keep alternating between the 2 triggers, one per hand, and hold them down. The stamina system added to the difficulty: players had to manage their effort so as not to lose their grip.
+
+These difficulties emerged during user testing. With the default controls, some players ended up with cramps, and the game was impossible for people with motor disabilities.
+
+## The approach
+
+Following feedback about how hard the controls were for some players, we wanted to offer an alternative, so that the experience would be inclusive.
+
+Simplifying the controller controls followed an iterative cycle of proposals, prototypes and tests, within the team's agile organisation. The keyboard and mouse controls also went through many proposals before reaching their final version.
+
+## Decisions and trade-offs
+
+**Keeping the default controls, and adding options.** The original controls convey the intensity of climbing: alternating and holding the triggers makes you feel the effort of every hold. Rather than simplifying them for everyone, at the risk of losing that feeling, we kept these controls as the default and offered options. The game stays true to its intent, and opens up to more kinds of players.
+
+## Results
+
+A few weeks after release, an update added accessibility options for climbing. I designed the ones related to the controls:
+
+- **Climbing Mode “Simplified”**: no more need to hold buttons to climb, jump or use the piton.
+- **Jump Assistance**: holds are grabbed automatically during a jump.
+- **Invert Hold and Release**: swaps the buttons for grabbing and letting go.
+- **Rappel Mode**: no more need to hold actions to go up or down the rope.
+- **Interaction Mode**: a short press on both triggers is enough to interact.
+
+The game also lets players turn off stamina (the **Stamina** option).
+
+<figure>
+  <img
+    src={optionsEscalade}
+    alt="Jusant's accessibility menu: Climbing Mode set to Simplified, Jump Assistance turned on, and the Invert Hold and Release, Rappel Mode, Stamina and Interaction Mode options."
+    loading="lazy"
+  />
+  <figcaption>The game's climbing options. © Don't Nod</figcaption>
+</figure>
+
+Once they were released, usage data showed that these options were widely used. Players thanked us for the game's accessibility, and the simplified controls option was mentioned in several articles. GameAccess, the video game accessibility resource from the UK organisation SpecialEffect, details these options in a guide dedicated to the game.
+
+<figure>
+  <YouTubeVideo
+    id="fWhkmTl9tCk"
+    title="Jusant: default controls compared with the accessibility options"
+    thumbnail={videoControles}
+  />
+  <figcaption>
+    The default controls and the accessibility options, side by side. Video ©
+    SpecialEffect, loaded from YouTube on click.
+  </figcaption>
+</figure>
+
+## What I would do differently
+
+- **Tackle accessibility from the start.** I wish the topic had been addressed earlier, so that these options were available at the game's launch, not several weeks later. They would probably also have made the QA team's work easier.
+- **Allow every control to be remapped.** Ideally, the game would have let players change all of the controls.
+
+## Further reading
+
+- [Jusant: gameplay accessibility options](https://gameaccess.info/jusant-gameplay-accessibility-options/), a guide by GameAccess (SpecialEffect)

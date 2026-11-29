@@ -1,0 +1,113 @@
+import indexDesktop from "../../../assets/cases/ellii-refonte-tests-seniors/index-desktop.webp";
+import activiteDesktop from "../../../assets/cases/ellii-refonte-tests-seniors/activite-desktop.webp";
+import mobile from "../../../assets/cases/ellii-refonte-tests-seniors/mobile.webp";
+
+## The context
+
+Ellii sells online workshops to seniors: yoga, singing, drawing, languages, gentle exercise… Members buy _elliixirs_, a virtual currency, then spend them to book a session. Many of them are not comfortable with digital tools.
+
+In 2026, Ellii launched a full redesign of its website and app. Sign-up, workshop booking, the profile and referrals were all reworked in depth. I joined the team in April as a full-stack developer. I built part of the redesign's public pages, then organised and ran its validation with members.
+
+## The problem
+
+Members found the old site efficient but dull: “not sexy but efficient”, “not playful enough”. The redesign had to make it warmer and easier to read, and to highlight secondary features such as referrals, the equipment needed for a workshop or the replays. It also had to present the offer better to each audience: seniors, their families, care homes and referrers.
+
+But those same members already found the old site easy to use. The risk was real: a better-looking site could upset their habits and drive loyal members away. What seems obvious to a product team is not obvious to a 75-year-old. Before rolling the redesign out, we needed to watch real members use it.
+
+## The approach
+
+1. **Build.** Between June and August 2026, I built part of the redesign's public pages: the home page, the partner pages, the FAQ and the navigation.
+
+   It all relies on reusable components, with particular attention to accessibility and performance, and it is covered by RSpec tests.
+
+2. **Prepare.** I wrote the protocol and an observation grid shared by every session:
+   - the participant first rates the old site, on its visual design and ease of use;
+   - they then explore the new site freely, thinking aloud, and are only guided if they get stuck;
+   - they complete 7 concrete tasks: find a workshop, sign up for it, find their elliixir balance, top up their account, search for a workshop by date, find their past and upcoming workshops, refer a friend;
+   - finally, they rate the new site and answer open questions.
+
+3. **Observe.** I ran the tests with 12 members between late July and early September 2026, remotely and with screen sharing. Most used a small laptop or a tablet. Profiles ranged from occasional members to members who book several times a week. Sessions lasted up to 1 hour 30.
+
+<figure>
+  <img
+    src={indexDesktop}
+    alt="The 2 index pages of the new site: on the left, activities as cards, filterable by category; on the right, sessions sorted by day, with the time, the instructor and a sign-up button."
+    loading="lazy"
+  />
+  <figcaption>
+    The index pages, at the heart of the tests: finding a workshop by activity
+    or by date.
+  </figcaption>
+</figure>
+
+<figure>
+  <img
+    src={activiteDesktop}
+    alt="An activity page, here yoga: the next session, the participants' rating, an introduction video, the description, reviews and upcoming workshops."
+    loading="lazy"
+  />
+  <figcaption>
+    An activity in detail: description, reviews and upcoming workshops on a
+    single page.
+  </figcaption>
+</figure>
+
+4. **Synthesise.** I wrote up the findings and ranked the pain points by frequency and severity: does the task fail, or is it a minor annoyance? Beyond the screens themselves, the tests showed how these seniors use the web:
+   - **Remembering things is hard.** They struggle to remember where a piece of information sits from one screen to the next, and don't always know whether they are logged in.
+   - **Web conventions are not second nature.** They don't know the logo leads back to the home page and look for a “Home” link. They mistake an explanatory block for a button.
+   - **They prefer scrolling to tabs.** They want to see everything at once, especially on a small screen.
+
+   The most frequent pain points:
+   - referrals, poorly understood and sometimes even ignored;
+   - topping up and the elliixir balance: the “Treat yourself” button (“Se faire plaisir”) was unclear, and the balance was impossible to find on a small screen;
+   - confusion between “My history” and “My activities”.
+
+<figure>
+  <img
+    src={mobile}
+    alt="2 pages of the new site on a phone: on the left, sessions by date, with a drop-down list, a search and session cards showing the time and a Sign up button; on the right, the yoga description and participants' reviews."
+    loading="lazy"
+  />
+  <figcaption>
+    On a phone: sessions by date and an activity in detail. Choosing between
+    activity and date goes through a drop-down list.
+  </figcaption>
+</figure>
+
+5. **Prioritise and fix.** I tackled what stopped people from completing a task first, before matters of taste. From August, the team shipped:
+   - a rebuilt and reworded referral page;
+   - the elliixir balance in the profile menu;
+   - “My history” renamed;
+   - a reworked “How it works” block;
+   - breadcrumbs to help people find their way;
+   - bug fixes.
+
+6. **Measure.** With the launch in early September 2026, we set up a tracking plan in PostHog: sign-up, payment and referrals. I also compared existing members' bookings between the start of the 2025 and 2026 seasons, over the same period and for comparable member profiles. The September 2025 acquisition campaign is excluded from the calculation.
+
+7. **Re-engage members.** A clearer site is not enough if members forget to come. Before the redesign, then during and after its launch, I designed and iterated on automated campaigns in Customer.io:
+   - a reminder before each booked workshop;
+   - an onboarding journey for new members;
+   - announcements of new workshops, based on the activities members have favourited;
+   - re-engagement of inactive members at D+1, D+7 and D+30;
+   - a reminder before elliixirs expire;
+   - a message after each workshop, inviting members to leave a review and suggesting other workshops.
+
+## Decisions and trade-offs
+
+- **Testing current members, having them rate the old site and then the new one.** The option set aside: testing visitors discovering Ellii for the first time. The reason: the main risk was losing regular members. Because the same people rated both versions, we were really measuring the effect of the redesign.
+- **A semi-guided journey, followed by specific tasks.** The option set aside: a fully free or a fully scripted test. The reason: the free part reveals spontaneous reflexes, such as looking for “Home” instead of clicking the logo. The tasks, for their part, give a success rate that can be compared from one participant to the next.
+- **Fixing what blocks before what displeases.** The option set aside: handling feedback in the order it came in, or following the most insistent requests. The reason: a colour people disliked stopped no one from moving forward, whereas referrals caused problems for more than half of the participants. Individual requests, such as sorting workshops by instructor, were logged for later.
+
+## Results
+
+- **Visual design: the average score rose from 3.8 to 4.7 out of 5** across the 12 participants. 2 out of 3 participants rated the new site higher than the old one, and none rated it lower.
+- **Ease of use held steady.** The redesign did not throw regular members off, which was the main risk.
+- **Referrals, the weak spot revealed by the tests.** Fewer than half of the participants completed it without help, and a third did not manage it at all. Its page was rebuilt as a priority.
+- **Existing members' bookings: a significant rise at the start of the season,** much stronger than a year earlier, over the same period and for comparable member profiles. This rise measures the effect of the redesign as a whole: integrated payment and gift cards arrived at the same time.
+- **Payment: checkout drop-off down from 23% to 15%** after the launch. This gain comes from the redesign and the Customer.io reminders.
+- **Workshop no-shows halved** compared with the same period a year earlier, thanks to the Customer.io reminders.
+
+## What I would do differently
+
+- **Shorter sessions.** One session stopped after 1 hour 30, before the last tasks, and others could not cover them all. I would cut back the free exploration and put the riskiest tasks first.
+- **Have a plan B for remote testing, and include newcomers.** Screen sharing failed with an old computer or a poor connection. A video call from the phone or an in-person session should be planned. And since I only tested members, a senior's very first visit still needs to be validated.

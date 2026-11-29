@@ -4,7 +4,7 @@
 // prérendre les pages anglaises (un test vérifie qu'aucune étude ne manque).
 export const translatedCaseSlugs: Record<string, { en: string }> = {
   "ellii-refonte-tests-seniors": { en: "ellii-redesign-senior-testing" },
-  "ellii-recommandation-ateliers": { en: "ellii-class-recommendations" },
+  "ellii-recommandation-ateliers": { en: "ellii-workshop-recommendations" },
   "ubisoft-mighty-quest": { en: "ubisoft-mighty-quest" },
   "gameloft-multi-studios": { en: "gameloft-multi-studio" },
   "dont-nod-jusant-accessibilite": { en: "dont-nod-jusant-accessibility" },

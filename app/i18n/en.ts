@@ -74,7 +74,7 @@ export const en = {
     metaTitle: "Developer profile",
     eyebrow: "On the code side",
     title: "I code in Ruby on Rails, with 16 years of product culture.",
-    lede: "At Ellii, from April to November 2026, I built front-end and back-end features for the full redesign of an online class platform for seniors, tested with RSpec. I've been using React and Next.js on personal projects since 2021, and I'm learning TypeScript with this site.",
+    lede: "At Ellii, from April to November 2026, I built front-end and back-end features for the full redesign of an online workshop platform for seniors, tested with RSpec. I've been using React and Next.js on personal projects since 2021, and I'm learning TypeScript with this site.",
     cvCta: "Download my CV (in French)",
     githubCta: "See my GitHub",
     stackEyebrow: "My stack",
