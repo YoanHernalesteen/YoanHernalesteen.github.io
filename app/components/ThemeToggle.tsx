@@ -1,4 +1,3 @@
-import type { IconDefinition } from "@fortawesome/fontawesome-svg-core";
 import { faMoon, faSun } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useSyncExternalStore } from "react";
@@ -10,15 +9,7 @@ import {
   setTheme,
   subscribeTheme,
   toggleTheme,
-  type ThemeChoice,
 } from "~/theme";
-
-// Icônes décoratives : le nom et l'état du bouton portent l'information.
-// On montre le thème affiché : soleil en clair, lune en sombre.
-const icons: Record<ThemeChoice, IconDefinition> = {
-  light: faSun,
-  dark: faMoon,
-};
 
 export function ThemeToggle() {
   const { t } = useI18n();
@@ -37,11 +28,16 @@ export function ThemeToggle() {
       onClick={() => setTheme(toggleTheme(theme))}
       className="inline-flex size-11 items-center justify-center rounded-[10px] border border-line-strong bg-surface text-ink"
     >
-      <FontAwesomeIcon
-        icon={icons[theme]}
-        aria-hidden="true"
-        className="text-lg"
-      />
+      {/* Icônes décoratives : le nom et l'état du bouton portent
+          l'information. Soleil en clair, lune en sombre. Le CSS choisit
+          l'icône (variante dark:) : la page prérendue ne connaît pas le
+          thème du visiteur, et l'icône ne doit pas changer au chargement. */}
+      <span className="dark:hidden">
+        <FontAwesomeIcon icon={faSun} aria-hidden="true" className="text-lg" />
+      </span>
+      <span className="hidden dark:inline">
+        <FontAwesomeIcon icon={faMoon} aria-hidden="true" className="text-lg" />
+      </span>
     </button>
   );
 }

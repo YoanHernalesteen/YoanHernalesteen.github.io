@@ -40,6 +40,23 @@
   --color-night-line: light-dark(#2e3138, #23262d);
 }
 
+/*
+ * Variante dark: pour le thème sombre affiché, choisi avec le bouton ou, sans
+ * choix, venu de la préférence du système. Elle suit les mêmes règles que
+ * color-scheme ci-dessous : le bon état s'affiche dès le premier rendu, avant
+ * que JavaScript ne lise le choix enregistré.
+ */
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme]) *) {
+      @slot;
+    }
+  }
+}
+
 @layer base {
   :root {
     color-scheme: light dark;
