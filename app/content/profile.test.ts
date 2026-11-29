@@ -9,6 +9,7 @@ import {
   testimonialsFor,
   testimonialsForCase,
 } from "./testimonials";
+import { LANGS } from "~/i18n/types";
 
 describe("le parcours", () => {
   it("est trié du plus récent au plus ancien", () => {
@@ -30,14 +31,14 @@ describe("les jeux livrés", () => {
     expect(linked.length).toBeGreaterThan(0);
 
     for (const game of linked) {
-      expect(getCase(game.caseSlug ?? ""), game.title).toBeDefined();
+      expect(getCase(game.caseSlug ?? ""), game.title.fr).toBeDefined();
     }
   });
 
   it("ont un titre, une ligne d'informations et un rôle", () => {
     expect(games.length).toBeGreaterThan(0);
     for (const game of games) {
-      expect(game.title.trim()).not.toBe("");
+      expect(game.title.fr.trim()).not.toBe("");
       expect(game.meta.fr.trim()).not.toBe("");
       expect(game.role.fr.trim()).not.toBe("");
     }
@@ -46,8 +47,8 @@ describe("les jeux livrés", () => {
   it("donnent à chaque visuel un texte alternatif et un copyright", () => {
     for (const game of games) {
       if (!game.image) continue;
-      expect(game.image.alt.fr.trim(), game.title).not.toBe("");
-      expect(game.image.credit, game.title).toMatch(/^© /);
+      expect(game.image.alt.fr.trim(), game.title.fr).not.toBe("");
+      expect(game.image.credit, game.title.fr).toMatch(/^© /);
     }
   });
 
@@ -58,11 +59,11 @@ describe("les jeux livrés", () => {
   });
 
   it("ne modifient pas la liste d'origine en la triant", () => {
-    const before = games.map((game) => game.title);
+    const before = games.map((game) => game.title.fr);
 
     gamesNewestFirst(games);
 
-    expect(games.map((game) => game.title)).toEqual(before);
+    expect(games.map((game) => game.title.fr)).toEqual(before);
   });
 });
 
@@ -115,9 +116,8 @@ describe("les recommandations", () => {
       "role",
       "logo",
       "relation",
+      "language",
       "paragraphs",
-      "translatedFrom",
-      "original",
       "highlights",
       "caseHighlights",
     ];
@@ -129,23 +129,17 @@ describe("les recommandations", () => {
     }
   });
 
-  it("mettent en avant des phrases tirées mot pour mot du texte complet", () => {
+  it("mettent en avant des phrases tirées mot pour mot du texte complet, dans chaque langue", () => {
     for (const testimonial of testimonials) {
-      const fullText = testimonial.paragraphs.fr.join(" ");
+      for (const lang of LANGS) {
+        const fullText = testimonial.paragraphs[lang].join(" ");
 
-      for (const highlight of [
-        ...Object.values(testimonial.highlights),
-        ...Object.values(testimonial.caseHighlights ?? {}),
-      ]) {
-        expect(fullText).toContain(highlight.fr);
-      }
-    }
-  });
-
-  it("gardent l'original quand elles sont traduites", () => {
-    for (const testimonial of testimonials) {
-      if (testimonial.original) {
-        expect(testimonial.translatedFrom).toBeDefined();
+        for (const highlight of [
+          ...Object.values(testimonial.highlights),
+          ...Object.values(testimonial.caseHighlights ?? {}),
+        ]) {
+          expect(fullText, lang).toContain(highlight[lang]);
+        }
       }
     }
   });

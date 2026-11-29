@@ -28,7 +28,7 @@ export function meta({ location }: Route.MetaArgs): Route.MetaDescriptors {
     ...pageMeta({
       title,
       description: t.home.metaDescription,
-      path: "/",
+      path: pagePath(lang, "home"),
       lang,
     }),
     personJsonLd(),
@@ -200,14 +200,14 @@ export default function Home() {
         <div className="mt-8 grid gap-6 md:grid-cols-3">
           {speedrunActivities.map((activity) => (
             <article
-              key={activity.name}
+              key={activity.name.fr}
               className="flex flex-col gap-3 rounded-xl border border-line bg-surface p-6"
             >
               {/* Même disposition que le parcours : titre à gauche, logo
                   décoratif en haut à droite. */}
               <div className="flex items-start justify-between gap-3">
                 <h3 className="font-display text-xl font-bold">
-                  {activity.name}
+                  {activity.name[lang]}
                 </h3>
                 {activity.logo && (
                   <img

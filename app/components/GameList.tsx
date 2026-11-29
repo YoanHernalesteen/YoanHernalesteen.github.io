@@ -15,7 +15,7 @@ export function GameList({ games }: Props) {
     <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {games.map((game) => (
         <li
-          key={game.title}
+          key={game.title.fr}
           className="flex flex-col rounded-xl border border-line bg-surface p-5"
         >
           {game.image && (
@@ -32,7 +32,7 @@ export function GameList({ games }: Props) {
               </figcaption>
             </figure>
           )}
-          <h3 className="text-[17px] font-semibold">{game.title}</h3>
+          <h3 className="text-[17px] font-semibold">{game.title[lang]}</h3>
           <p className="mt-1 font-mono text-xs text-subtle">
             {game.meta[lang]}
           </p>
@@ -48,7 +48,7 @@ export function GameList({ games }: Props) {
               className="mt-auto pt-3 text-[15px] font-semibold underline-offset-4 hover:underline"
             >
               {t.cases.readCase}
-              <span className="sr-only">{` : ${game.title}`}</span>
+              <span className="sr-only">{` : ${game.title[lang]}`}</span>
             </Link>
           )}
         </li>

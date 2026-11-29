@@ -6,7 +6,7 @@ import type { CareerKind } from "~/content/profile";
 // Langues du site, la langue par défaut en premier. Ajouter "en" ici
 // obligera TypeScript à réclamer la traduction partout où un texte est
 // typé `Localized<…>`.
-export const LANGS = ["fr"] as const;
+export const LANGS = ["fr", "en"] as const;
 export type Lang = (typeof LANGS)[number];
 
 // Un texte disponible dans chaque langue du site.
@@ -45,6 +45,17 @@ export interface Dictionary {
     legal: string;
     builtWith: string;
     sourceCode: string;
+  };
+  legal: {
+    metaDescription: (name: string) => string;
+    publisherTitle: string;
+    publisher: string;
+    contact: string;
+    hostTitle: string;
+    host: string;
+    dataTitle: string;
+    data: string;
+    youtube: string;
   };
   home: {
     metaTitle: string;
@@ -121,7 +132,9 @@ export interface Dictionary {
   testimonial: {
     readFull: string;
     hideFull: string;
-    translatedFrom: string;
+    // Mention sous une recommandation lue dans une autre langue que celle
+    // de son auteur, indexée par la langue d'origine.
+    translatedFrom: Record<Lang, string>;
   };
   contact: {
     availability: string;

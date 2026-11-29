@@ -9,11 +9,11 @@ import { CaseCard } from "./CaseCard";
 
 const study = makeCase({
   slug: "media-trackr",
-  title: { fr: "Media Trackr" },
-  summary: { fr: "Une app Rails." },
+  title: { fr: "Media Trackr", en: "Media Trackr" },
+  summary: { fr: "Une app Rails.", en: "Une app Rails." },
   tracks: ["dev", "produit"],
-  year: { fr: "2025" },
-  tags: { fr: ["Ruby on Rails", "OpenAI"] },
+  year: { fr: "2025", en: "2025" },
+  tags: { fr: ["Ruby on Rails", "OpenAI"], en: ["Ruby on Rails", "OpenAI"] },
 });
 
 function renderCard(card: CaseStudy = study) {
@@ -42,7 +42,10 @@ describe("CaseCard", () => {
   it("affiche le visuel du cas, décoratif sur la carte", () => {
     renderCard({
       ...study,
-      cover: { src: "/cover.webp", alt: { fr: "Capture de l'app" } },
+      cover: {
+        src: "/cover.webp",
+        alt: { fr: "Capture de l'app", en: "Capture de l'app" },
+      },
     });
 
     const image = document.querySelector("img");

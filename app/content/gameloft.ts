@@ -13,6 +13,7 @@ import ironBladeIcon from "~/assets/games/gameloft/iron-blade.webp";
 import theBlacklistIcon from "~/assets/games/gameloft/the-blacklist.webp";
 import trivialPursuitIcon from "~/assets/games/gameloft/trivial-pursuit-and-friends.webp";
 import unoIcon from "~/assets/games/gameloft/uno-and-friends.webp";
+import type { Lang } from "~/i18n/types";
 
 // Mon rôle sur chaque jeu, dans l'ordre d'affichage des groupes.
 export const GAMELOFT_ROLES = ["both", "creation", "updates"] as const;
@@ -164,17 +165,20 @@ export function gamesForRole(
     .sort((a, b) => (b.playInstalls ?? -1) - (a.playInstalls ?? -1));
 }
 
-// Espace insécable : « 500 M+ » ne se coupe jamais en fin de ligne.
-const NBSP = " ";
+// En français, une espace insécable sépare le nombre de l'unité : « 500 M+ »
+// ne se coupe jamais en fin de ligne. En anglais, l'unité est collée : « 500M+ ».
+const UNIT_SPACE: Record<Lang, string> = { fr: "\u00a0", en: "" };
 
 // 500 000 000 → « 500 M+ », comme les tranches de Google Play.
-export function formatInstalls(installs: number): string {
-  if (installs >= 1_000_000) return `${installs / 1_000_000}${NBSP}M+`;
-  if (installs >= 1_000) return `${installs / 1_000}${NBSP}k+`;
+export function formatInstalls(installs: number, lang: Lang): string {
+  const space = UNIT_SPACE[lang];
+  if (installs >= 1_000_000) return `${installs / 1_000_000}${space}M+`;
+  if (installs >= 1_000) return `${installs / 1_000}${space}k+`;
   return `${installs}+`;
 }
 
-// 4.4 → « 4,4 » ; 4 → « 4,0 ».
-export function formatRating(rating: number): string {
-  return rating.toFixed(1).replace(".", ",");
+// 4.4 → « 4,4 » en français, « 4.4 » en anglais ; 4 → « 4,0 ».
+export function formatRating(rating: number, lang: Lang): string {
+  const value = rating.toFixed(1);
+  return lang === "fr" ? value.replace(".", ",") : value;
 }

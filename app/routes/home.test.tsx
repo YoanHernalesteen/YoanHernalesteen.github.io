@@ -139,7 +139,7 @@ describe("Home", () => {
         .getAllByRole("heading", { level: 3 })
         .map((h) => h.textContent),
     ).toEqual(
-      games.filter((game) => game.highlighted).map((game) => game.title),
+      games.filter((game) => game.highlighted).map((game) => game.title.fr),
     );
   });
 
@@ -153,7 +153,7 @@ describe("Home", () => {
       expect(
         screen.getByRole("link", {
           name: (name) =>
-            name.startsWith(t.cases.readCase) && name.endsWith(game.title),
+            name.startsWith(t.cases.readCase) && name.endsWith(game.title.fr),
         }),
       ).toHaveAttribute("href", `/cas/${game.caseSlug}`);
     }
@@ -208,7 +208,10 @@ describe("Home", () => {
     });
     for (const activity of speedrunActivities) {
       expect(
-        within(section).getByRole("heading", { level: 3, name: activity.name }),
+        within(section).getByRole("heading", {
+          level: 3,
+          name: activity.name.fr,
+        }),
       ).toBeInTheDocument();
       for (const link of activity.links ?? []) {
         const element = within(section).getByRole("link", { name: link.label });

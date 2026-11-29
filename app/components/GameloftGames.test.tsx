@@ -51,7 +51,7 @@ describe("GameloftGames", () => {
       .closest("li");
     if (!item) throw new Error(`ligne de ${rated.title} introuvable`);
 
-    const value = formatRating(rated.playRating);
+    const value = formatRating(rated.playRating, "fr");
     expect(item).toHaveTextContent(t.gameloft.ratingLabel(value));
     // La forme abrégée « x/5 » reste visible mais n'est pas lue.
     expect(within(item).getAllByText(`${value}/5`)[0]).toHaveAttribute(

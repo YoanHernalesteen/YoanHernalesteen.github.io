@@ -121,7 +121,10 @@ describe("CaseArticle", () => {
   it("affiche le visuel du cas avec son texte alternatif", () => {
     renderArticle({
       ...requireCase("media-trackr"),
-      cover: { src: "/cover.webp", alt: { fr: "Capture de l'app" } },
+      cover: {
+        src: "/cover.webp",
+        alt: { fr: "Capture de l'app", en: "Capture de l'app" },
+      },
     });
 
     expect(

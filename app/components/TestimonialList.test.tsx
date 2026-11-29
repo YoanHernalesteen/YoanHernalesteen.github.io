@@ -7,11 +7,16 @@ import { TestimonialList } from "./TestimonialList";
 
 function makeTestimonial(role: string): PageTestimonial {
   const testimonial: Testimonial = {
-    role: { fr: role },
-    paragraphs: { fr: [`${role} : phrase clé.`, `${role} : suite.`] },
-    highlights: { accueil: { fr: `${role} : phrase clé.` } },
+    role: { fr: role, en: role },
+    language: "fr",
+    paragraphs: {
+      fr: [`${role} : phrase clé.`, `${role} : suite.`],
+      en: [`${role} : phrase clé.`, `${role} : suite.`],
+    },
+    highlights: {},
   };
-  return { testimonial, highlight: { fr: `${role} : phrase clé.` } };
+  const highlight = `${role} : phrase clé.`;
+  return { testimonial, highlight: { fr: highlight, en: highlight } };
 }
 
 const items = [makeTestimonial("CTO"), makeTestimonial("Producer")];

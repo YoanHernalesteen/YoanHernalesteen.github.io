@@ -3,6 +3,7 @@ import { GamesSection } from "~/components/GamesSection";
 import { cases, sortCasesForTrack } from "~/content/cases";
 import { site } from "~/content/site";
 import { i18nFor, langFromPath, useI18n } from "~/i18n";
+import { pagePath } from "~/i18n/paths";
 import { pageMeta } from "~/seo";
 
 import type { Route } from "./+types/cases";
@@ -10,7 +11,12 @@ import type { Route } from "./+types/cases";
 export function meta({ location }: Route.MetaArgs): Route.MetaDescriptors {
   const { lang, t } = i18nFor(langFromPath(location.pathname));
   const title = `${t.cases.metaTitle} · ${site.name}`;
-  return pageMeta({ title, description: t.cases.intro, path: "/cas", lang });
+  return pageMeta({
+    title,
+    description: t.cases.intro,
+    path: pagePath(lang, "cases"),
+    lang,
+  });
 }
 
 export default function Cases() {

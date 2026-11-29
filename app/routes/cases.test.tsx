@@ -24,7 +24,7 @@ describe("la page /cas", () => {
       within(section)
         .getAllByRole("heading", { level: 3 })
         .map((h) => h.textContent),
-    ).toEqual(gamesNewestFirst(games).map((game) => game.title));
+    ).toEqual(gamesNewestFirst(games).map((game) => game.title.fr));
     expect(
       within(section).getByRole("link", { name: /MobyGames/ }),
     ).toHaveAttribute("href", site.mobygames);

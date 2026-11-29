@@ -2,25 +2,31 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import type { Testimonial } from "~/content/testimonials";
+import { i18nFor, LangProvider } from "~/i18n";
 
 import { TestimonialCard } from "./TestimonialCard";
 
+// Écrite en anglais par son auteur.
 const long: Testimonial = {
-  role: { fr: "CTO · Entreprise" },
-  relation: { fr: "a encadré Yoan" },
-  paragraphs: { fr: ["Premier paragraphe.", "Phrase clé. Suite."] },
-  translatedFrom: "en",
-  original: ["First paragraph.", "Key sentence. More."],
-  highlights: { accueil: { fr: "Phrase clé." } },
+  role: { fr: "CTO · Entreprise", en: "CTO · Company" },
+  relation: { fr: "a encadré Yoan", en: "managed Yoan" },
+  language: "en",
+  paragraphs: {
+    fr: ["Premier paragraphe.", "Phrase clé. Suite."],
+    en: ["First paragraph.", "Key sentence. More."],
+  },
+  highlights: { accueil: { fr: "Phrase clé.", en: "Key sentence." } },
 };
 
+// Écrite en français par son auteur.
 const short: Testimonial = {
-  role: { fr: "Consultant" },
-  paragraphs: { fr: ["Phrase clé."] },
-  highlights: { accueil: { fr: "Phrase clé." } },
+  role: { fr: "Consultant", en: "Consultant" },
+  language: "fr",
+  paragraphs: { fr: ["Phrase clé."], en: ["Key sentence."] },
+  highlights: { accueil: { fr: "Phrase clé.", en: "Key sentence." } },
 };
 
-const highlight = { fr: "Phrase clé." };
+const highlight = { fr: "Phrase clé.", en: "Key sentence." };
 
 describe("TestimonialCard", () => {
   it("affiche la phrase mise en avant et le poste, sans nom", () => {
@@ -76,8 +82,47 @@ describe("TestimonialCard", () => {
       screen.getByText("Premier paragraphe.").closest("[inert]"),
     ).toBeNull();
     // On signale la traduction, mais on n'affiche que la version française.
-    expect(screen.getByText(/Traduit de l'anglais/)).toBeInTheDocument();
+    expect(
+      screen.getByText(i18nFor("fr").t.testimonial.translatedFrom.en),
+    ).toBeInTheDocument();
     expect(screen.queryByText("First paragraph.")).not.toBeInTheDocument();
+  });
+
+  it("affiche le texte original, sans mention, dans la langue de son auteur", () => {
+    const { t } = i18nFor("en");
+    render(
+      <LangProvider value="en">
+        <TestimonialCard
+          testimonial={long}
+          highlight={highlight}
+          expanded
+          onToggle={() => {}}
+        />
+      </LangProvider>,
+    );
+
+    expect(screen.getByText("First paragraph.")).toBeInTheDocument();
+    expect(
+      screen.queryByText(t.testimonial.translatedFrom.en),
+    ).not.toBeInTheDocument();
+  });
+
+  it("signale la traduction d'une recommandation écrite en français", () => {
+    const { t } = i18nFor("en");
+    render(
+      <LangProvider value="en">
+        <TestimonialCard
+          testimonial={short}
+          highlight={highlight}
+          expanded={false}
+          onToggle={() => {}}
+        />
+      </LangProvider>,
+    );
+
+    expect(
+      screen.getByText(t.testimonial.translatedFrom.fr),
+    ).toBeInTheDocument();
   });
 
   it("prévient son parent quand on clique sur le bouton", () => {

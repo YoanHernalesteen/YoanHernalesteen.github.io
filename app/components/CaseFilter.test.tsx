@@ -7,10 +7,14 @@ import { makeCase } from "~/test/makeCase";
 import { CaseFilter } from "./CaseFilter";
 
 const list = [
-  makeCase({ slug: "cas-dev", title: { fr: "Cas dev" }, tracks: ["dev"] }),
+  makeCase({
+    slug: "cas-dev",
+    title: { fr: "Cas dev", en: "Cas dev" },
+    tracks: ["dev"],
+  }),
   makeCase({
     slug: "cas-produit",
-    title: { fr: "Cas produit" },
+    title: { fr: "Cas produit", en: "Cas produit" },
     tracks: ["produit"],
   }),
 ];

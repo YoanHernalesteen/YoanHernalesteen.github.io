@@ -27,6 +27,18 @@ export const fr = {
     builtWith: "Codé en React + TypeScript",
     sourceCode: "code source",
   },
+  legal: {
+    metaDescription: (name) => `Mentions légales du site de ${name}.`,
+    publisherTitle: "Éditeur",
+    publisher: "particulier",
+    contact: "Contact :",
+    hostTitle: "Hébergeur",
+    host: "GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.",
+    dataTitle: "Données personnelles",
+    data: "Ce site ne dépose aucun cookie et ne collecte aucune donnée personnelle.",
+    youtube:
+      "Les vidéos YouTube ne se chargent que si vous cliquez dessus. YouTube peut alors déposer des cookies, selon sa propre politique de confidentialité.",
+  },
   home: {
     metaTitle: "Product Manager au profil technique",
     metaDescription:
@@ -148,7 +160,10 @@ export const fr = {
   testimonial: {
     readFull: "Lire la recommandation complète",
     hideFull: "Masquer la recommandation complète",
-    translatedFrom: "Traduit de l'anglais",
+    translatedFrom: {
+      fr: "Traduit du français",
+      en: "Traduit de l'anglais",
+    },
   },
   contact: {
     availability: "Disponible immédiatement.",

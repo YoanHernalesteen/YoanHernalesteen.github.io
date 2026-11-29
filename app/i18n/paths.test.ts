@@ -1,8 +1,11 @@
 import { describe, expect, it } from "vitest";
 
 import { cases } from "~/content/cases";
+import routes from "~/routes";
 
-import { casePath, pagePath } from "./paths";
+import { langFromPath } from "./index";
+import { casePath, PAGES, pagePath, slugFromUrl } from "./paths";
+import { LANGS } from "./types";
 
 describe("les adresses des pages", () => {
   it("garde les adresses françaises déjà en ligne", () => {
@@ -13,9 +16,56 @@ describe("les adresses des pages", () => {
     expect(casePath("fr", "media-trackr")).toBe("/cas/media-trackr");
   });
 
-  it("donne une adresse distincte à chaque étude de cas", () => {
-    const paths = cases.map((study) => casePath("fr", study.slug));
+  it("sert les pages anglaises sous /en", () => {
+    expect(pagePath("en", "home")).toBe("/en");
+    expect(pagePath("en", "dev")).toBe("/en/dev");
+    expect(pagePath("en", "cases")).toBe("/en/cases");
+    expect(pagePath("en", "legal")).toBe("/en/legal-notice");
+  });
 
-    expect(new Set(paths).size).toBe(cases.length);
+  it("donne à chaque étude une adresse distincte dans chaque langue", () => {
+    for (const lang of LANGS) {
+      const paths = cases.map((study) => casePath(lang, study.slug));
+
+      expect(new Set(paths).size, lang).toBe(cases.length);
+    }
+  });
+
+  it("retrouve l'étude à partir de son adresse, dans chaque langue", () => {
+    for (const lang of LANGS) {
+      for (const study of cases) {
+        const urlSlug = casePath(lang, study.slug).split("/").pop() ?? "";
+
+        expect(slugFromUrl(lang, urlSlug), lang).toBe(study.slug);
+      }
+    }
+  });
+
+  it("correspondent à des routes déclarées, dans chaque langue", () => {
+    const declared = routes.map((route) => `/${route.path ?? ""}`);
+
+    for (const lang of LANGS) {
+      for (const page of PAGES) {
+        expect(declared).toContain(pagePath(lang, page));
+      }
+      expect(declared).toContain(`${pagePath(lang, "cases")}/:slug`);
+    }
+  });
+
+  it("ne reconnaît pas une adresse française sous /en", () => {
+    expect(slugFromUrl("en", "ellii-refonte-tests-seniors")).toBeUndefined();
+  });
+});
+
+describe("la langue d'une page", () => {
+  it("se lit dans le premier segment de l'adresse", () => {
+    expect(langFromPath("/")).toBe("fr");
+    expect(langFromPath("/cas/media-trackr")).toBe("fr");
+    expect(langFromPath("/en")).toBe("en");
+    expect(langFromPath("/en/cases")).toBe("en");
+  });
+
+  it("ne confond pas un mot qui commence par en avec le préfixe", () => {
+    expect(langFromPath("/entreprise")).toBe("fr");
   });
 });

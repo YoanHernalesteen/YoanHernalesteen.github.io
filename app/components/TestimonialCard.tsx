@@ -120,9 +120,9 @@ export function TestimonialCard({
         <span>
           <strong className="text-ink">{testimonial.role[lang]}</strong>
           {testimonial.relation && <> · {testimonial.relation[lang]}</>}
-          {testimonial.translatedFrom && (
+          {testimonial.language !== lang && (
             <span className="mt-1 block font-mono text-xs text-subtle">
-              {t.testimonial.translatedFrom}
+              {t.testimonial.translatedFrom[testimonial.language]}
             </span>
           )}
         </span>

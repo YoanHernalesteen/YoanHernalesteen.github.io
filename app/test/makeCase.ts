@@ -5,15 +5,22 @@ import type { CaseStudy } from "~/content/cases";
 export function makeCase(overrides: Partial<CaseStudy>): CaseStudy {
   return {
     slug: "cas",
-    title: { fr: "Titre" },
-    summary: { fr: "Résumé" },
+    title: { fr: "Titre", en: "Titre" },
+    summary: { fr: "Résumé", en: "Résumé" },
     tracks: ["dev"],
-    year: { fr: "2026" },
+    year: { fr: "2026", en: "2026" },
     org: "Org",
-    tags: { fr: ["Tag"] },
+    tags: { fr: ["Tag"], en: ["Tag"] },
     featured: false,
     brief: {
       fr: {
+        role: "Rôle",
+        period: "2026",
+        team: "3",
+        tools: "Rails",
+        shows: "…",
+      },
+      en: {
         role: "Rôle",
         period: "2026",
         team: "3",

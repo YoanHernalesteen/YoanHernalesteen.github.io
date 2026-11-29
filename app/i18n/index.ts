@@ -1,11 +1,12 @@
 import { createContext, useContext } from "react";
 
+import { en } from "./en";
 import { fr } from "./fr";
 import { LANGS, type Dictionary, type Lang } from "./types";
 
 const DEFAULT_LANG: Lang = LANGS[0];
 
-const dictionaries: Record<Lang, Dictionary> = { fr };
+const dictionaries: Record<Lang, Dictionary> = { fr, en };
 
 // La langue d'une page se lit dans son adresse : /en/… pour l'anglais,
 // aucun préfixe pour la langue par défaut.

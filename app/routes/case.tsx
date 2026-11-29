@@ -4,17 +4,17 @@ import { CaseArticle } from "~/components/CaseArticle";
 import { cases, getCase, nextCase } from "~/content/cases";
 import { site } from "~/content/site";
 import { i18nFor, langFromPath } from "~/i18n";
+import { casePath, slugFromUrl } from "~/i18n/paths";
 import { pageMeta } from "~/seo";
 
 import type { Route } from "./+types/case";
 
 // Exécuté au build, une fois par cas prérendu (voir react-router.config.ts).
 export function loader({ params, request }: Route.LoaderArgs) {
-  const study = getCase(params.slug);
-  if (!study) {
-    const { t } = i18nFor(langFromPath(new URL(request.url).pathname));
-    throw data(t.notFound.title, { status: 404 });
-  }
+  const lang = langFromPath(new URL(request.url).pathname);
+  const slug = slugFromUrl(lang, params.slug);
+  const study = slug ? getCase(slug) : undefined;
+  if (!study) throw data(i18nFor(lang).t.notFound.title, { status: 404 });
   return study;
 }
 
@@ -30,7 +30,7 @@ export function meta({
   return pageMeta({
     title,
     description: loaderData.summary[lang],
-    path: `/cas/${loaderData.slug}`,
+    path: casePath(lang, loaderData.slug),
     lang,
   });
 }

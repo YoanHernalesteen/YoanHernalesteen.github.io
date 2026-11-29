@@ -18,7 +18,12 @@ import type { Route } from "./+types/dev";
 export function meta({ location }: Route.MetaArgs): Route.MetaDescriptors {
   const { lang, t } = i18nFor(langFromPath(location.pathname));
   const title = `${t.dev.metaTitle} · ${site.name}`;
-  return pageMeta({ title, description: t.dev.lede, path: "/dev", lang });
+  return pageMeta({
+    title,
+    description: t.dev.lede,
+    path: pagePath(lang, "dev"),
+    lang,
+  });
 }
 
 export default function Dev() {

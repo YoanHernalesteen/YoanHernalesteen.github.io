@@ -52,19 +52,25 @@ export const cases: readonly CaseStudy[] = [
     slug: "ellii-refonte-tests-seniors",
     title: {
       fr: "Ellii : refondre l'application et la valider avec 12 seniors",
+      en: "Ellii: rebuilding the app and validating it with 12 seniors",
     },
     summary: {
       fr: "Construire une partie des pages publiques de la refonte, la valider auprès de 12 membres seniors, puis relancer les membres avec Customer.io : abandons au paiement passés de 23 % à 15 % avec la refonte et les relances, absences aux ateliers divisées par 2.",
+      en: "Building part of the redesign's public pages, validating it with 12 senior members, then re-engaging members with Customer.io: checkout drop-off down from 23% to 15% with the redesign and the reminders, class no-shows halved.",
     },
     tracks: ["dev", "produit"],
-    year: { fr: "2026" },
+    year: { fr: "2026", en: "2026" },
     org: "Ellii",
-    tags: { fr: ["Tests utilisateurs", "PostHog", "Ruby on Rails"] },
+    tags: {
+      fr: ["Tests utilisateurs", "PostHog", "Ruby on Rails"],
+      en: ["User testing", "PostHog", "Ruby on Rails"],
+    },
     featured: true,
     cover: {
       src: elliiRefonteCover,
       alt: {
         fr: "L'accueil du nouveau site Ellii : le slogan « Le plaisir d'être ensemble, la liberté d'être chez soi » sur une photo de yoga, et les chiffres clés.",
+        en: "The home page of the new Ellii site: the tagline “The pleasure of being together, the freedom of being at home” over a yoga photo, and the key figures.",
       },
     },
     brief: {
@@ -78,6 +84,16 @@ export const cases: readonly CaseStudy[] = [
         shows:
           "Recherche utilisateur, décisions produit, développement front et back, mesure de l'impact avec PostHog, relance des membres avec Customer.io",
       },
+      en: {
+        role: "Product and full-stack development: test protocol, running the 12 tests, synthesis and recommendations, contribution to the PostHog tracking plan, Customer.io campaigns, impact measurement; development of part of the public pages (home, partner pages, FAQ, navigation)",
+        period:
+          "2026 · April → November (redesign launched in early September)",
+        team: "CTO, front-end developer",
+        tools:
+          "Ruby on Rails, RSpec, Hotwire (Turbo/Stimulus), ViewComponent, Tailwind, Figma, PostHog, Customer.io",
+        shows:
+          "User research, product decisions, front-end and back-end development, impact measurement with PostHog, member re-engagement with Customer.io",
+      },
     },
   },
   {
@@ -85,21 +101,25 @@ export const cases: readonly CaseStudy[] = [
     slug: "ellii-recommandation-ateliers",
     title: {
       fr: "Ellii : recommander les ateliers à programmer à partir des données",
+      en: "Ellii: recommending which classes to schedule from the data",
     },
     summary: {
       fr: "Prévoir, avant de publier une séance, son risque d'annulation et le nombre de participants attendus, pour aider l'équipe à construire le planning : +38 % de réservations sur les premières semaines, hors effet de la refonte.",
+      en: "Predicting, before a session is published, its risk of cancellation and expected attendance, to help the team build the schedule: +38% bookings over the first weeks, excluding the effect of the redesign.",
     },
     tracks: ["dev", "produit"],
-    year: { fr: "2026" },
+    year: { fr: "2026", en: "2026" },
     org: "Ellii",
     tags: {
       fr: ["Modèle de prévision", "Aide à la décision", "Ruby on Rails"],
+      en: ["Forecasting model", "Decision support", "Ruby on Rails"],
     },
     featured: true,
     cover: {
       src: elliiRecommandationCover,
       alt: {
         fr: "L'onglet Diagnostic de l'outil : pour chaque atelier, le risque d'annulation, les inscrits et présents attendus, le rythme récent et la tendance.",
+        en: "The tool's Diagnostic tab: for each class, the cancellation risk, expected sign-ups and attendees, recent pace and trend.",
       },
     },
     brief: {
@@ -112,25 +132,39 @@ export const cases: readonly CaseStudy[] = [
         shows:
           "Analyse de données, décision produit, développement d'un outil interne",
       },
+      en: {
+        role: "Product and full-stack development: data analysis, design and validation of the forecasting model, schedule proposals; integration into the app (back end, front end, tests)",
+        period: "2026 · September → November",
+        team: "Me, with code review by the tech team",
+        tools:
+          "Ruby on Rails, Minitest, Turbo/Stimulus, PostgreSQL, Solid Cache, PostHog, Linear",
+        shows: "Data analysis, product decisions, building an internal tool",
+      },
     },
   },
   {
     slug: "ubisoft-mighty-quest",
     title: {
       fr: "Ubisoft · Mighty Quest : guider les joueurs dès la première session",
+      en: "Ubisoft · Mighty Quest: guiding players from the very first session",
     },
     summary: {
       fr: "Diriger le design d'un RPG mobile free-to-play pendant 2 ans, et départager 2 tutoriels en A/B test : le tutoriel guidé atteint 80 % de complétion, contre moins de 50 % pour la version libre.",
+      en: "Leading the design of a free-to-play mobile RPG for 2 years, and settling between 2 tutorials with an A/B test: the guided tutorial reached 80% completion, against less than 50% for the open version.",
     },
     tracks: ["produit"],
-    year: { fr: "2016 – 2019" },
+    year: { fr: "2016 – 2019", en: "2016 – 2019" },
     org: "Ubisoft",
-    tags: { fr: ["A/B tests", "Onboarding", "Monétisation"] },
+    tags: {
+      fr: ["A/B tests", "Onboarding", "Monétisation"],
+      en: ["A/B tests", "Onboarding", "Monetisation"],
+    },
     featured: false,
     cover: {
       src: mightyQuestCover,
       alt: {
         fr: "Visuel officiel de The Mighty Quest for Epic Loot : un chevalier couronné brandit une épée au milieu de monstres et d'un tas d'or.",
+        en: "Official artwork for The Mighty Quest for Epic Loot: a crowned knight brandishes a sword amid monsters and a pile of gold.",
       },
       credit: "© Ubisoft",
     },
@@ -143,27 +177,39 @@ export const cases: readonly CaseStudy[] = [
         tools: "Unity, Confluence, Excel",
         shows: "Direction du design, A/B tests, onboarding, monétisation",
       },
+      en: {
+        role: "Senior Game Designer, acting lead designer for 2 years",
+        period:
+          "September 2016 – April 2019 · soft launch in January 2017, worldwide release in July 2019",
+        team: "4 game designers managed (level design, monetisation, systems), including 1 intern",
+        tools: "Unity, Confluence, Excel",
+        shows: "Design leadership, A/B tests, onboarding, monetisation",
+      },
     },
   },
   {
     slug: "gameloft-multi-studios",
     title: {
       fr: "Gameloft : superviser le design de jeux free-to-play dans plusieurs studios",
+      en: "Gameloft: overseeing the design of free-to-play games across several studios",
     },
     summary: {
       fr: "Suivre le design de 15 jeux mobiles dans 6 studios, du concept aux mises à jour : Dragon Mania Legends dépasse les 100 millions de téléchargements, et un prototype que j'ai co-réalisé est devenu Iron Blade.",
+      en: "Overseeing the design of 15 mobile games across 6 studios, from concept to updates: Dragon Mania Legends passed 100 million downloads, and a prototype I co-created became Iron Blade.",
     },
     tracks: ["produit"],
-    year: { fr: "2014 – 2016" },
+    year: { fr: "2014 – 2016", en: "2014 – 2016" },
     org: "Gameloft",
     tags: {
       fr: ["Pilotage multi-studios", "A/B tests", "Free-to-play"],
+      en: ["Multi-studio management", "A/B tests", "Free-to-play"],
     },
     featured: true,
     cover: {
       src: dragonManiaCover,
       alt: {
         fr: "Visuel officiel de Dragon Mania Legends : 4 jeunes dragons colorés dans un paysage verdoyant.",
+        en: "Official artwork for Dragon Mania Legends: 4 colourful young dragons in a lush landscape.",
       },
       credit: "© Gameloft",
     },
@@ -177,6 +223,15 @@ export const cases: readonly CaseStudy[] = [
         shows:
           "Pilotage de plusieurs studios, veille et pitchs, revue de versions, game design et monétisation",
       },
+      en: {
+        role: "Game Content Manager: market watch, concepts, monthly build reviews, A/B tests, supporting 6 studios",
+        period: "2014 – 2016 · 2 and a half years",
+        team: "6 international studios: Australia, Canada, Romania, Spain, United States, Hungary",
+        tools:
+          "Confluence, PowerPoint, Excel, Unity 3D for prototyping, video capture of play sessions",
+        shows:
+          "Managing several studios, market watch and pitches, build reviews, game design and monetisation",
+      },
     },
   },
   {
@@ -184,19 +239,25 @@ export const cases: readonly CaseStudy[] = [
     slug: "dont-nod-jusant-accessibilite",
     title: {
       fr: "Don't Nod · Jusant : rendre l'escalade accessible en simplifiant les contrôles",
+      en: "Don't Nod · Jusant: making climbing accessible by simplifying the controls",
     },
     summary: {
       fr: "Les contrôles d'escalade demandaient d'alterner et de maintenir les gâchettes en continu, avec un système d'endurance exigeant. Des options d'accessibilité ont ouvert le jeu aux joueurs qui ne pouvaient pas suivre ce rythme.",
+      en: "The climbing controls required players to alternate and hold the triggers continuously, with a demanding stamina system. Accessibility options opened the game to players who couldn't keep up with that pace.",
     },
     tracks: ["produit"],
-    year: { fr: "2023" },
+    year: { fr: "2023", en: "2023" },
     org: "Don't Nod",
-    tags: { fr: ["Accessibilité", "Tests utilisateurs", "Unreal Engine 5"] },
+    tags: {
+      fr: ["Accessibilité", "Tests utilisateurs", "Unreal Engine 5"],
+      en: ["Accessibility", "User testing", "Unreal Engine 5"],
+    },
     featured: false,
     cover: {
       src: jusantCover,
       alt: {
         fr: "Jusant : le personnage grimpe sous un surplomb rocheux, encordé, au-dessus d'une mer de nuages.",
+        en: "Jusant: the character climbs under a rocky overhang, roped up, above a sea of clouds.",
       },
       credit: "© Don't Nod",
     },
@@ -210,18 +271,29 @@ export const cases: readonly CaseStudy[] = [
         shows:
           "Accessibilité, conception à partir des difficultés des joueurs, options de jeu",
       },
+      en: {
+        role: "Game and level designer: control-related accessibility options, keyboard and mouse controls",
+        period:
+          "3-year project, including 6 months on accessibility · released in 2023",
+        team: "Around thirty people on average",
+        tools: "Unreal Engine 5",
+        shows:
+          "Accessibility, designing from players' difficulties, game options",
+      },
     },
   },
   {
     slug: "jpp-speedrun",
     title: {
       fr: "JPP Speedrun : cofonder et organiser des marathons de speedrun en direct",
+      en: "JPP Speedrun: co-founding and running live speedrun marathons",
     },
     summary: {
       fr: "Cofonder un événement de speedrun francophone et organiser ses 2 premiers événements en 2026 : programmation, coordination de l'équipe et supervision technique de la diffusion.",
+      en: "Co-founding a French-speaking speedrun event and running its first 2 events in 2026: scheduling, team coordination and technical supervision of the broadcast.",
     },
     tracks: ["produit"],
-    year: { fr: "Depuis 2026" },
+    year: { fr: "Depuis 2026", en: "Since 2026" },
     org: "JPP Speedrun",
     tags: {
       fr: [
@@ -229,11 +301,15 @@ export const cases: readonly CaseStudy[] = [
         "Coordination d'équipe",
         "Diffusion en direct",
       ],
+      en: ["Event organisation", "Team coordination", "Live broadcasting"],
     },
     featured: false,
     cover: {
       src: jppCover,
-      alt: { fr: "Le logo de JPP Speedrun, en lettres découpées." },
+      alt: {
+        fr: "Le logo de JPP Speedrun, en lettres découpées.",
+        en: "The JPP Speedrun logo, in cut-out letters.",
+      },
     },
     brief: {
       fr: {
@@ -244,23 +320,39 @@ export const cases: readonly CaseStudy[] = [
         shows:
           "Pilotage d'un projet à date fixe, coordination de bénévoles, décisions en direct",
       },
+      en: {
+        role: "Co-founder: broadcast process, submission forms, liaison with restreams, submission review, schedule",
+        period: "Since 2026 · 2 events in 2026",
+        team: "5 co-founders: art direction, communication, Discord, moderation; everyone takes part in reviewing submissions and building the schedule",
+        tools: "Twitch, YouTube, Bluesky, Discord, CryptPad",
+        shows:
+          "Running a fixed-date project, coordinating volunteers, making decisions live",
+      },
     },
   },
   {
     slug: "media-trackr",
-    title: { fr: "Media Trackr : 3 API et un chatbot IA en 2 semaines, à 3" },
+    title: {
+      fr: "Media Trackr : 3 API et un chatbot IA en 2 semaines, à 3",
+      en: "Media Trackr: 3 APIs and an AI chatbot in 2 weeks, as a team of 3",
+    },
     summary: {
       fr: "Une app Rails qui centralise films, jeux et livres, avec des recommandations par IA.",
+      en: "A Rails app that brings films, games and books together, with AI recommendations.",
     },
     tracks: ["dev", "produit"],
-    year: { fr: "2025" },
+    year: { fr: "2025", en: "2025" },
     org: "Le Wagon",
-    tags: { fr: ["Ruby on Rails", "Conception produit", "OpenAI"] },
+    tags: {
+      fr: ["Ruby on Rails", "Conception produit", "OpenAI"],
+      en: ["Ruby on Rails", "Product design", "OpenAI"],
+    },
     featured: false,
     cover: {
       src: mediaTrackrCover,
       alt: {
         fr: "L'app Media Trackr : son logo et 3 œuvres suivies, le film Dune, le livre Le Seigneur des Anneaux et le jeu Zelda: Tears of the Kingdom.",
+        en: "The Media Trackr app: its logo and 3 tracked works, the film Dune, the book The Lord of the Rings and the game Zelda: Tears of the Kingdom.",
       },
     },
     brief: {
@@ -272,25 +364,39 @@ export const cases: readonly CaseStudy[] = [
           "Ruby on Rails, Hotwire, OMDb, IGDB, Open Library, OpenAI (ruby_llm), Heroku",
         shows: "Intégration d'API, travail d'équipe, livraison rapide",
       },
+      en: {
+        role: "Concept owner and tech lead (back end, APIs and AI chatbot)",
+        period: "December 2025 · 2 weeks, then solo improvements",
+        team: "3 developers",
+        tools:
+          "Ruby on Rails, Hotwire, OMDb, IGDB, Open Library, OpenAI (ruby_llm), Heroku",
+        shows: "API integration, teamwork, fast delivery",
+      },
     },
   },
   {
     slug: "the-rolistes",
     title: {
       fr: "The Rolistes : faire évoluer le site d'un podcast depuis 2021",
+      en: "The Rolistes: evolving a podcast's website since 2021",
     },
     summary: {
       fr: "Concevoir et maintenir le site d'un podcast de plus de 60 épisodes, passé de React à Next.js en 2023.",
+      en: "Designing and maintaining the website of a podcast with more than 60 episodes, moved from React to Next.js in 2023.",
     },
     tracks: ["dev"],
-    year: { fr: "2021 – aujourd'hui" },
+    year: { fr: "2021 – aujourd'hui", en: "2021 – present" },
     org: "The Rolistes",
-    tags: { fr: ["React", "Next.js", "Maintenance"] },
+    tags: {
+      fr: ["React", "Next.js", "Maintenance"],
+      en: ["React", "Next.js", "Maintenance"],
+    },
     featured: false,
     cover: {
       src: rolistesCover,
       alt: {
         fr: "L'accueil du site The Rolistes : le menu, une annonce, la grande illustration du podcast en noir et blanc et les derniers épisodes.",
+        en: "The home page of The Rolistes site: the menu, an announcement, the podcast's large black-and-white illustration and the latest episodes.",
       },
       credit: "Illustration © The Rolistes",
     },
@@ -301,6 +407,13 @@ export const cases: readonly CaseStudy[] = [
         team: "1 développeur (moi), avec la personne qui anime le podcast comme client (contenu et validation de la direction artistique)",
         tools: "React, Next.js, TypeScript, Vitest, GitHub Actions",
         shows: "Un site maintenu dans la durée, une migration technique",
+      },
+      en: {
+        role: "Developer for a client: scoping, art direction defined with the client, development, deployment and maintenance",
+        period: "Since 2021",
+        team: "1 developer (me), with the podcast's host as the client (content and sign-off on the art direction)",
+        tools: "React, Next.js, TypeScript, Vitest, GitHub Actions",
+        shows: "A website maintained over time, a technical migration",
       },
     },
   },

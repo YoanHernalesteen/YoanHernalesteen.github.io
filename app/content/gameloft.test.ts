@@ -11,16 +11,25 @@ import {
 
 describe("formatInstalls", () => {
   it("écrit la tranche de téléchargements comme Google Play, en français", () => {
-    expect(formatInstalls(500_000_000)).toBe("500\u00a0M+");
-    expect(formatInstalls(1_000_000)).toBe("1\u00a0M+");
-    expect(formatInstalls(100_000)).toBe("100\u00a0k+");
+    expect(formatInstalls(500_000_000, "fr")).toBe("500\u00a0M+");
+    expect(formatInstalls(1_000_000, "fr")).toBe("1\u00a0M+");
+    expect(formatInstalls(100_000, "fr")).toBe("100\u00a0k+");
+  });
+
+  it("colle l'unité au nombre en anglais", () => {
+    expect(formatInstalls(500_000_000, "en")).toBe("500M+");
+    expect(formatInstalls(100_000, "en")).toBe("100k+");
   });
 });
 
 describe("formatRating", () => {
-  it("écrit la note avec une décimale et une virgule", () => {
-    expect(formatRating(4.4)).toBe("4,4");
-    expect(formatRating(4)).toBe("4,0");
+  it("écrit la note avec une décimale et une virgule en français", () => {
+    expect(formatRating(4.4, "fr")).toBe("4,4");
+    expect(formatRating(4, "fr")).toBe("4,0");
+  });
+
+  it("écrit la note avec un point en anglais", () => {
+    expect(formatRating(4.4, "en")).toBe("4.4");
   });
 });
 
