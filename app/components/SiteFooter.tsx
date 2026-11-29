@@ -2,9 +2,10 @@ import { Link } from "react-router";
 
 import { site } from "~/content/site";
 import { useI18n } from "~/i18n";
+import { pagePath } from "~/i18n/paths";
 
 export function SiteFooter() {
-  const { t } = useI18n();
+  const { lang, t } = useI18n();
   return (
     <footer className="bg-night text-night-muted">
       <div className="page flex flex-wrap justify-between gap-3 py-6 text-[13px]">
@@ -18,7 +19,10 @@ export function SiteFooter() {
               {t.footer.sourceCode}
             </a>
           </span>
-          <Link to="/mentions-legales" className="text-night-ink underline">
+          <Link
+            to={pagePath(lang, "legal")}
+            className="text-night-ink underline"
+          >
             {t.footer.legal}
           </Link>
         </span>

@@ -6,6 +6,7 @@ import { Link, NavLink, useLocation } from "react-router";
 import { positionings } from "~/content/positioning";
 import { site } from "~/content/site";
 import { useI18n } from "~/i18n";
+import { pagePath } from "~/i18n/paths";
 
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -15,16 +16,19 @@ const linkClass =
   "inline-flex min-h-11 items-center text-[15px] text-ink underline-offset-[6px] hover:underline";
 
 export function SiteHeader() {
-  const { t } = useI18n();
+  const { lang, t } = useI18n();
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
 
-  const onDev = pathname === "/dev" || pathname.startsWith("/dev/");
+  const home = pagePath(lang, "home");
+  const dev = pagePath(lang, "dev");
+  const onDev = pathname === dev || pathname.startsWith(`${dev}/`);
 
   // L'accueil et /dev ont un bloc contact ; ailleurs, le lien mène à celui
   // de l'accueil.
-  const contactHref = pathname === "/" || onDev ? "#contact" : "/#contact";
+  const contactHref =
+    pathname === home || onDev ? "#contact" : `${home}#contact`;
 
   const close = () => setOpen(false);
 
@@ -40,7 +44,7 @@ export function SiteHeader() {
     <header className="border-b border-line bg-bg">
       <div className="page flex flex-wrap items-center justify-between gap-x-4 py-3 md:py-5">
         <Link
-          to="/"
+          to={home}
           className="inline-flex min-h-11 items-center font-display text-lg font-bold"
         >
           {site.name}
@@ -73,13 +77,13 @@ export function SiteHeader() {
           className={`${open ? "flex" : "hidden"} w-full flex-col gap-1 py-3 md:ml-auto md:flex md:w-auto md:flex-row md:items-center md:gap-6 md:py-0`}
         >
           <NavLink
-            to="/cas"
+            to={pagePath(lang, "cases")}
             onClick={close}
             className={`${linkClass} aria-[current=page]:font-semibold aria-[current=page]:underline`}
           >
             {t.nav.cases}
           </NavLink>
-          <Link to="/#parcours" onClick={close} className={linkClass}>
+          <Link to={`${home}#parcours`} onClick={close} className={linkClass}>
             {t.nav.career}
           </Link>
           <a href={contactHref} onClick={close} className={linkClass}>

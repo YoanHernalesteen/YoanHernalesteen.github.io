@@ -3,7 +3,8 @@ import type { MetaDescriptor } from "react-router";
 import { cases } from "~/content/cases";
 import { site } from "~/content/site";
 import { i18nFor } from "~/i18n";
-import type { Lang } from "~/i18n/types";
+import { casePath, pagePath } from "~/i18n/paths";
+import { LANGS, type Lang } from "~/i18n/types";
 
 // Adresse complète d'une page. GitHub Pages sert /dev depuis dev/index.html
 // et redirige /dev vers /dev/ : on écrit donc l'adresse avec la barre finale,
@@ -78,7 +79,12 @@ export function personJsonLd(): MetaDescriptor {
 
 // Pages proposées aux moteurs de recherche (les mentions légales n'y sont pas).
 export function sitemapPaths(): string[] {
-  return ["/", "/dev", "/cas", ...cases.map((study) => `/cas/${study.slug}`)];
+  return LANGS.flatMap((lang) => [
+    pagePath(lang, "home"),
+    pagePath(lang, "dev"),
+    pagePath(lang, "cases"),
+    ...cases.map((study) => casePath(lang, study.slug)),
+  ]);
 }
 
 export function buildSitemap(paths: readonly string[]): string {

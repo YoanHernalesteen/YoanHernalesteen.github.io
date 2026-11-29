@@ -16,6 +16,7 @@ import { site } from "~/content/site";
 import { speedrunActivities } from "~/content/speedrun";
 import { testimonialsFor } from "~/content/testimonials";
 import { i18nFor, langFromPath, useI18n } from "~/i18n";
+import { casePath, pagePath } from "~/i18n/paths";
 import { pageMeta, personJsonLd } from "~/seo";
 
 import type { Route } from "./+types/home";
@@ -62,7 +63,7 @@ export default function Home() {
           </>
         }
         footnote={
-          <Link to="/dev" className="more-link">
+          <Link to={pagePath(lang, "dev")} className="more-link">
             {t.home.devLink}
           </Link>
         }
@@ -80,7 +81,7 @@ export default function Home() {
           eyebrow={t.home.casesEyebrow}
           title={t.home.casesTitle}
           action={
-            <Link to="/cas" className="more-link">
+            <Link to={pagePath(lang, "cases")} className="more-link">
               {t.home.allCases}
             </Link>
           }
@@ -176,7 +177,7 @@ export default function Home() {
           eyebrow={t.games.eyebrow}
           title={t.games.highlightTitle}
           action={
-            <Link to="/cas#jeux" className="more-link">
+            <Link to={`${pagePath(lang, "cases")}#jeux`} className="more-link">
               {t.games.allGames}
             </Link>
           }
@@ -230,7 +231,7 @@ export default function Home() {
                 <p className="mt-auto flex flex-wrap gap-x-4 gap-y-1 pt-1 text-[15px] font-semibold">
                   {activity.caseSlug && (
                     <Link
-                      to={`/cas/${activity.caseSlug}`}
+                      to={casePath(lang, activity.caseSlug)}
                       className="underline-offset-4 hover:underline"
                     >
                       {t.home.speedrunCase}

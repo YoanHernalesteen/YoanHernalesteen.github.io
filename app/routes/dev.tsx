@@ -10,6 +10,7 @@ import { positionings } from "~/content/positioning";
 import { site } from "~/content/site";
 import { testimonialsFor } from "~/content/testimonials";
 import { i18nFor, langFromPath, useI18n } from "~/i18n";
+import { pagePath } from "~/i18n/paths";
 import { pageMeta } from "~/seo";
 
 import type { Route } from "./+types/dev";
@@ -21,7 +22,7 @@ export function meta({ location }: Route.MetaArgs): Route.MetaDescriptors {
 }
 
 export default function Dev() {
-  const { t } = useI18n();
+  const { lang, t } = useI18n();
   const text = t.dev;
   return (
     <>
@@ -95,7 +96,7 @@ export default function Dev() {
           eyebrow={text.casesEyebrow}
           title={text.casesTitle}
           action={
-            <Link to="/cas" className="more-link">
+            <Link to={pagePath(lang, "cases")} className="more-link">
               {t.home.allCases}
             </Link>
           }

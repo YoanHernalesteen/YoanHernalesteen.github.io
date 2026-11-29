@@ -4,6 +4,7 @@ import { caseBodies } from "~/content/caseBodies";
 import type { CaseBrief, CaseStudy } from "~/content/cases";
 import { testimonialsForCase } from "~/content/testimonials";
 import { useI18n } from "~/i18n";
+import { casePath, pagePath } from "~/i18n/paths";
 
 import { TestimonialList } from "./TestimonialList";
 import { TrackBadge } from "./TrackBadge";
@@ -38,7 +39,7 @@ export function CaseArticle({ study, next }: Props) {
   return (
     <article className="page pt-12 pb-24">
       <Link
-        to="/cas"
+        to={pagePath(lang, "cases")}
         className="inline-flex min-h-11 items-center text-[15px] text-muted hover:text-ink"
       >
         {t.cases.back}
@@ -136,13 +137,13 @@ export function CaseArticle({ study, next }: Props) {
           className="mt-18 flex flex-wrap justify-between gap-4 border-t border-line pt-7"
         >
           <Link
-            to="/cas"
+            to={pagePath(lang, "cases")}
             className="inline-flex min-h-11 items-center text-muted hover:text-ink"
           >
             {t.cases.back}
           </Link>
           <Link
-            to={`/cas/${next.slug}`}
+            to={casePath(lang, next.slug)}
             className="group inline-flex flex-col items-end gap-1 text-right"
           >
             <span className="eyebrow text-xs">{t.cases.next}</span>

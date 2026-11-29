@@ -13,6 +13,7 @@ import {
 import { SiteFooter } from "~/components/SiteFooter";
 import { SiteHeader } from "~/components/SiteHeader";
 import { i18nFor, LangProvider, langFromPath, useI18n } from "~/i18n";
+import { pagePath } from "~/i18n/paths";
 import { themeInitScript } from "~/theme";
 
 import type { Route } from "./+types/root";
@@ -76,14 +77,14 @@ export default function App() {
 }
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
-  const { t } = useI18n();
+  const { lang, t } = useI18n();
   if (isRouteErrorResponse(error) && error.status === 404) {
     return (
       <div className="page py-16">
         <h1 className="font-display text-4xl font-bold">{t.notFound.title}</h1>
         <p className="mt-4 text-lg text-muted">{t.notFound.text}</p>
         <Link
-          to="/"
+          to={pagePath(lang, "home")}
           className="mt-4 inline-flex min-h-11 items-center font-semibold underline underline-offset-4"
         >
           {t.notFound.back}

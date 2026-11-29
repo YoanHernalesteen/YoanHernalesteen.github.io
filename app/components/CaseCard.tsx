@@ -2,6 +2,7 @@ import { Link } from "react-router";
 
 import type { CaseStudy } from "~/content/cases";
 import { useI18n } from "~/i18n";
+import { casePath } from "~/i18n/paths";
 
 import { TrackBadge } from "./TrackBadge";
 
@@ -37,7 +38,7 @@ export function CaseCard({ study }: { study: CaseStudy }) {
         {/* Lien étiré : son ::after couvre toute la carte, qui devient
             cliquable, mais le lien n'est nommé que par le titre. */}
         <Link
-          to={`/cas/${study.slug}`}
+          to={casePath(lang, study.slug)}
           className="after:absolute after:inset-0 after:rounded-xl focus-visible:outline-none"
         >
           {study.title[lang]}

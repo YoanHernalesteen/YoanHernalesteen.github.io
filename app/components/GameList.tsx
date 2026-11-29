@@ -2,6 +2,7 @@ import { Link } from "react-router";
 
 import type { Game } from "~/content/profile";
 import { useI18n } from "~/i18n";
+import { casePath } from "~/i18n/paths";
 
 interface Props {
   games: readonly Game[];
@@ -43,7 +44,7 @@ export function GameList({ games }: Props) {
           </p>
           {game.caseSlug && (
             <Link
-              to={`/cas/${game.caseSlug}`}
+              to={casePath(lang, game.caseSlug)}
               className="mt-auto pt-3 text-[15px] font-semibold underline-offset-4 hover:underline"
             >
               {t.cases.readCase}
