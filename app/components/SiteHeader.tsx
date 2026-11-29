@@ -5,8 +5,9 @@ import { Link, NavLink, useLocation } from "react-router";
 
 import { positionings } from "~/content/positioning";
 import { site } from "~/content/site";
-import { useI18n } from "~/i18n";
-import { pagePath } from "~/i18n/paths";
+import { LANG_NAMES, useI18n } from "~/i18n";
+import { pagePath, pathInLang } from "~/i18n/paths";
+import { LANGS } from "~/i18n/types";
 
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -52,6 +53,18 @@ export function SiteHeader() {
 
         {/* Mobile : à droite du nom. Bureau : après la navigation (order-last). */}
         <div className="flex items-center gap-2 md:order-last">
+          {/* La même page dans l'autre langue, nommée dans cette langue. */}
+          {LANGS.filter((other) => other !== lang).map((other) => (
+            <Link
+              key={other}
+              to={pathInLang(pathname, other)}
+              hrefLang={other}
+              lang={other}
+              className="inline-flex min-h-11 items-center rounded-[10px] border border-line-strong bg-surface px-3 text-[15px] font-semibold"
+            >
+              {LANG_NAMES[other]}
+            </Link>
+          ))}
           <ThemeToggle />
           <button
             ref={toggleRef}

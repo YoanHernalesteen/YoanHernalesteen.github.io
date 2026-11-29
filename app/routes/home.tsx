@@ -31,7 +31,7 @@ export function meta({ location }: Route.MetaArgs): Route.MetaDescriptors {
       path: pagePath(lang, "home"),
       lang,
     }),
-    personJsonLd(),
+    personJsonLd(lang),
   ];
 }
 

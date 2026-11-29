@@ -59,6 +59,34 @@ describe("pageMeta", () => {
     });
   });
 
+  it("relie la page à sa version dans chaque langue (hreflang)", () => {
+    const alternate = (hrefLang: string, href: string) => ({
+      tagName: "link",
+      rel: "alternate",
+      hrefLang,
+      href,
+    });
+
+    expect(meta).toContainEqual(
+      alternate("fr", "https://yoanhernalesteen.com/dev/"),
+    );
+    expect(meta).toContainEqual(
+      alternate("en", "https://yoanhernalesteen.com/en/dev/"),
+    );
+    // Version proposée aux visiteurs dont la langue n'est pas gérée.
+    expect(meta).toContainEqual(
+      alternate("x-default", "https://yoanhernalesteen.com/dev/"),
+    );
+  });
+
+  it("annonce la langue de la page et les autres langues à LinkedIn", () => {
+    expect(meta).toContainEqual({ property: "og:locale", content: "fr_FR" });
+    expect(meta).toContainEqual({
+      property: "og:locale:alternate",
+      content: "en_GB",
+    });
+  });
+
   it("donne l'image d'aperçu en adresse complète, avec ses dimensions et un texte alternatif", () => {
     const image = meta.find(
       (tag) => "property" in tag && tag.property === "og:image",

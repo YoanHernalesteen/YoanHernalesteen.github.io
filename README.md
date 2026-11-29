@@ -45,9 +45,14 @@ redirects to the home page, so printed QR codes and CVs already sent keep
 working. Each profile's CV is set in
 [`app/content/positioning.ts`](app/content/positioning.ts).
 
-**Typed translations.** UI text lives in a typed dictionary
-([`app/i18n/`](app/i18n/)). Adding `"en"` to the `Lang` type makes the
-compiler point at every missing translation.
+**French and English, typed.** French pages have no prefix, English pages
+live under `/en` (British English). Each page reads its language from the
+URL; UI text comes from a typed dictionary per language
+([`app/i18n/`](app/i18n/)), and every piece of content is typed
+`Localized<…>`, so the compiler points at any missing translation. Page
+addresses are built in [`app/i18n/paths.ts`](app/i18n/paths.ts), which also
+finds the same page in the other language for the language switcher and the
+`hreflang` tags.
 
 **No third-party requests by default.** Fonts (Inter, Space Grotesk,
 JetBrains Mono) are bundled with the site instead of loaded from Google
@@ -92,7 +97,7 @@ app/
   assets/       Images: case study screenshots, logos, game visuals (WebP)
   components/   Reusable UI (header, case cards, filter, article, video…)
   content/      Site data: positioning, case studies (TS + MDX), career, links
-  i18n/         Typed dictionaries
+  i18n/         Typed dictionaries (fr, en), language and page addresses
   routes/       One file per page, plus sitemap.xml and robots.txt
   root.tsx      Shared layout and error page
   routes.ts     Route definitions
@@ -102,11 +107,16 @@ app/
 
 ## Adding a case study
 
-1. Add an entry to `cases` in [`app/content/cases.ts`](app/content/cases.ts).
-2. Create `app/content/cases/fr/<slug>.mdx` with the text.
-3. Put its images in `app/assets/cases/<slug>/` (WebP), and import them in
-   the MDX file with a relative path.
-4. Run `npm test`: it fails if the entry and the MDX file do not match.
+1. Add an entry to `cases` in [`app/content/cases.ts`](app/content/cases.ts),
+   with its French and English text.
+2. Give it an English slug in
+   [`app/content/caseSlugs.ts`](app/content/caseSlugs.ts).
+3. Create `app/content/cases/fr/<slug>.mdx` and
+   `app/content/cases/en/<slug>.mdx` with the text, both named after the
+   French slug.
+4. Put its images in `app/assets/cases/<slug>/` (WebP), and import them in
+   the MDX files with a relative path.
+5. Run `npm test`: it fails if an entry, a slug or an MDX file is missing.
 
 The page is prerendered automatically at build time. To keep a case
 unpublished, add it to `caseDrafts.ts` and put its text in

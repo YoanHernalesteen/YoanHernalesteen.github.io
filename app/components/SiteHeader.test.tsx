@@ -3,12 +3,20 @@ import { createRoutesStub } from "react-router";
 import { describe, expect, it } from "vitest";
 
 import { positionings } from "~/content/positioning";
+import { LangProvider, langFromPath } from "~/i18n";
+import { casePath } from "~/i18n/paths";
 
 import { SiteHeader } from "./SiteHeader";
 
+// Comme dans le site, la langue vient de l'adresse (fournie par la mise en
+// page racine).
 function renderHeaderAt(path: string) {
   const Stub = createRoutesStub([{ path: "*", Component: SiteHeader }]);
-  render(<Stub initialEntries={[path]} />);
+  render(
+    <LangProvider value={langFromPath(path)}>
+      <Stub initialEntries={[path]} />
+    </LangProvider>,
+  );
 }
 
 describe("SiteHeader", () => {
@@ -65,5 +73,24 @@ describe("SiteHeader", () => {
     expect(
       screen.getByRole("button", { name: "Ouvrir le menu" }),
     ).toHaveAttribute("aria-expanded", "false");
+  });
+
+  it("propose la même page en anglais, avec sa langue annoncée", () => {
+    renderHeaderAt("/dev");
+
+    const link = screen.getByRole("link", { name: "English" });
+    expect(link).toHaveAttribute("href", "/en/dev");
+    expect(link).toHaveAttribute("hreflang", "en");
+    expect(link).toHaveAttribute("lang", "en");
+  });
+
+  it("ramène d'une étude anglaise à la même étude en français", () => {
+    const slug = "ellii-recommandation-ateliers";
+    renderHeaderAt(casePath("en", slug));
+
+    expect(screen.getByRole("link", { name: "Français" })).toHaveAttribute(
+      "href",
+      casePath("fr", slug),
+    );
   });
 });

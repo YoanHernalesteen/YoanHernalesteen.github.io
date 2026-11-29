@@ -1,6 +1,7 @@
 import { cases } from "~/content/cases";
 import { translatedCaseSlugs } from "~/content/caseSlugs";
 
+import { langFromPath } from "./index";
 import { LANGS, type Lang } from "./types";
 
 export const PAGES = ["home", "dev", "cases", "legal"] as const;
@@ -33,4 +34,20 @@ export function casePath(lang: Lang, slug: string): string {
 // L'inverse : le slug français d'une étude, d'après son adresse.
 export function slugFromUrl(lang: Lang, inUrl: string): string | undefined {
   return cases.find((study) => urlSlug(lang, study.slug) === inUrl)?.slug;
+}
+
+// La même page dans une autre langue, pour le sélecteur de langue et les
+// balises hreflang. Une page sans équivalent mène à l'accueil.
+export function pathInLang(pathname: string, target: Lang): string {
+  const path = pathname.replace(/(.)\/$/, "$1");
+  const lang = langFromPath(path);
+
+  const page = PAGES.find((candidate) => pagePath(lang, candidate) === path);
+  if (page) return pagePath(target, page);
+
+  const casesPrefix = `${pagePath(lang, "cases")}/`;
+  const slug = path.startsWith(casesPrefix)
+    ? slugFromUrl(lang, path.slice(casesPrefix.length))
+    : undefined;
+  return slug ? casePath(target, slug) : pagePath(target, "home");
 }

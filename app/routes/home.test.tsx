@@ -15,8 +15,13 @@ import Home, { meta } from "./home";
 
 const { t } = i18nFor("fr");
 
-function homeMeta() {
-  return meta({ location: { pathname: "/" } } as Route.MetaArgs);
+function homeMeta(pathname = "/") {
+  return meta({ location: { pathname } } as Route.MetaArgs);
+}
+
+function personIn(tags: ReturnType<typeof homeMeta>) {
+  const tag = tags.find((entry) => "script:ld+json" in entry);
+  return tag && "script:ld+json" in tag ? tag["script:ld+json"] : {};
 }
 
 function renderHome() {
@@ -44,8 +49,7 @@ describe("Home", () => {
   });
 
   it("décrit Yoan aux moteurs de recherche avec une fiche Person (JSON-LD)", () => {
-    const tag = homeMeta().find((entry) => "script:ld+json" in entry);
-    const person = tag && "script:ld+json" in tag ? tag["script:ld+json"] : {};
+    const person = personIn(homeMeta());
 
     expect(person).toMatchObject({
       "@context": "https://schema.org",
@@ -55,6 +59,8 @@ describe("Home", () => {
       jobTitle: site.jobTitle,
     });
     expect(person).toHaveProperty("sameAs", [site.linkedin, site.github]);
+    // Sur l'accueil anglais, la fiche pointe vers l'accueil anglais.
+    expect(personIn(homeMeta("/en"))).toHaveProperty("url", `${site.url}/en/`);
   });
 
   it("propose sous l'introduction le CV, les études de cas et le profil développeur", () => {

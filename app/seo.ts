@@ -3,7 +3,7 @@ import type { MetaDescriptor } from "react-router";
 import { cases } from "~/content/cases";
 import { site } from "~/content/site";
 import { i18nFor } from "~/i18n";
-import { casePath, pagePath } from "~/i18n/paths";
+import { casePath, pagePath, pathInLang } from "~/i18n/paths";
 import { LANGS, type Lang } from "~/i18n/types";
 
 // Adresse complète d'une page. GitHub Pages sert /dev depuis dev/index.html
@@ -48,6 +48,10 @@ export function pageMeta({
     { property: "og:type", content: "website" },
     { property: "og:site_name", content: site.name },
     { property: "og:locale", content: t.ogLocale },
+    ...LANGS.filter((other) => other !== lang).map((other) => ({
+      property: "og:locale:alternate",
+      content: i18nFor(other).t.ogLocale,
+    })),
     { property: "og:title", content: title },
     { property: "og:description", content: description },
     { property: "og:url", content: url },
@@ -57,6 +61,15 @@ export function pageMeta({
     { property: "og:image:alt", content: t.ogImageAlt },
     { name: "twitter:card", content: "summary_large_image" },
     { tagName: "link", rel: "canonical", href: url },
+    // La même page dans chaque langue ; x-default : la langue par défaut.
+    ...[...LANGS, "x-default" as const].map((hrefLang) => ({
+      tagName: "link",
+      rel: "alternate",
+      hrefLang,
+      href: absoluteUrl(
+        pathInLang(path, hrefLang === "x-default" ? LANGS[0] : hrefLang),
+      ),
+    })),
     ...(noindex ? [{ name: "robots", content: "noindex" }] : []),
   ];
 }
@@ -64,13 +77,13 @@ export function pageMeta({
 // Fiche schema.org lue par les moteurs de recherche et les assistants IA :
 // qui est Yoan et où le retrouver. React Router l'écrit dans une balise
 // <script type="application/ld+json"> au prérendu.
-export function personJsonLd(): MetaDescriptor {
+export function personJsonLd(lang: Lang): MetaDescriptor {
   return {
     "script:ld+json": {
       "@context": "https://schema.org",
       "@type": "Person",
       name: site.name,
-      url: absoluteUrl("/"),
+      url: absoluteUrl(pagePath(lang, "home")),
       jobTitle: site.jobTitle,
       sameAs: [site.linkedin, site.github],
     },

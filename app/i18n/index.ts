@@ -6,6 +6,12 @@ import { LANGS, type Dictionary, type Lang } from "./types";
 
 const DEFAULT_LANG: Lang = LANGS[0];
 
+// Nom de chaque langue, écrit dans cette langue (sélecteur de langue).
+export const LANG_NAMES: Record<Lang, string> = {
+  fr: "Français",
+  en: "English",
+};
+
 const dictionaries: Record<Lang, Dictionary> = { fr, en };
 
 // La langue d'une page se lit dans son adresse : /en/… pour l'anglais,

@@ -4,7 +4,7 @@ import { cases } from "~/content/cases";
 import routes from "~/routes";
 
 import { langFromPath } from "./index";
-import { casePath, PAGES, pagePath, slugFromUrl } from "./paths";
+import { casePath, PAGES, pagePath, pathInLang, slugFromUrl } from "./paths";
 import { LANGS } from "./types";
 
 describe("les adresses des pages", () => {
@@ -67,5 +67,35 @@ describe("la langue d'une page", () => {
 
   it("ne confond pas un mot qui commence par en avec le préfixe", () => {
     expect(langFromPath("/entreprise")).toBe("fr");
+  });
+});
+
+describe("la même page dans une autre langue", () => {
+  it("relie chaque page à son équivalent", () => {
+    for (const page of PAGES) {
+      expect(pathInLang(pagePath("fr", page), "en")).toBe(pagePath("en", page));
+      expect(pathInLang(pagePath("en", page), "fr")).toBe(pagePath("fr", page));
+    }
+  });
+
+  it("relie chaque étude de cas à sa traduction, malgré des slugs différents", () => {
+    for (const study of cases) {
+      expect(pathInLang(casePath("fr", study.slug), "en")).toBe(
+        casePath("en", study.slug),
+      );
+      expect(pathInLang(casePath("en", study.slug), "fr")).toBe(
+        casePath("fr", study.slug),
+      );
+    }
+  });
+
+  it("accepte la barre finale que GitHub Pages ajoute aux adresses", () => {
+    expect(pathInLang("/dev/", "en")).toBe("/en/dev");
+    expect(pathInLang("/en/", "fr")).toBe("/");
+  });
+
+  it("renvoie vers l'accueil quand la page n'a pas d'équivalent", () => {
+    expect(pathInLang("/produit", "en")).toBe("/en");
+    expect(pathInLang("/cas/inconnu", "en")).toBe("/en");
   });
 });
