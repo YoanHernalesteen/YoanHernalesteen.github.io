@@ -11,6 +11,8 @@ import {
   toggleTheme,
 } from "~/theme";
 
+import { useRapidClickGuard } from "./useRapidClickGuard";
+
 export function ThemeToggle() {
   const { t } = useI18n();
   const theme = useSyncExternalStore(
@@ -18,6 +20,11 @@ export function ThemeToggle() {
     getThemeSnapshot,
     getServerThemeSnapshot,
   );
+  const clickCounts = useRapidClickGuard();
+
+  const onClick = () => {
+    if (clickCounts()) setTheme(toggleTheme(theme));
+  };
 
   return (
     <button
@@ -25,7 +32,7 @@ export function ThemeToggle() {
       aria-label={t.theme.dark}
       aria-pressed={theme === "dark"}
       title={t.theme.dark}
-      onClick={() => setTheme(toggleTheme(theme))}
+      onClick={onClick}
       className="inline-flex size-11 items-center justify-center rounded-[10px] border border-line-strong bg-surface text-ink"
     >
       {/* Icônes décoratives : le nom et l'état du bouton portent
