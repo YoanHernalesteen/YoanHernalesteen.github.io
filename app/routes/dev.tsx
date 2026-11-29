@@ -9,19 +9,20 @@ import { cases, filterCases } from "~/content/cases";
 import { positionings } from "~/content/positioning";
 import { site } from "~/content/site";
 import { testimonialsFor } from "~/content/testimonials";
-import { t } from "~/i18n";
+import { i18nFor, langFromPath, useI18n } from "~/i18n";
 import { pageMeta } from "~/seo";
 
 import type { Route } from "./+types/dev";
 
-const text = t.dev;
-
-export function meta(): Route.MetaDescriptors {
-  const title = `${text.metaTitle} · ${site.name}`;
-  return pageMeta({ title, description: text.lede, path: "/dev" });
+export function meta({ location }: Route.MetaArgs): Route.MetaDescriptors {
+  const { lang, t } = i18nFor(langFromPath(location.pathname));
+  const title = `${t.dev.metaTitle} · ${site.name}`;
+  return pageMeta({ title, description: t.dev.lede, path: "/dev", lang });
 }
 
 export default function Dev() {
+  const { t } = useI18n();
+  const text = t.dev;
   return (
     <>
       <ProfileHero

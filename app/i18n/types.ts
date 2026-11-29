@@ -3,9 +3,11 @@ import type { Focus } from "~/content/positioning";
 import type { GameloftRole } from "~/content/gameloft";
 import type { CareerKind } from "~/content/profile";
 
-// Langues du site. Ajouter "en" ici obligera TypeScript à réclamer
-// la traduction partout où un texte est typé `Localized<…>`.
-export type Lang = "fr";
+// Langues du site, la langue par défaut en premier. Ajouter "en" ici
+// obligera TypeScript à réclamer la traduction partout où un texte est
+// typé `Localized<…>`.
+export const LANGS = ["fr"] as const;
+export type Lang = (typeof LANGS)[number];
 
 // Un texte disponible dans chaque langue du site.
 export type Localized<T = string> = Record<Lang, T>;
@@ -19,6 +21,8 @@ export interface Dictionary {
   skipToContent: string;
   // Texte alternatif de l'image d'aperçu des réseaux sociaux.
   ogImageAlt: string;
+  // Langue de la page pour Open Graph, par exemple « fr_FR ».
+  ogLocale: string;
   nav: {
     label: string;
     cases: string;

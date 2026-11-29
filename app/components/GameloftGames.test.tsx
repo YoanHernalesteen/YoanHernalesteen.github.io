@@ -7,9 +7,11 @@ import {
   gameloftGames,
   gamesForRole,
 } from "~/content/gameloft";
-import { t } from "~/i18n";
+import { i18nFor } from "~/i18n";
 
 import { GameloftGames } from "./GameloftGames";
+
+const { t } = i18nFor("fr");
 
 describe("GameloftGames", () => {
   it("range chaque jeu une fois, dans son groupe, du plus au moins téléchargé", () => {

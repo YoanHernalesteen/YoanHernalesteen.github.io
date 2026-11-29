@@ -1,6 +1,6 @@
 import { positionings, type Focus } from "~/content/positioning";
 import { site } from "~/content/site";
-import { t } from "~/i18n";
+import { useI18n } from "~/i18n";
 
 import { SocialLink } from "./SocialLink";
 
@@ -13,6 +13,7 @@ interface Props {
 
 // Bandeau sombre de fin de page. Cible des liens « Contact » (#contact).
 export function ContactSection({ title, lede, cvs }: Props) {
+  const { t } = useI18n();
   return (
     <section
       id="contact"

@@ -1,7 +1,7 @@
 import { Link } from "react-router";
 
 import type { Game } from "~/content/profile";
-import { LANG, t } from "~/i18n";
+import { useI18n } from "~/i18n";
 
 interface Props {
   games: readonly Game[];
@@ -9,6 +9,7 @@ interface Props {
 
 // Grille de cartes : visuel officiel avec son copyright, titre, rôle.
 export function GameList({ games }: Props) {
+  const { lang, t } = useI18n();
   return (
     <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {games.map((game) => (
@@ -20,7 +21,7 @@ export function GameList({ games }: Props) {
             <figure className="mb-3.5">
               <img
                 src={game.image.src}
-                alt={game.image.alt[LANG]}
+                alt={game.image.alt[lang]}
                 loading="lazy"
                 decoding="async"
                 className="aspect-video w-full rounded-lg object-cover"
@@ -32,13 +33,13 @@ export function GameList({ games }: Props) {
           )}
           <h3 className="text-[17px] font-semibold">{game.title}</h3>
           <p className="mt-1 font-mono text-xs text-subtle">
-            {game.meta[LANG]}
+            {game.meta[lang]}
           </p>
           {game.audience && (
-            <p className="mt-2 text-sm font-semibold">{game.audience[LANG]}</p>
+            <p className="mt-2 text-sm font-semibold">{game.audience[lang]}</p>
           )}
           <p className="mt-2 text-sm leading-normal text-muted">
-            {game.role[LANG]}
+            {game.role[lang]}
           </p>
           {game.caseSlug && (
             <Link

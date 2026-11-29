@@ -5,13 +5,14 @@ import {
   Meta,
   Links,
   Outlet,
+  useLocation,
   Scripts,
   ScrollRestoration,
 } from "react-router";
 
 import { SiteFooter } from "~/components/SiteFooter";
 import { SiteHeader } from "~/components/SiteHeader";
-import { LANG, t } from "~/i18n";
+import { i18nFor, LangProvider, langFromPath, useI18n } from "~/i18n";
 import { themeInitScript } from "~/theme";
 
 import type { Route } from "./+types/root";
@@ -35,10 +36,11 @@ export const links: Route.LinksFunction = () => [
 ];
 
 export function Layout({ children }: { children: React.ReactNode }) {
+  const { lang, t } = i18nFor(langFromPath(useLocation().pathname));
   return (
     // suppressHydrationWarning : le script ci-dessous peut ajouter data-theme
     // sur <html> avant que React ne reprenne la main ; c'est voulu.
-    <html lang={LANG} suppressHydrationWarning>
+    <html lang={lang} suppressHydrationWarning>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -48,18 +50,20 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Links />
       </head>
       <body className="flex min-h-screen flex-col font-sans">
-        <a
-          href="#contenu"
-          className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-[10px] focus:bg-surface focus:px-4 focus:py-2 focus:text-ink"
-        >
-          {t.skipToContent}
-        </a>
-        <SiteHeader />
-        {/* Pleine largeur : chaque page gère ses bandeaux et ses conteneurs. */}
-        <main id="contenu" className="flex-1">
-          {children}
-        </main>
-        <SiteFooter />
+        <LangProvider value={lang}>
+          <a
+            href="#contenu"
+            className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-[10px] focus:bg-surface focus:px-4 focus:py-2 focus:text-ink"
+          >
+            {t.skipToContent}
+          </a>
+          <SiteHeader />
+          {/* Pleine largeur : chaque page gère ses bandeaux et ses conteneurs. */}
+          <main id="contenu" className="flex-1">
+            {children}
+          </main>
+          <SiteFooter />
+        </LangProvider>
         <ScrollRestoration />
         <Scripts />
       </body>
@@ -72,6 +76,7 @@ export default function App() {
 }
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
+  const { t } = useI18n();
   if (isRouteErrorResponse(error) && error.status === 404) {
     return (
       <div className="page py-16">

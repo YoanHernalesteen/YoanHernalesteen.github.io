@@ -1,11 +1,12 @@
 import { Link } from "react-router";
 
 import type { CaseStudy } from "~/content/cases";
-import { LANG, t } from "~/i18n";
+import { useI18n } from "~/i18n";
 
 import { TrackBadge } from "./TrackBadge";
 
 export function CaseCard({ study }: { study: CaseStudy }) {
+  const { lang, t } = useI18n();
   return (
     // relative : sert de cadre au lien étiré du titre (voir plus bas).
     <article className="relative flex min-w-0 flex-col gap-3.5 rounded-xl border border-line bg-surface p-6 transition-shadow focus-within:ring-2 focus-within:ring-dev hover:shadow-md">
@@ -28,7 +29,7 @@ export function CaseCard({ study }: { study: CaseStudy }) {
           ))}
         </div>
         <span className="font-mono text-xs text-subtle">
-          {study.year[LANG]}
+          {study.year[lang]}
         </span>
       </div>
 
@@ -39,16 +40,16 @@ export function CaseCard({ study }: { study: CaseStudy }) {
           to={`/cas/${study.slug}`}
           className="after:absolute after:inset-0 after:rounded-xl focus-visible:outline-none"
         >
-          {study.title[LANG]}
+          {study.title[lang]}
         </Link>
       </h3>
 
       <p className="text-[15px] leading-[1.55] text-muted">
-        {study.summary[LANG]}
+        {study.summary[lang]}
       </p>
 
       <ul className="mt-auto flex flex-wrap gap-1.5">
-        {study.tags[LANG].map((tag) => (
+        {study.tags[lang].map((tag) => (
           <li
             key={tag}
             className="rounded-md bg-chip px-2 py-1 text-xs text-body"

@@ -3,7 +3,7 @@ import { faMoon, faSun } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useSyncExternalStore } from "react";
 
-import { t } from "~/i18n";
+import { useI18n } from "~/i18n";
 import {
   getServerThemeSnapshot,
   getThemeSnapshot,
@@ -21,6 +21,7 @@ const icons: Record<ThemeChoice, IconDefinition> = {
 };
 
 export function ThemeToggle() {
+  const { t } = useI18n();
   const theme = useSyncExternalStore(
     subscribeTheme,
     getThemeSnapshot,

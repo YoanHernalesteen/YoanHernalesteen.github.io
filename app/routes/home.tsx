@@ -15,20 +15,27 @@ import { career, games } from "~/content/profile";
 import { site } from "~/content/site";
 import { speedrunActivities } from "~/content/speedrun";
 import { testimonialsFor } from "~/content/testimonials";
-import { LANG, t } from "~/i18n";
+import { i18nFor, langFromPath, useI18n } from "~/i18n";
 import { pageMeta, personJsonLd } from "~/seo";
 
 import type { Route } from "./+types/home";
 
-export function meta(): Route.MetaDescriptors {
+export function meta({ location }: Route.MetaArgs): Route.MetaDescriptors {
+  const { lang, t } = i18nFor(langFromPath(location.pathname));
   const title = `${site.name} · ${t.home.metaTitle}`;
   return [
-    ...pageMeta({ title, description: t.home.metaDescription, path: "/" }),
+    ...pageMeta({
+      title,
+      description: t.home.metaDescription,
+      path: "/",
+      lang,
+    }),
     personJsonLd(),
   ];
 }
 
 export default function Home() {
+  const { lang, t } = useI18n();
   const featured = featuredCases(cases, "produit");
 
   return (
@@ -124,7 +131,7 @@ export default function Home() {
         <ol className="mt-10 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
           {career.map((step) => (
             <li
-              key={step.startYear + step.title[LANG]}
+              key={step.startYear + step.title[lang]}
               // Formation : ligne en pointillés ; poste : ligne pleine.
               // L'étiquette écrite reste l'information principale.
               className={`border-t-2 border-ink pt-4 ${step.kind === "formation" ? "border-dashed" : "border-solid"}`}
@@ -134,7 +141,7 @@ export default function Home() {
               <div className="flex items-start justify-between gap-3">
                 <p className="flex items-center gap-1.5 font-mono text-[13px] text-subtle">
                   <CareerKindIcon kind={step.kind} />
-                  {t.home.careerKinds[step.kind]} · {step.period[LANG]}
+                  {t.home.careerKinds[step.kind]} · {step.period[lang]}
                 </p>
                 {step.logo && (
                   <img
@@ -148,9 +155,9 @@ export default function Home() {
                   />
                 )}
               </div>
-              <p className="mt-2 font-semibold">{step.title[LANG]}</p>
+              <p className="mt-2 font-semibold">{step.title[lang]}</p>
               <p className="mt-1 text-sm leading-normal text-muted">
-                {step.details[LANG]}
+                {step.details[lang]}
               </p>
             </li>
           ))}
@@ -214,10 +221,10 @@ export default function Home() {
                 )}
               </div>
               <p className="font-mono text-[13px] text-subtle">
-                {activity.role[LANG]} · {t.home.since(activity.since)}
+                {activity.role[lang]} · {t.home.since(activity.since)}
               </p>
               <p className="text-[15px] leading-[1.6] text-body">
-                {activity.text[LANG]}
+                {activity.text[lang]}
               </p>
               {(activity.links || activity.caseSlug) && (
                 <p className="mt-auto flex flex-wrap gap-x-4 gap-y-1 pt-1 text-[15px] font-semibold">

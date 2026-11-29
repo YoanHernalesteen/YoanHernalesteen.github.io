@@ -5,7 +5,9 @@ import { describe, expect, it } from "vitest";
 import { CaseArticle } from "~/components/CaseArticle";
 import { cases, getCase, nextCase, type CaseStudy } from "~/content/cases";
 import { testimonialsForCase } from "~/content/testimonials";
-import { t } from "~/i18n";
+import { i18nFor } from "~/i18n";
+
+const { t } = i18nFor("fr");
 
 function requireCase(slug: string): CaseStudy {
   const study = getCase(slug);

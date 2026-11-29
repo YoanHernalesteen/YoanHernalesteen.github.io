@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 import type { PageTestimonial } from "~/content/testimonials";
-import { LANG } from "~/i18n";
+import { useI18n } from "~/i18n";
 
 import { TestimonialCard } from "./TestimonialCard";
 
@@ -24,13 +24,14 @@ export function TestimonialList({
   className = "grid gap-6",
   alignRows = false,
 }: Props) {
+  const { lang } = useI18n();
   const [expanded, setExpanded] = useState(false);
 
   return (
     <div className={className}>
       {items.map(({ testimonial, highlight }) => (
         <TestimonialCard
-          key={testimonial.role[LANG] + highlight[LANG]}
+          key={testimonial.role[lang] + highlight[lang]}
           testimonial={testimonial}
           highlight={highlight}
           expanded={expanded}

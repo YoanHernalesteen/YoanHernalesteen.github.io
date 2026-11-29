@@ -8,9 +8,16 @@ import { career, games } from "~/content/profile";
 import { site } from "~/content/site";
 import { speedrunActivities } from "~/content/speedrun";
 import { testimonialsFor } from "~/content/testimonials";
-import { t } from "~/i18n";
+import { i18nFor } from "~/i18n";
 
+import type { Route } from "./+types/home";
 import Home, { meta } from "./home";
+
+const { t } = i18nFor("fr");
+
+function homeMeta() {
+  return meta({ location: { pathname: "/" } } as Route.MetaArgs);
+}
 
 function renderHome() {
   const Stub = createRoutesStub([{ path: "/", Component: Home }]);
@@ -25,7 +32,7 @@ describe("Home", () => {
   });
 
   it("donne une description courte, que Google et LinkedIn n'auront pas à couper", () => {
-    const description = meta().find(
+    const description = homeMeta().find(
       (tag) => "name" in tag && tag.name === "description",
     );
 
@@ -37,7 +44,7 @@ describe("Home", () => {
   });
 
   it("décrit Yoan aux moteurs de recherche avec une fiche Person (JSON-LD)", () => {
-    const tag = meta().find((entry) => "script:ld+json" in entry);
+    const tag = homeMeta().find((entry) => "script:ld+json" in entry);
     const person = tag && "script:ld+json" in tag ? tag["script:ld+json"] : {};
 
     expect(person).toMatchObject({

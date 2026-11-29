@@ -2,17 +2,19 @@ import { CaseFilter } from "~/components/CaseFilter";
 import { GamesSection } from "~/components/GamesSection";
 import { cases, sortCasesForTrack } from "~/content/cases";
 import { site } from "~/content/site";
-import { t } from "~/i18n";
+import { i18nFor, langFromPath, useI18n } from "~/i18n";
 import { pageMeta } from "~/seo";
 
 import type { Route } from "./+types/cases";
 
-export function meta(): Route.MetaDescriptors {
+export function meta({ location }: Route.MetaArgs): Route.MetaDescriptors {
+  const { lang, t } = i18nFor(langFromPath(location.pathname));
   const title = `${t.cases.metaTitle} · ${site.name}`;
-  return pageMeta({ title, description: t.cases.intro, path: "/cas" });
+  return pageMeta({ title, description: t.cases.intro, path: "/cas", lang });
 }
 
 export default function Cases() {
+  const { t } = useI18n();
   return (
     <div className="page pt-16 pb-24 md:pt-18">
       <p className="eyebrow">{t.cases.eyebrow}</p>

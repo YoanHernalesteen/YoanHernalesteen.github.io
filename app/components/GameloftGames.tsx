@@ -5,12 +5,11 @@ import {
   gameloftGames,
   gamesForRole,
 } from "~/content/gameloft";
-import { t } from "~/i18n";
-
-const text = t.gameloft;
+import { useI18n } from "~/i18n";
 
 // La note visible « 4,4/5 », lue « 4,4 sur 5 » par les lecteurs d'écran.
 function Rating({ store, rating }: { store: string; rating: number }) {
+  const text = useI18n().t.gameloft;
   const value = formatRating(rating);
   return (
     <span>
@@ -23,6 +22,7 @@ function Rating({ store, rating }: { store: string; rating: number }) {
 // Les jeux suivis chez Gameloft, groupés selon mon rôle. Inséré dans le MDX
 // d'une étude de cas : les « ! » passent devant les styles de .case-body.
 export function GameloftGames() {
+  const text = useI18n().t.gameloft;
   return (
     <div className="my-8">
       {GAMELOFT_ROLES.map((role) => {

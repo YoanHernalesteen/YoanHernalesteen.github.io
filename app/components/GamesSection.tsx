@@ -2,10 +2,11 @@ import { GameList } from "~/components/GameList";
 import { SectionHeader, sectionLabel } from "~/components/SectionHeader";
 import { games, gamesNewestFirst } from "~/content/profile";
 import { site } from "~/content/site";
-import { t } from "~/i18n";
+import { useI18n } from "~/i18n";
 
 // Tous les jeux livrés. Cible du lien « Voir les 25 jeux » (/cas#jeux).
 export function GamesSection() {
+  const { t } = useI18n();
   return (
     <section
       id="jeux"

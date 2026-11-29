@@ -1,19 +1,22 @@
 import { site } from "~/content/site";
-import { t } from "~/i18n";
+import { i18nFor, langFromPath, useI18n } from "~/i18n";
 import { pageMeta } from "~/seo";
 
 import type { Route } from "./+types/legal";
 
-export function meta(): Route.MetaDescriptors {
+export function meta({ location }: Route.MetaArgs): Route.MetaDescriptors {
+  const { lang, t } = i18nFor(langFromPath(location.pathname));
   return pageMeta({
     title: `${t.footer.legal} · ${site.name}`,
     description: `Mentions légales du site de ${site.name}.`,
     path: "/mentions-legales",
+    lang,
     noindex: true,
   });
 }
 
 export default function Legal() {
+  const { t } = useI18n();
   return (
     <article className="case-body page max-w-[760px] py-16">
       <h1 className="font-display text-4xl font-bold">{t.footer.legal}</h1>

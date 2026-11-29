@@ -1,13 +1,14 @@
 import { useState } from "react";
 
 import { filterCases, type CaseStudy, type TrackFilter } from "~/content/cases";
-import { t } from "~/i18n";
+import { useI18n } from "~/i18n";
 
 import { CaseCard } from "./CaseCard";
 
 const FILTERS: readonly TrackFilter[] = ["tous", "dev", "produit"];
 
 export function CaseFilter({ cases }: { cases: readonly CaseStudy[] }) {
+  const { t } = useI18n();
   const [filter, setFilter] = useState<TrackFilter>("tous");
   const visible = filterCases(cases, filter);
 

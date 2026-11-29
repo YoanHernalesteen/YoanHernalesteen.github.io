@@ -2,7 +2,8 @@ import type { MetaDescriptor } from "react-router";
 
 import { cases } from "~/content/cases";
 import { site } from "~/content/site";
-import { t } from "~/i18n";
+import { i18nFor } from "~/i18n";
+import type { Lang } from "~/i18n/types";
 
 // Adresse complète d'une page. GitHub Pages sert /dev depuis dev/index.html
 // et redirige /dev vers /dev/ : on écrit donc l'adresse avec la barre finale,
@@ -24,6 +25,7 @@ interface PageMetaOptions {
   title: string;
   description: string;
   path: string;
+  lang: Lang;
   // Demande aux moteurs de recherche de ne pas indexer la page.
   noindex?: boolean;
 }
@@ -34,15 +36,17 @@ export function pageMeta({
   title,
   description,
   path,
+  lang,
   noindex = false,
 }: PageMetaOptions): MetaDescriptor[] {
+  const { t } = i18nFor(lang);
   const url = absoluteUrl(path);
   return [
     { title },
     { name: "description", content: description },
     { property: "og:type", content: "website" },
     { property: "og:site_name", content: site.name },
-    { property: "og:locale", content: "fr_FR" },
+    { property: "og:locale", content: t.ogLocale },
     { property: "og:title", content: title },
     { property: "og:description", content: description },
     { property: "og:url", content: url },

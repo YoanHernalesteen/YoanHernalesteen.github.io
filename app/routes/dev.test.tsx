@@ -6,9 +6,11 @@ import { cases, filterCases } from "~/content/cases";
 import { positionings } from "~/content/positioning";
 import { site } from "~/content/site";
 import { testimonialsFor } from "~/content/testimonials";
-import { t } from "~/i18n";
+import { i18nFor } from "~/i18n";
 
 import Dev from "./dev";
+
+const { t } = i18nFor("fr");
 
 function renderDev() {
   const Stub = createRoutesStub([{ path: "/dev", Component: Dev }]);

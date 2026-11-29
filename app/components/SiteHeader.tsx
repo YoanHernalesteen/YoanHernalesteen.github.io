@@ -5,7 +5,7 @@ import { Link, NavLink, useLocation } from "react-router";
 
 import { positionings } from "~/content/positioning";
 import { site } from "~/content/site";
-import { t } from "~/i18n";
+import { useI18n } from "~/i18n";
 
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -15,6 +15,7 @@ const linkClass =
   "inline-flex min-h-11 items-center text-[15px] text-ink underline-offset-[6px] hover:underline";
 
 export function SiteHeader() {
+  const { t } = useI18n();
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);

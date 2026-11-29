@@ -32,6 +32,7 @@ describe("pageMeta", () => {
     title: "Titre",
     description: "Description",
     path: "/dev",
+    lang: "fr",
   });
 
   it("donne le titre, la description et l'aperçu des réseaux sociaux", () => {
@@ -97,6 +98,7 @@ describe("pageMeta", () => {
       title: "T",
       description: "D",
       path: "/mentions-legales",
+      lang: "fr",
       noindex: true,
     });
 

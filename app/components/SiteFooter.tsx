@@ -1,9 +1,10 @@
 import { Link } from "react-router";
 
 import { site } from "~/content/site";
-import { t } from "~/i18n";
+import { useI18n } from "~/i18n";
 
 export function SiteFooter() {
+  const { t } = useI18n();
   return (
     <footer className="bg-night text-night-muted">
       <div className="page flex flex-wrap justify-between gap-3 py-6 text-[13px]">

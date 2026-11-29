@@ -3,6 +3,7 @@ import type { Dictionary } from "./types";
 export const fr = {
   skipToContent: "Aller au contenu",
   ogImageAlt: "Yoan Hernalesteen, Product Manager au profil technique",
+  ogLocale: "fr_FR",
   nav: {
     label: "Navigation principale",
     cases: "Études de cas",

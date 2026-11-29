@@ -2,7 +2,7 @@ import { faPlay } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useState } from "react";
 
-import { t } from "~/i18n";
+import { useI18n } from "~/i18n";
 
 interface Props {
   // Identifiant YouTube de la vidéo (la partie après « v= » dans l'URL).
@@ -15,6 +15,7 @@ interface Props {
 // Le lecteur YouTube n'est chargé qu'au clic : avant, aucune requête ne part
 // vers Google, donc aucun cookie (voir les mentions légales).
 export function YouTubeVideo({ id, title, thumbnail }: Props) {
+  const { t } = useI18n();
   const [playing, setPlaying] = useState(false);
 
   if (playing) {

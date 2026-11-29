@@ -1,10 +1,9 @@
 import { SectionHeader, sectionLabel } from "~/components/SectionHeader";
-import { t } from "~/i18n";
-
-const text = t.produit;
+import { useI18n } from "~/i18n";
 
 // Les 4 étapes de ma méthode produit, chacune avec un exemple.
 export function MethodSection() {
+  const text = useI18n().t.produit;
   return (
     <section aria-labelledby={sectionLabel("method")} className="page pt-20">
       <SectionHeader

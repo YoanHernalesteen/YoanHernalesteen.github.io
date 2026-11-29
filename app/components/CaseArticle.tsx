@@ -3,7 +3,7 @@ import { Link } from "react-router";
 import { caseBodies } from "~/content/caseBodies";
 import type { CaseBrief, CaseStudy } from "~/content/cases";
 import { testimonialsForCase } from "~/content/testimonials";
-import { LANG, t } from "~/i18n";
+import { useI18n } from "~/i18n";
 
 import { TestimonialList } from "./TestimonialList";
 import { TrackBadge } from "./TrackBadge";
@@ -23,15 +23,16 @@ interface Props {
 }
 
 export function CaseArticle({ study, next }: Props) {
+  const { lang, t } = useI18n();
   // Lecture dans une table fixe : le composant n'est pas recréé à chaque rendu.
-  const Body = caseBodies[`${LANG}/${study.slug}`];
+  const Body = caseBodies[`${lang}/${study.slug}`];
   // Couleur des numéros de section : celle de la première piste du cas.
   // Passée par une variable CSS que seul le numéro utilise (voir app.css).
   const accent =
     study.tracks[0] === "produit"
       ? "[--case-accent:var(--color-produit)]"
       : "[--case-accent:var(--color-dev)]";
-  const brief = study.brief[LANG];
+  const brief = study.brief[lang];
   const testimonials = testimonialsForCase(study.slug);
 
   return (
@@ -48,14 +49,14 @@ export function CaseArticle({ study, next }: Props) {
           <TrackBadge key={track} track={track} />
         ))}
         <span className="font-mono text-xs text-subtle uppercase">
-          {study.year[LANG]} · {study.org}
+          {study.year[lang]} · {study.org}
         </span>
       </div>
       <h1 className="mt-4 max-w-[900px] font-display text-[clamp(2.1rem,4.5vw,3.5rem)] leading-[1.08] font-bold tracking-[-0.01em]">
-        {study.title[LANG]}
+        {study.title[lang]}
       </h1>
       <p className="mt-5 max-w-[760px] text-lg leading-[1.6] text-muted md:text-xl">
-        {study.summary[LANG]}
+        {study.summary[lang]}
       </p>
 
       {/* Visuel principal, s'il existe. Il est en haut de page : chargé
@@ -64,7 +65,7 @@ export function CaseArticle({ study, next }: Props) {
         <figure className="mt-10">
           <img
             src={study.cover.src}
-            alt={study.cover.alt[LANG]}
+            alt={study.cover.alt[lang]}
             decoding="async"
             className="aspect-video w-full rounded-2xl border border-line object-cover"
           />
@@ -146,7 +147,7 @@ export function CaseArticle({ study, next }: Props) {
           >
             <span className="eyebrow text-xs">{t.cases.next}</span>
             <span className="font-display text-xl font-bold group-hover:underline">
-              {next.title[LANG]} →
+              {next.title[lang]} →
             </span>
           </Link>
         </nav>

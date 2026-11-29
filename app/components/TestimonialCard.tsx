@@ -3,7 +3,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useId } from "react";
 
 import type { Testimonial } from "~/content/testimonials";
-import { LANG, t } from "~/i18n";
+import { useI18n } from "~/i18n";
 import type { Localized } from "~/i18n/types";
 
 interface Props {
@@ -41,10 +41,11 @@ export function TestimonialCard({
   size = "default",
   aligned = false,
 }: Props) {
+  const { lang, t } = useI18n();
   const contentId = useId();
-  const paragraphs = testimonial.paragraphs[LANG];
+  const paragraphs = testimonial.paragraphs[lang];
   // Pas de dépliage si la phrase mise en avant est déjà tout le texte.
-  const hasMore = paragraphs.join(" ") !== highlight[LANG];
+  const hasMore = paragraphs.join(" ") !== highlight[lang];
   const style = sizes[size];
 
   return (
@@ -59,7 +60,7 @@ export function TestimonialCard({
       <blockquote
         className={`m-0 pb-3 before:mr-1 before:content-['«'] after:ml-1 after:content-['»'] ${style.quote}`}
       >
-        {highlight[LANG]}
+        {highlight[lang]}
       </blockquote>
 
       {/* Lignes 2 et 3 : bouton et texte déplié. Une carte sans texte de plus
@@ -117,8 +118,8 @@ export function TestimonialCard({
           />
         )}
         <span>
-          <strong className="text-ink">{testimonial.role[LANG]}</strong>
-          {testimonial.relation && <> · {testimonial.relation[LANG]}</>}
+          <strong className="text-ink">{testimonial.role[lang]}</strong>
+          {testimonial.relation && <> · {testimonial.relation[lang]}</>}
           {testimonial.translatedFrom && (
             <span className="mt-1 block font-mono text-xs text-subtle">
               {t.testimonial.translatedFrom}
