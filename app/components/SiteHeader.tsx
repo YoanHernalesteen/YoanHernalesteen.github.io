@@ -51,8 +51,9 @@ export function SiteHeader() {
           {site.name}
         </Link>
 
-        {/* Mobile : à droite du nom. Bureau : après la navigation (order-last). */}
-        <div className="flex items-center gap-2 md:order-last">
+        {/* Mobile : à droite du nom, ou à droite de la ligne suivante quand la
+            place manque (ml-auto). Bureau : après la navigation (order-last). */}
+        <div className="ml-auto flex items-center gap-2 md:order-last md:ml-0">
           {/* FR | EN : la langue de la page est active, l'autre mène à la même
               page traduite. Le nom complet, masqué, évite qu'un lecteur
               d'écran épelle le code. */}
