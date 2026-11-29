@@ -16,7 +16,7 @@ export const fr = {
       "dev-produit": "CV développeur",
       pm: "CV Product Manager",
     },
-    languages: "Langue",
+    switchLanguage: "page en français, passer en anglais",
     menuOpen: "Ouvrir le menu",
     menuClose: "Fermer le menu",
   },

@@ -1,15 +1,9 @@
-import {
-  cleanup,
-  fireEvent,
-  render,
-  screen,
-  within,
-} from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { createRoutesStub } from "react-router";
 import { describe, expect, it } from "vitest";
 
 import { positionings } from "~/content/positioning";
-import { i18nFor, LangProvider, langFromPath } from "~/i18n";
+import { LangProvider, langFromPath } from "~/i18n";
 import { casePath } from "~/i18n/paths";
 
 import { SiteHeader } from "./SiteHeader";
@@ -81,32 +75,19 @@ describe("SiteHeader", () => {
     ).toHaveAttribute("aria-expanded", "false");
   });
 
-  it("propose la même page en anglais, avec sa langue annoncée", () => {
+  it("affiche la langue de la page et mène à la même page en anglais", () => {
     renderHeaderAt("/dev");
 
-    const link = screen.getByRole("link", { name: /^EN/ });
+    const link = screen.getByRole("link", { name: /^FR/ });
     expect(link).toHaveAttribute("href", "/en/dev");
     expect(link).toHaveAttribute("hreflang", "en");
-    expect(link).toHaveAttribute("lang", "en");
-  });
-
-  it("montre la langue de la page comme active, sans lien vers elle-même", () => {
-    renderHeaderAt("/dev");
-
-    const group = screen.getByRole("group", {
-      name: i18nFor("fr").t.header.languages,
-    });
-    expect(group.querySelector("[aria-current]")).toHaveTextContent(/^FR/);
-    expect(
-      within(group).queryByRole("link", { name: /^FR/ }),
-    ).not.toBeInTheDocument();
   });
 
   it("ramène d'une étude anglaise à la même étude en français", () => {
     const slug = "ellii-recommandation-ateliers";
     renderHeaderAt(casePath("en", slug));
 
-    expect(screen.getByRole("link", { name: /^FR/ })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: /^EN/ })).toHaveAttribute(
       "href",
       casePath("fr", slug),
     );

@@ -17,7 +17,7 @@ export const en = {
       "dev-produit": "Developer CV (in French)",
       pm: "Product Manager CV (in French)",
     },
-    languages: "Language",
+    switchLanguage: "page in English, switch to French",
     menuOpen: "Open menu",
     menuClose: "Close menu",
   },

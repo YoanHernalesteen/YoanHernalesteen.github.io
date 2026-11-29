@@ -5,10 +5,10 @@ import { Link, NavLink, useLocation } from "react-router";
 
 import { positionings } from "~/content/positioning";
 import { site } from "~/content/site";
-import { LANG_NAMES, useI18n } from "~/i18n";
-import { pagePath, pathInLang } from "~/i18n/paths";
-import { LANGS } from "~/i18n/types";
+import { useI18n } from "~/i18n";
+import { pagePath } from "~/i18n/paths";
 
+import { LanguageToggle } from "./LanguageToggle";
 import { ThemeToggle } from "./ThemeToggle";
 
 const MENU_ID = "menu-principal";
@@ -54,43 +54,7 @@ export function SiteHeader() {
         {/* Mobile : à droite du nom, ou à droite de la ligne suivante quand la
             place manque (ml-auto). Bureau : après la navigation (order-last). */}
         <div className="ml-auto flex items-center gap-2 md:order-last md:ml-0">
-          {/* FR | EN : la langue de la page est active, l'autre mène à la même
-              page traduite. Le nom complet, masqué, évite qu'un lecteur
-              d'écran épelle le code. */}
-          <div
-            role="group"
-            aria-label={t.header.languages}
-            className="flex rounded-[10px] border border-line-strong bg-surface p-0.5 font-mono text-sm font-semibold"
-          >
-            {LANGS.map((each) => {
-              const label = (
-                <>
-                  {each.toUpperCase()}
-                  <span className="sr-only"> {LANG_NAMES[each]}</span>
-                </>
-              );
-              return each === lang ? (
-                <span
-                  key={each}
-                  lang={each}
-                  aria-current="true"
-                  className="inline-flex min-h-10 items-center rounded-lg bg-ink px-2.5 text-bg"
-                >
-                  {label}
-                </span>
-              ) : (
-                <Link
-                  key={each}
-                  to={pathInLang(pathname, each)}
-                  hrefLang={each}
-                  lang={each}
-                  className="inline-flex min-h-10 items-center rounded-lg px-2.5 text-muted hover:text-ink"
-                >
-                  {label}
-                </Link>
-              );
-            })}
-          </div>
+          <LanguageToggle />
           <ThemeToggle />
           <button
             ref={toggleRef}
