@@ -62,11 +62,6 @@ export default function Home() {
             </a>
           </>
         }
-        footnote={
-          <Link to={pagePath(lang, "dev")} className="more-link">
-            {t.home.devLink}
-          </Link>
-        }
       />
 
       <MethodSection />

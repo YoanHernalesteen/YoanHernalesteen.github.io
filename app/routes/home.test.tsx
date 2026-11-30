@@ -63,7 +63,7 @@ describe("Home", () => {
     expect(personIn(homeMeta("/en"))).toHaveProperty("url", `${site.url}/en/`);
   });
 
-  it("propose sous l'introduction le CV, les études de cas et le profil développeur", () => {
+  it("propose sous l'introduction le CV et les études de cas, sans renvoyer vers le profil développeur", () => {
     renderHome();
 
     const hero = screen.getByRole("heading", { level: 1 }).closest("section");
@@ -73,7 +73,8 @@ describe("Home", () => {
       .map((link) => link.getAttribute("href") ?? "");
 
     expect(hrefs).toContain(positionings.pm.cvHref.fr);
-    expect(hrefs).toContain("/dev");
+    // L'accueil reste centré sur le Product Management.
+    expect(hrefs).not.toContain("/dev");
     // Le lien vers les études de cas vise bien la section des cas.
     const anchor = hrefs.find((href) => href.startsWith("#")) ?? "";
     const target = document.getElementById(anchor.slice(1));

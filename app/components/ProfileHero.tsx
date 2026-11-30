@@ -16,19 +16,10 @@ interface Props {
   title: string;
   lede: string;
   actions: ReactNode;
-  // Lien secondaire, en plus petit sous les boutons.
-  footnote?: ReactNode;
 }
 
 // Bandeau coloré en haut de l'accueil et de /dev.
-export function ProfileHero({
-  track,
-  eyebrow,
-  title,
-  lede,
-  actions,
-  footnote,
-}: Props) {
+export function ProfileHero({ track, eyebrow, title, lede, actions }: Props) {
   const style = trackStyles[track];
 
   return (
@@ -42,7 +33,6 @@ export function ProfileHero({
           {lede}
         </p>
         <div className="mt-8 flex flex-wrap gap-3">{actions}</div>
-        {footnote && <p className="mt-4 text-sm">{footnote}</p>}
       </div>
     </section>
   );
