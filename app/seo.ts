@@ -90,11 +90,11 @@ export function personJsonLd(lang: Lang): MetaDescriptor {
   };
 }
 
-// Pages proposées aux moteurs de recherche (les mentions légales n'y sont pas).
+// Pages proposées aux moteurs de recherche. Les mentions légales et le
+// profil développeur n'y sont pas : le site met en avant le profil produit.
 export function sitemapPaths(): string[] {
   return LANGS.flatMap((lang) => [
     pagePath(lang, "home"),
-    pagePath(lang, "dev"),
     pagePath(lang, "cases"),
     ...cases.map((study) => casePath(lang, study.slug)),
   ]);

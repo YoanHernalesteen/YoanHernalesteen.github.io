@@ -8,7 +8,8 @@ import { site } from "~/content/site";
 import { testimonialsFor } from "~/content/testimonials";
 import { i18nFor } from "~/i18n";
 
-import Dev from "./dev";
+import type { Route } from "./+types/dev";
+import Dev, { meta } from "./dev";
 
 const { t } = i18nFor("fr");
 
@@ -18,6 +19,17 @@ function renderDev() {
 }
 
 describe("la page /dev", () => {
+  it("demande aux moteurs de recherche de ne pas l'indexer, dans chaque langue", () => {
+    for (const pathname of ["/dev", "/en/dev"]) {
+      const tags = meta({ location: { pathname } } as Route.MetaArgs);
+
+      expect(tags, pathname).toContainEqual({
+        name: "robots",
+        content: "noindex",
+      });
+    }
+  });
+
   // Le CV développeur n'est plus à jour : /dev propose le CV Product Manager.
   it("ne propose que le CV Product Manager, avec le GitHub", () => {
     renderDev();

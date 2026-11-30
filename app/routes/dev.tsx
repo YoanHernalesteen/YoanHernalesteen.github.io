@@ -23,6 +23,9 @@ export function meta({ location }: Route.MetaArgs): Route.MetaDescriptors {
     description: t.dev.lede,
     path: pagePath(lang, "dev"),
     lang,
+    // Page gardée pour les liens existants, sans lien depuis le site : le
+    // profil mis en avant est celui de Product Manager.
+    noindex: true,
   });
 }
 

@@ -142,7 +142,7 @@ describe("le sitemap", () => {
   it("liste les pages publiques et chaque étude de cas", () => {
     const paths = sitemapPaths();
 
-    expect(paths).toEqual(expect.arrayContaining(["/", "/dev", "/cas"]));
+    expect(paths).toEqual(expect.arrayContaining(["/", "/cas", "/en/cases"]));
     for (const study of cases) {
       expect(paths).toContain(`/cas/${study.slug}`);
     }
@@ -150,6 +150,11 @@ describe("le sitemap", () => {
 
   it("n'inclut pas les mentions légales", () => {
     expect(sitemapPaths()).not.toContain("/mentions-legales");
+  });
+
+  it("n'inclut pas le profil développeur, dans aucune langue", () => {
+    expect(sitemapPaths()).not.toContain("/dev");
+    expect(sitemapPaths()).not.toContain("/en/dev");
   });
 
   it("produit un XML avec une adresse complète par page", () => {
