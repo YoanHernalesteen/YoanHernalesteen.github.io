@@ -12,10 +12,10 @@ export const en = {
     contact: "Contact",
   },
   header: {
-    cv: "Download my CV (in French)",
+    cv: "Download my CV",
     cvByFocus: {
-      "dev-produit": "Developer CV (in French)",
-      pm: "Product Manager CV (in French)",
+      "dev-produit": "Developer CV",
+      pm: "Product Manager CV",
     },
     switchLanguage: "page in English, switch to French",
     menuOpen: "Open menu",
@@ -76,7 +76,7 @@ export const en = {
     eyebrow: "On the code side",
     title: "I code in Ruby on Rails, with 16 years of product culture.",
     lede: "At Ellii, from April to November 2026, I built front-end and back-end features for the full redesign of an online workshop platform for seniors, tested with RSpec. I've been using React and Next.js on personal projects since 2021, and I'm learning TypeScript with this site.",
-    cvCta: "Download my CV (in French)",
+    cvCta: "Download my CV",
     githubCta: "See my GitHub",
     stackEyebrow: "My stack",
     stack: [
@@ -115,7 +115,7 @@ export const en = {
   produit: {
     title: "A Product Manager who understands code.",
     lede: "16 years designing products for very different audiences: mobile players at Gameloft and Ubisoft, console and PC players at Don't Nod, then seniors at Ellii. I write specs, prioritise with the team, test with users and track KPIs. At Ubisoft, I managed 4 game designers; at Ellii, I held a hybrid product and tech role, all the way to writing Ruby on Rails code.",
-    cvCta: "Download my CV (in French)",
+    cvCta: "Download my CV",
     casesCta: "See the product case studies",
     methodEyebrow: "My method",
     methodTitle: "Understand, prioritise, ship, measure",

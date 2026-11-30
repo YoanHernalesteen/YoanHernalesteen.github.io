@@ -72,7 +72,7 @@ describe("Home", () => {
       .getAllByRole("link")
       .map((link) => link.getAttribute("href") ?? "");
 
-    expect(hrefs).toContain(positionings.pm.cvHref);
+    expect(hrefs).toContain(positionings.pm.cvHref.fr);
     expect(hrefs).toContain("/dev");
     // Le lien vers les études de cas vise bien la section des cas.
     const anchor = hrefs.find((href) => href.startsWith("#")) ?? "";
@@ -261,7 +261,7 @@ describe("Home", () => {
     const cvLinks = within(contact).getAllByRole("link", { name: /^CV / });
 
     expect(cvLinks.map((link) => link.getAttribute("href"))).toEqual([
-      positionings.pm.cvHref,
+      positionings.pm.cvHref.fr,
     ]);
   });
 });

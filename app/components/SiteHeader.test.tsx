@@ -3,7 +3,7 @@ import { createRoutesStub } from "react-router";
 import { describe, expect, it } from "vitest";
 
 import { positionings } from "~/content/positioning";
-import { LangProvider, langFromPath } from "~/i18n";
+import { i18nFor, LangProvider, langFromPath } from "~/i18n";
 import { casePath } from "~/i18n/paths";
 
 import { SiteHeader } from "./SiteHeader";
@@ -46,14 +46,15 @@ describe("SiteHeader", () => {
     );
   });
 
-  it("propose le CV Product Manager partout, /dev compris", () => {
-    for (const path of ["/", "/dev"]) {
+  it("propose le CV Product Manager de la langue de la page, /dev compris", () => {
+    for (const path of ["/", "/dev", "/en", "/en/dev"]) {
+      const lang = langFromPath(path);
       renderHeaderAt(path);
 
       expect(
-        screen.getByRole("link", { name: "Télécharger mon CV" }),
+        screen.getByRole("link", { name: i18nFor(lang).t.header.cv }),
         path,
-      ).toHaveAttribute("href", positionings.pm.cvHref);
+      ).toHaveAttribute("href", positionings.pm.cvHref[lang]);
       cleanup();
     }
   });

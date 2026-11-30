@@ -39,7 +39,7 @@ export default function Dev() {
         actions={
           <>
             <a
-              href={positionings.pm.cvHref}
+              href={positionings.pm.cvHref[lang]}
               className={heroButton.primary("dev")}
             >
               {text.cvCta}

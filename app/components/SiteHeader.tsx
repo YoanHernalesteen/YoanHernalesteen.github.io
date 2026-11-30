@@ -93,7 +93,7 @@ export function SiteHeader() {
             {t.nav.contact}
           </a>
           <a
-            href={positionings.pm.cvHref}
+            href={positionings.pm.cvHref[lang]}
             onClick={close}
             className="inline-flex min-h-11 items-center justify-center rounded-[10px] bg-ink px-[18px] font-semibold text-bg hover:opacity-90"
           >

@@ -13,7 +13,7 @@ interface Props {
 
 // Bandeau sombre de fin de page. Cible des liens « Contact » (#contact).
 export function ContactSection({ title, lede, cvs }: Props) {
-  const { t } = useI18n();
+  const { lang, t } = useI18n();
   return (
     <section
       id="contact"
@@ -41,7 +41,7 @@ export function ContactSection({ title, lede, cvs }: Props) {
           {cvs.map((focus) => (
             <a
               key={focus}
-              href={positionings[focus].cvHref}
+              href={positionings[focus].cvHref[lang]}
               className="flex min-h-13 items-center justify-between rounded-[10px] bg-night-ink px-5 font-semibold text-night hover:opacity-90"
             >
               {t.header.cvByFocus[focus]}

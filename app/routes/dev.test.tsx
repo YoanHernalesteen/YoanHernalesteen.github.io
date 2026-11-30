@@ -28,7 +28,7 @@ describe("la page /dev", () => {
 
     expect(cvLinks.length).toBeGreaterThan(0);
     for (const link of cvLinks) {
-      expect(link).toHaveAttribute("href", positionings.pm.cvHref);
+      expect(link).toHaveAttribute("href", positionings.pm.cvHref.fr);
     }
     for (const link of screen.getAllByRole("link", { name: /GitHub/ })) {
       expect(link).toHaveAttribute("href", site.github);
