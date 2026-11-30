@@ -37,6 +37,15 @@ describe("SiteHeader", () => {
     );
   });
 
+  it("reste sur la page pour le contact de l'accueil, même avec la barre finale de GitHub Pages", () => {
+    renderHeaderAt("/en/");
+
+    expect(screen.getByRole("link", { name: "Contact" })).toHaveAttribute(
+      "href",
+      "#contact",
+    );
+  });
+
   it("renvoie vers le contact de l'accueil depuis une page sans bloc contact", () => {
     renderHeaderAt("/cas");
 

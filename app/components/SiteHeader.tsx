@@ -6,7 +6,7 @@ import { Link, NavLink, useLocation } from "react-router";
 import { positionings } from "~/content/positioning";
 import { site } from "~/content/site";
 import { useI18n } from "~/i18n";
-import { pagePath } from "~/i18n/paths";
+import { pagePath, withoutTrailingSlash } from "~/i18n/paths";
 
 import { LanguageToggle } from "./LanguageToggle";
 import { ThemeToggle } from "./ThemeToggle";
@@ -18,7 +18,7 @@ const linkClass =
 
 export function SiteHeader() {
   const { lang, t } = useI18n();
-  const { pathname } = useLocation();
+  const pathname = withoutTrailingSlash(useLocation().pathname);
   const [open, setOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
 

@@ -36,10 +36,16 @@ export function slugFromUrl(lang: Lang, inUrl: string): string | undefined {
   return cases.find((study) => urlSlug(lang, study.slug) === inUrl)?.slug;
 }
 
+// GitHub Pages sert /en sous l'adresse /en/ : on compare les adresses sans
+// leur barre finale (sauf l'accueil français, « / »).
+export function withoutTrailingSlash(pathname: string): string {
+  return pathname.replace(/(.)\/$/, "$1");
+}
+
 // La même page dans une autre langue, pour le sélecteur de langue et les
 // balises hreflang. Une page sans équivalent mène à l'accueil.
 export function pathInLang(pathname: string, target: Lang): string {
-  const path = pathname.replace(/(.)\/$/, "$1");
+  const path = withoutTrailingSlash(pathname);
   const lang = langFromPath(path);
 
   const page = PAGES.find((candidate) => pagePath(lang, candidate) === path);
