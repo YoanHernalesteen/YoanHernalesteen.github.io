@@ -14,19 +14,30 @@ export function absoluteUrl(path: string): string {
   return new URL(withSlash, site.url).href;
 }
 
-// Image de l'aperçu LinkedIn (1200 × 627, le format conseillé), fichier
-// dans public/. Les dimensions évitent un aperçu réduit au premier partage.
-export const ogImage = {
-  path: "/og-image.png",
-  width: 1200,
-  height: 627,
+// Images de l'aperçu LinkedIn, au format conseillé de 1200 × 627. Les
+// dimensions annoncées évitent un aperçu réduit au premier partage.
+export const ogImage = { width: 1200, height: 627 };
+
+// Image par défaut de chaque langue (public/), avec le texte de cette langue.
+export const defaultOgImages: Record<Lang, string> = {
+  fr: "/og-image.png",
+  en: "/og-image-en.png",
 };
+
+// Image propre à une étude de cas (public/og/), composée à partir de son
+// visuel de couverture et de son titre. En JPEG : LinkedIn ne lit pas
+// toujours le WebP.
+export function caseOgImage(lang: Lang, slug: string): string {
+  return `/og/${lang}/${slug}.jpg`;
+}
 
 interface PageMetaOptions {
   title: string;
   description: string;
   path: string;
   lang: Lang;
+  // Image d'aperçu propre à la page ; sinon, celle de la langue.
+  image?: { path: string; alt: string };
   // Demande aux moteurs de recherche de ne pas indexer la page.
   noindex?: boolean;
 }
@@ -38,9 +49,11 @@ export function pageMeta({
   description,
   path,
   lang,
+  image,
   noindex = false,
 }: PageMetaOptions): MetaDescriptor[] {
   const { t } = i18nFor(lang);
+  const preview = image ?? { path: defaultOgImages[lang], alt: t.ogImageAlt };
   const url = absoluteUrl(path);
   return [
     { title },
@@ -55,10 +68,10 @@ export function pageMeta({
     { property: "og:title", content: title },
     { property: "og:description", content: description },
     { property: "og:url", content: url },
-    { property: "og:image", content: new URL(ogImage.path, site.url).href },
+    { property: "og:image", content: new URL(preview.path, site.url).href },
     { property: "og:image:width", content: String(ogImage.width) },
     { property: "og:image:height", content: String(ogImage.height) },
-    { property: "og:image:alt", content: t.ogImageAlt },
+    { property: "og:image:alt", content: preview.alt },
     { name: "twitter:card", content: "summary_large_image" },
     { tagName: "link", rel: "canonical", href: url },
     // La même page dans chaque langue ; x-default : la langue par défaut.

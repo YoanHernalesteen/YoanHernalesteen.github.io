@@ -116,7 +116,10 @@ app/
    French slug.
 4. Put its images in `app/assets/cases/<slug>/` (WebP), and import them in
    the MDX files with a relative path.
-5. Run `npm test`: it fails if an entry, a slug or an MDX file is missing.
+5. Add its LinkedIn preview images, `public/og/fr/<slug>.jpg` and
+   `public/og/en/<slug>.jpg` (1200 × 627 JPEG: cover image and title).
+6. Run `npm test`: it fails if an entry, a slug, an MDX file or a preview
+   image is missing.
 
 The page is prerendered automatically at build time. To keep a case
 unpublished, add it to `caseDrafts.ts` and put its text in

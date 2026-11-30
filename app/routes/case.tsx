@@ -5,7 +5,7 @@ import { cases, getCase, nextCase } from "~/content/cases";
 import { site } from "~/content/site";
 import { i18nFor, langFromPath } from "~/i18n";
 import { casePath, slugFromUrl } from "~/i18n/paths";
-import { pageMeta } from "~/seo";
+import { caseOgImage, pageMeta } from "~/seo";
 
 import type { Route } from "./+types/case";
 
@@ -32,6 +32,10 @@ export function meta({
     description: loaderData.summary[lang],
     path: casePath(lang, loaderData.slug),
     lang,
+    image: {
+      path: caseOgImage(lang, loaderData.slug),
+      alt: loaderData.title[lang],
+    },
   });
 }
 

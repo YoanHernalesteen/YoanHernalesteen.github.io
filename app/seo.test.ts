@@ -4,15 +4,38 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 
 import { cases } from "~/content/cases";
+import { LANGS } from "~/i18n/types";
 
 import {
   absoluteUrl,
   buildRobots,
   buildSitemap,
+  caseOgImage,
+  defaultOgImages,
   ogImage,
   pageMeta,
   sitemapPaths,
 } from "./seo";
+
+// Dans un JPEG, les dimensions sont dans le segment « début d'image »
+// (marqueurs 0xC0 à 0xCF, sauf C4, C8 et CC), après la hauteur du segment.
+function jpegSize(file: Buffer): { width: number; height: number } {
+  let offset = 2;
+  while (offset < file.length) {
+    const marker = file[offset + 1];
+    const length = file.readUInt16BE(offset + 2);
+    const isFrame =
+      marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker);
+    if (isFrame) {
+      return {
+        height: file.readUInt16BE(offset + 5),
+        width: file.readUInt16BE(offset + 7),
+      };
+    }
+    offset += 2 + length;
+  }
+  throw new Error("dimensions introuvables dans le JPEG");
+}
 
 describe("absoluteUrl", () => {
   it("donne l'adresse complète de l'accueil", () => {
@@ -113,12 +136,60 @@ describe("pageMeta", () => {
     });
   });
 
-  it("annonce les dimensions réelles du fichier de l'image d'aperçu", () => {
-    // Dans un PNG, la largeur et la hauteur sont aux octets 16 à 23.
-    const png = readFileSync(path.join("public", ogImage.path));
+  it("annonce les dimensions réelles de l'image d'aperçu de chaque langue", () => {
+    for (const lang of LANGS) {
+      // Dans un PNG, la largeur et la hauteur sont aux octets 16 à 23.
+      const png = readFileSync(path.join("public", defaultOgImages[lang]));
 
-    expect(png.readUInt32BE(16)).toBe(ogImage.width);
-    expect(png.readUInt32BE(20)).toBe(ogImage.height);
+      expect(png.readUInt32BE(16), lang).toBe(ogImage.width);
+      expect(png.readUInt32BE(20), lang).toBe(ogImage.height);
+    }
+  });
+
+  it("montre l'image d'aperçu anglaise sur les pages anglaises", () => {
+    const english = pageMeta({
+      title: "T",
+      description: "D",
+      path: "/en/dev",
+      lang: "en",
+    });
+
+    expect(english).toContainEqual({
+      property: "og:image",
+      content: "https://yoanhernalesteen.com/og-image-en.png",
+    });
+  });
+
+  it("utilise l'image propre à une page quand elle en a une", () => {
+    const withImage = pageMeta({
+      title: "T",
+      description: "D",
+      path: "/cas/media-trackr",
+      lang: "fr",
+      image: { path: "/og/fr/media-trackr.jpg", alt: "Media Trackr" },
+    });
+
+    expect(withImage).toContainEqual({
+      property: "og:image",
+      content: "https://yoanhernalesteen.com/og/fr/media-trackr.jpg",
+    });
+    expect(withImage).toContainEqual({
+      property: "og:image:alt",
+      content: "Media Trackr",
+    });
+  });
+
+  it("a une image d'aperçu par étude de cas et par langue, aux bonnes dimensions", () => {
+    for (const lang of LANGS) {
+      for (const study of cases) {
+        const file = path.join("public", caseOgImage(lang, study.slug));
+
+        expect(jpegSize(readFileSync(file)), file).toEqual({
+          width: ogImage.width,
+          height: ogImage.height,
+        });
+      }
+    }
   });
 
   it("peut demander aux moteurs de ne pas indexer la page", () => {
