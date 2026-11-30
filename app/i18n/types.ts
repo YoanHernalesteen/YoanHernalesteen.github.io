@@ -135,6 +135,8 @@ export interface Dictionary {
     // Mention sous une recommandation lue dans une autre langue que celle
     // de son auteur, indexée par la langue d'origine.
     translatedFrom: Record<Lang, string>;
+    // Guillemets autour de la phrase mise en avant, espaces comprises.
+    quotes: { open: string; close: string };
   };
   contact: {
     availability: string;

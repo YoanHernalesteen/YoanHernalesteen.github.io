@@ -164,6 +164,7 @@ export const en = {
       fr: "Translated from French",
       en: "Translated from English",
     },
+    quotes: { open: "“", close: "”" },
   },
   contact: {
     availability: "Available immediately.",
@@ -186,7 +187,7 @@ export const en = {
       produit: "Product",
     },
     resultCount: (count) =>
-      count > 1 ? `${count} case studies` : `${count} case study`,
+      count === 1 ? `${count} case study` : `${count} case studies`,
     readCase: "Read the case study →",
     testimonialsTitle: "Recommendations",
     back: "← All case studies",

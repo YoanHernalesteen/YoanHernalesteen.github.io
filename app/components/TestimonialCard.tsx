@@ -1,6 +1,6 @@
 import { faChevronDown } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { useId } from "react";
+import { useId, type CSSProperties } from "react";
 
 import type { Testimonial } from "~/content/testimonials";
 import { useI18n } from "~/i18n";
@@ -56,9 +56,18 @@ export function TestimonialCard({
     <figure
       className={`m-0 flex min-w-0 flex-col border border-line bg-surface ${aligned ? "md:row-span-4 md:grid md:grid-rows-subgrid md:gap-y-0" : ""} ${style.figure}`}
     >
-      {/* Guillemets ajoutés en CSS : le texte reste celui de la personne. */}
+      {/* Guillemets ajoutés en CSS, selon la langue : le texte reste celui de
+          la personne. Les variables CSS passent les guillemets du
+          dictionnaire aux pseudo-éléments ; `as CSSProperties` autorise ces
+          propriétés personnalisées, inconnues du type de React. */}
       <blockquote
-        className={`m-0 pb-3 before:mr-1 before:content-['«'] after:ml-1 after:content-['»'] ${style.quote}`}
+        style={
+          {
+            "--quote-open": JSON.stringify(t.testimonial.quotes.open),
+            "--quote-close": JSON.stringify(t.testimonial.quotes.close),
+          } as CSSProperties
+        }
+        className={`m-0 pb-3 before:content-(--quote-open) after:content-(--quote-close) ${style.quote}`}
       >
         {highlight[lang]}
       </blockquote>

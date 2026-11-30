@@ -164,6 +164,7 @@ export const fr = {
       fr: "Traduit du français",
       en: "Traduit de l'anglais",
     },
+    quotes: { open: "«\u00a0", close: "\u00a0»" },
   },
   contact: {
     availability: "Disponible immédiatement.",
