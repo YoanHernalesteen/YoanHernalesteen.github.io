@@ -127,6 +127,12 @@ describe("la liste des études de cas", () => {
     }
   });
 
+  it("affiche l'étiquette Produit avant Dev sur les études des 2 pistes", () => {
+    for (const study of cases.filter((c) => c.tracks.length > 1)) {
+      expect(study.tracks[0], study.slug).toBe("produit");
+    }
+  });
+
   it("a exactement un fichier MDX par cas, dans chaque langue", () => {
     // Glob paresseux : on lit seulement les noms de fichiers, sans les compiler.
     const files = Object.keys(import.meta.glob("./cases/*/*.mdx"));
