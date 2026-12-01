@@ -199,7 +199,7 @@ export const games: readonly Game[] = [
     meta: { fr: "Don't Nod · 2023", en: "Don't Nod · 2023" },
     role: {
       fr: "Level design de plusieurs niveaux, playtests, et mise en place de l'accessibilité : simplification des contrôles (Unreal 5).",
-      en: "Level design of several levels, playtests, and accessibility work: simplified controls (Unreal 5).",
+      en: "Designed several levels, playtests, and accessibility work: simplified controls (Unreal 5).",
     },
     image: {
       src: jusantImage,

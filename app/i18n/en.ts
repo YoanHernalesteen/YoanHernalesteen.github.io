@@ -134,7 +134,7 @@ export const en = {
       },
       {
         title: "Measure",
-        text: "Event tracking plan in PostHog, metrics, iterations. At Ubisoft, an A/B test settled between 2 tutorials: 80% completion for the guided version, against less than 50%.",
+        text: "Event tracking plan in PostHog, metrics, iterations. At Ubisoft, an A/B test decided between two tutorials: 80% completion for the guided version, compared with under 50%.",
       },
     ],
   },

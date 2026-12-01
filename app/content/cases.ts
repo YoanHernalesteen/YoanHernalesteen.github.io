@@ -126,7 +126,7 @@ export const cases: readonly CaseStudy[] = [
       fr: {
         role: "Produit et développement full-stack : analyse des données, conception et validation du modèle de prévision, propositions de planning ; intégration dans l'application (back, front, tests)",
         period: "2026 · septembre → novembre",
-        team: "Moi, avec une revue du code par l'équipe technique",
+        team: "En autonomie, avec une revue du code par l'équipe technique",
         tools:
           "Ruby on Rails, Minitest, Turbo/Stimulus, PostgreSQL, Solid Cache, PostHog, Linear",
         shows:
@@ -135,7 +135,7 @@ export const cases: readonly CaseStudy[] = [
       en: {
         role: "Product and full-stack development: data analysis, design and validation of the forecasting model, schedule proposals; integration into the app (back end, front end, tests)",
         period: "2026 · September → November",
-        team: "Me, with code review by the tech team",
+        team: "Independently, with code review by the tech team",
         tools:
           "Ruby on Rails, Minitest, Turbo/Stimulus, PostgreSQL, Solid Cache, PostHog, Linear",
         shows: "Data analysis, product decisions, building an internal tool",
@@ -150,7 +150,7 @@ export const cases: readonly CaseStudy[] = [
     },
     summary: {
       fr: "Diriger le design d'un RPG mobile free-to-play pendant 2 ans, et départager 2 tutoriels en A/B test : le tutoriel guidé atteint 80 % de complétion, contre moins de 50 % pour la version libre.",
-      en: "Leading the design of a free-to-play mobile RPG for 2 years, and settling between 2 tutorials with an A/B test: the guided tutorial reached 80% completion, against less than 50% for the open version.",
+      en: "Leading the design of a free-to-play mobile RPG for 2 years, and choosing between two tutorials with an A/B test: the guided tutorial reached 80% completion, compared with under 50% for the open version.",
     },
     tracks: ["produit"],
     year: { fr: "2016 – 2019", en: "2016 – 2019" },
