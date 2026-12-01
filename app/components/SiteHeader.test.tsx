@@ -85,10 +85,10 @@ describe("SiteHeader", () => {
     ).toHaveAttribute("aria-expanded", "false");
   });
 
-  it("affiche la langue de la page et mène à la même page en anglais", () => {
+  it("affiche la langue de destination et mène à la même page en anglais", () => {
     renderHeaderAt("/dev");
 
-    const link = screen.getByRole("link", { name: /^FR/ });
+    const link = screen.getByRole("link", { name: /^EN/ });
     expect(link).toHaveAttribute("href", "/en/dev");
     expect(link).toHaveAttribute("hreflang", "en");
   });
@@ -97,7 +97,7 @@ describe("SiteHeader", () => {
     const slug = "ellii-recommandation-ateliers";
     renderHeaderAt(casePath("en", slug));
 
-    expect(screen.getByRole("link", { name: /^EN/ })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: /^FR/ })).toHaveAttribute(
       "href",
       casePath("fr", slug),
     );

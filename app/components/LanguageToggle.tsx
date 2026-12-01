@@ -6,8 +6,7 @@ import { LANGS } from "~/i18n/types";
 
 import { useRapidClickGuard } from "./useRapidClickGuard";
 
-// Comme le bouton de thème : affiche l'état actuel (la langue de la page) et
-// passe à l'état suivant, ici la même page dans la langue suivante.
+// Affiche la langue de destination et mène à la même page dans cette langue.
 export function LanguageToggle() {
   const { lang, t } = useI18n();
   const { pathname } = useLocation();
@@ -25,7 +24,7 @@ export function LanguageToggle() {
       }}
       className="inline-flex size-11 items-center justify-center rounded-[10px] border border-line-strong bg-surface font-mono text-sm font-semibold text-ink"
     >
-      {lang.toUpperCase()}
+      {next.toUpperCase()}
       <span className="sr-only">, {t.header.switchLanguage}</span>
     </Link>
   );

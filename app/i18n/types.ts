@@ -34,7 +34,8 @@ export interface Dictionary {
     cv: string;
     // Nom de chaque CV dans le bloc contact.
     cvByFocus: Record<Focus, string>;
-    // Suite du nom du bouton de langue, lue après le code « FR » ou « EN ».
+    // Suite du nom du bouton de langue, lue après le code de la langue de
+    // destination (« EN » sur une page française).
     switchLanguage: string;
     menuOpen: string;
     menuClose: string;
