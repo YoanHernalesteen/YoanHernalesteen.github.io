@@ -130,11 +130,11 @@ export const fr = {
       },
       {
         title: "Livrer",
-        text: "Scrum sur tous mes postes, specs claires pour les développeurs, recette et validation. 25 jeux livrés, dont 15 free-to-play suivis avec 6 studios internationaux chez Gameloft.",
+        text: "Scrum sur tous mes postes, specs claires pour les développeurs, recette et validation. 25 jeux livrés, dont 15 free-to-play suivis avec 6 studios internationaux chez Gameloft.",
       },
       {
         title: "Mesurer",
-        text: "Plan de suivi des événements dans PostHog, indicateurs, itérations. Chez Ubisoft, un A/B test a départagé 2 tutoriels : 80 % de complétion pour la version guidée, contre moins de 50 %.",
+        text: "Plan de suivi des événements dans PostHog, indicateurs, itérations. Chez Ubisoft, un A/B test a départagé 2 tutoriels : 80 % de complétion pour la version guidée, contre moins de 50 %.",
       },
     ],
   },

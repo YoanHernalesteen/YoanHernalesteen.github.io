@@ -55,7 +55,7 @@ export const cases: readonly CaseStudy[] = [
       en: "Ellii: rebuilding the app and validating it with 12 seniors",
     },
     summary: {
-      fr: "Construire une partie des pages publiques de la refonte, la valider auprès de 12 membres seniors, puis relancer les membres avec Customer.io : abandons au paiement passés de 23 % à 15 % avec la refonte et les relances, absences aux ateliers divisées par 2.",
+      fr: "Construire une partie des pages publiques de la refonte, la valider auprès de 12 membres seniors, puis relancer les membres avec Customer.io : abandons au paiement passés de 23 % à 15 % avec la refonte et les relances, absences aux ateliers divisées par 2.",
       en: "Building part of the redesign's public pages, validating it with 12 senior members, then re-engaging members with Customer.io: checkout drop-off down from 23% to 15% with the redesign and the reminders, workshop no-shows halved.",
     },
     tracks: ["produit", "dev"],
@@ -104,7 +104,7 @@ export const cases: readonly CaseStudy[] = [
       en: "Ellii: recommending which workshops to schedule from the data",
     },
     summary: {
-      fr: "Prévoir, avant de publier une séance, son risque d'annulation et le nombre de participants attendus, pour aider l'équipe à construire le planning : +38 % de réservations sur les premières semaines, hors effet de la refonte.",
+      fr: "Prévoir, avant de publier une séance, son risque d'annulation et le nombre de participants attendus, pour aider l'équipe à construire le planning : +38 % de réservations sur les premières semaines, hors effet de la refonte.",
       en: "Predicting, before a session is published, its risk of cancellation and expected attendance, to help the team build the schedule: +38% bookings over the first weeks, excluding the effect of the redesign.",
     },
     tracks: ["produit", "dev"],
@@ -149,7 +149,7 @@ export const cases: readonly CaseStudy[] = [
       en: "Ubisoft · Mighty Quest: guiding players from the very first session",
     },
     summary: {
-      fr: "Diriger le design d'un RPG mobile free-to-play pendant 2 ans, et départager 2 tutoriels en A/B test : le tutoriel guidé atteint 80 % de complétion, contre moins de 50 % pour la version libre.",
+      fr: "Diriger le design d'un RPG mobile free-to-play pendant 2 ans, et départager 2 tutoriels en A/B test : le tutoriel guidé atteint 80 % de complétion, contre moins de 50 % pour la version libre.",
       en: "Leading the design of a free-to-play mobile RPG for 2 years, and choosing between two tutorials with an A/B test: the guided tutorial reached 80% completion, compared with under 50% for the open version.",
     },
     tracks: ["produit"],
@@ -170,7 +170,7 @@ export const cases: readonly CaseStudy[] = [
     },
     brief: {
       fr: {
-        role: "Senior Game Designer, faisant fonction de lead design pendant 2 ans",
+        role: "Senior Game Designer, faisant fonction de lead design pendant 2 ans",
         period:
           "Septembre 2016 – avril 2019 · soft launch en janvier 2017, sortie mondiale en juillet 2019",
         team: "4 game designers encadrés (level design, monétisation, systèmes), dont un stagiaire",
@@ -194,7 +194,7 @@ export const cases: readonly CaseStudy[] = [
       en: "Gameloft: overseeing the design of free-to-play games across several studios",
     },
     summary: {
-      fr: "Suivre le design de 15 jeux mobiles dans 6 studios, du concept aux mises à jour : Dragon Mania Legends dépasse les 100 millions de téléchargements, et un prototype que j'ai co-réalisé est devenu Iron Blade.",
+      fr: "Suivre le design de 15 jeux mobiles dans 6 studios, du concept aux mises à jour : Dragon Mania Legends dépasse les 100 millions de téléchargements, et un prototype que j'ai co-réalisé est devenu Iron Blade.",
       en: "Overseeing the design of 15 mobile games across 6 studios, from concept to updates: Dragon Mania Legends passed 100 million downloads, and a prototype I co-created became Iron Blade.",
     },
     tracks: ["produit"],
@@ -215,9 +215,9 @@ export const cases: readonly CaseStudy[] = [
     },
     brief: {
       fr: {
-        role: "Game Content Manager : veille, concepts, revue mensuelle des versions, A/B tests, accompagnement de 6 studios",
-        period: "2014 – 2016 · 2 ans et demi",
-        team: "6 studios internationaux : Australie, Canada, Roumanie, Espagne, États-Unis, Hongrie",
+        role: "Game Content Manager : veille, concepts, revue mensuelle des versions, A/B tests, accompagnement de 6 studios",
+        period: "2014 – 2016 · 2 ans et demi",
+        team: "6 studios internationaux : Australie, Canada, Roumanie, Espagne, États-Unis, Hongrie",
         tools:
           "Confluence, PowerPoint, Excel, Unity 3D pour le prototypage, capture vidéo des sessions de jeu",
         shows:
