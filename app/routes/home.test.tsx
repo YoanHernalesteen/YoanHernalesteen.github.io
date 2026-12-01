@@ -218,14 +218,11 @@ describe("Home", () => {
     }
   });
 
-  it("propose les crédits MobyGames sous le parcours", () => {
+  it("laisse les crédits MobyGames à la liste complète des jeux", () => {
     renderHome();
 
-    const timeline = document.getElementById("parcours");
-    if (!timeline) throw new Error("section parcours introuvable");
-    expect(
-      within(timeline).getByRole("link", { name: /MobyGames/ }),
-    ).toHaveAttribute("href", site.mobygames);
+    // Le lien est sur /cas, sous tous les jeux (voir cases.test.tsx).
+    expect(document.querySelector(`a[href="${site.mobygames}"]`)).toBeNull();
   });
 
   it("ajoute une icône décorative devant chaque étiquette", () => {

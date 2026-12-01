@@ -69,7 +69,6 @@ export interface Dictionary {
     // Nom de la liste des entreprises et écoles sous l'introduction
     // (lecteurs d'écran).
     companiesLabel: string;
-    careerCredits: string;
     casesEyebrow: string;
     casesTitle: string;
     allCases: string;

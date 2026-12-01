@@ -48,7 +48,6 @@ export const en = {
     eyebrow: "Product Manager with a technical background",
     photoAlt: "Portrait of Yoan Hernalesteen",
     companiesLabel: "Companies and schools in my career",
-    careerCredits: "All my games on MobyGames →",
     casesEyebrow: "Case studies",
     casesTitle: "What I've designed and shipped",
     allCases: "All case studies →",

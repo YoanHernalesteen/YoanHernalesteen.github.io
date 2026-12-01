@@ -182,9 +182,6 @@ export default function Home() {
             </li>
           ))}
         </ol>
-        <a href={site.mobygames} className="mt-8 more-link">
-          {t.home.careerCredits}
-        </a>
       </section>
 
       <section
