@@ -12,7 +12,7 @@ import { SocialLink } from "~/components/SocialLink";
 import { TestimonialList } from "~/components/TestimonialList";
 import { cases, featuredCases } from "~/content/cases";
 import { positionings } from "~/content/positioning";
-import { career, games } from "~/content/profile";
+import { career, games, heroCompanies } from "~/content/profile";
 import { site } from "~/content/site";
 import { speedrunActivities } from "~/content/speedrun";
 import { testimonialsFor } from "~/content/testimonials";
@@ -48,6 +48,28 @@ export default function Home() {
         title={t.produit.title}
         lede={t.produit.lede}
         photo={{ src: portrait, alt: t.home.photoAlt }}
+        footer={
+          <ul
+            aria-label={t.home.companiesLabel}
+            className="flex flex-wrap gap-x-6 gap-y-3"
+          >
+            {heroCompanies.map((company) => (
+              <li
+                key={company.name}
+                className="flex items-center gap-2 text-sm font-semibold text-muted"
+              >
+                <img
+                  src={company.logo}
+                  alt=""
+                  width={28}
+                  height={28}
+                  className="size-7 rounded-md ring-1 ring-line"
+                />
+                {company.name}
+              </li>
+            ))}
+          </ul>
+        }
         actions={
           <>
             <a

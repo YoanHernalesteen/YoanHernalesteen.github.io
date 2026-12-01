@@ -30,6 +30,18 @@ export interface CareerStep {
   logo?: string;
 }
 
+// Entreprises et écoles nommées sous l'introduction de l'accueil, logo à
+// côté, de la plus récente à la plus ancienne, comme le parcours (un test
+// le vérifie).
+export const heroCompanies: readonly { name: string; logo: string }[] = [
+  { name: "Ellii", logo: elliiLogo },
+  { name: "Le Wagon", logo: leWagonLogo },
+  { name: "Don't Nod", logo: dontNodLogo },
+  { name: "Ubisoft", logo: ubisoftLogo },
+  { name: "Gameloft", logo: gameloftLogo },
+  { name: "Ninja Theory", logo: ninjaTheoryLogo },
+];
+
 export const career: readonly CareerStep[] = [
   {
     kind: "poste",

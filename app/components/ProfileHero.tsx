@@ -19,6 +19,8 @@ interface Props {
   // Portrait carré (560 px), affiché en rond : à droite du texte à partir de
   // 1024 px, en petit au-dessus du titre en dessous.
   photo?: { src: string; alt: string };
+  // Contenu secondaire sous les boutons.
+  footer?: ReactNode;
 }
 
 // Bandeau coloré en haut de l'accueil et de /dev.
@@ -29,6 +31,7 @@ export function ProfileHero({
   lede,
   actions,
   photo,
+  footer,
 }: Props) {
   const style = trackStyles[track];
 
@@ -55,6 +58,7 @@ export function ProfileHero({
             {lede}
           </p>
           <div className="mt-8 flex flex-wrap gap-3">{actions}</div>
+          {footer && <div className="mt-8">{footer}</div>}
         </div>
       </div>
     </section>

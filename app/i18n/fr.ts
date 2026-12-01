@@ -46,6 +46,7 @@ export const fr = {
       "Product Manager au profil technique. 16 ans à concevoir des jeux chez Ubisoft, Don't Nod et Gameloft, puis une plateforme pour seniors chez Ellii.",
     eyebrow: "Product Manager au profil technique",
     photoAlt: "Portrait de Yoan Hernalesteen",
+    companiesLabel: "Entreprises et écoles de mon parcours",
     careerCredits: "Tous mes jeux sur MobyGames →",
     casesEyebrow: "Études de cas",
     casesTitle: "Ce que j'ai conçu et livré",

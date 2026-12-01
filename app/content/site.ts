@@ -14,5 +14,4 @@ export const site = {
     "https://www.mobygames.com/person/395069/yoan-hernalesteen/credits/",
   // Fixe plutôt que calculée : évite un écart entre le HTML prérendu et le navigateur.
   copyrightYear: 2026,
-  employers: ["Ubisoft", "Gameloft", "Don't Nod", "Ninja Theory", "Ellii"],
 } as const;

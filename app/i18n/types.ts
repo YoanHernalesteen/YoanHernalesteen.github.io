@@ -66,6 +66,9 @@ export interface Dictionary {
     eyebrow: string;
     // Texte alternatif de la photo de l'introduction.
     photoAlt: string;
+    // Nom de la liste des entreprises et écoles sous l'introduction
+    // (lecteurs d'écran).
+    companiesLabel: string;
     careerCredits: string;
     casesEyebrow: string;
     casesTitle: string;

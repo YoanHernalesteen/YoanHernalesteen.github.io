@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 
 import { cases, featuredCases } from "~/content/cases";
 import { positionings } from "~/content/positioning";
-import { career, games } from "~/content/profile";
+import { career, games, heroCompanies } from "~/content/profile";
 import { site } from "~/content/site";
 import { speedrunActivities } from "~/content/speedrun";
 import { testimonialsFor } from "~/content/testimonials";
@@ -100,6 +100,38 @@ describe("Home", () => {
     const target = document.getElementById(anchor.slice(1));
     if (!target) throw new Error(`cible introuvable : ${anchor}`);
     expect(target.querySelector('a[href^="/cas/"]')).not.toBeNull();
+  });
+
+  it("nomme les entreprises de mon parcours sous l'introduction, logos en décoration", () => {
+    renderHome();
+
+    const hero = screen.getByRole("heading", { level: 1 }).closest("section");
+    if (!hero) throw new Error("introduction introuvable");
+    const list = within(hero).getByRole("list", {
+      name: t.home.companiesLabel,
+    });
+
+    expect(
+      within(list)
+        .getAllByRole("listitem")
+        .map((item) => item.textContent),
+    ).toEqual(heroCompanies.map((company) => company.name));
+    for (const logo of list.querySelectorAll("img")) {
+      // Le nom est écrit à côté du logo.
+      expect(logo).toHaveAttribute("alt", "");
+    }
+  });
+
+  it("range les entreprises et écoles de la plus récente à la plus ancienne, comme le parcours", () => {
+    const startYears = heroCompanies.map((company) => {
+      const step = career.find((each) =>
+        each.details.fr.includes(company.name),
+      );
+      if (!step) throw new Error(`${company.name} absent du parcours`);
+      return step.startYear;
+    });
+
+    expect(startYears).toEqual([...startYears].sort((a, b) => b - a));
   });
 
   it("met en avant les études de cas choisies, celles de l'angle actif d'abord", () => {
