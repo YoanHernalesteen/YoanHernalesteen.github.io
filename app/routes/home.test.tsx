@@ -308,7 +308,7 @@ describe("Home", () => {
 
     const contact = document.getElementById("contact");
     if (!contact) throw new Error("pas de bloc contact");
-    const cvLinks = within(contact).getAllByRole("link", { name: /^CV / });
+    const cvLinks = Array.from(contact.querySelectorAll('a[href$=".pdf"]'));
 
     expect(cvLinks.map((link) => link.getAttribute("href"))).toEqual([
       positionings.pm.cvHref.fr,

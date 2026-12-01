@@ -15,7 +15,7 @@ export const en = {
     cv: "Download my CV",
     cvByFocus: {
       "dev-produit": "Developer CV",
-      pm: "Product Manager CV",
+      pm: "Download my CV",
     },
     switchLanguage: "page in English, switch to French",
     menuOpen: "Open menu",
