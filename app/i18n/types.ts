@@ -64,6 +64,8 @@ export interface Dictionary {
     // Description courte (Google, LinkedIn) : 160 caractères au plus.
     metaDescription: string;
     eyebrow: string;
+    // Texte alternatif de la photo de l'introduction.
+    photoAlt: string;
     careerCredits: string;
     casesEyebrow: string;
     casesTitle: string;

@@ -46,6 +46,7 @@ export const en = {
     metaDescription:
       "Product Manager with a technical background. 16 years designing games at Ubisoft, Don't Nod and Gameloft, then a platform for seniors at Ellii.",
     eyebrow: "Product Manager with a technical background",
+    photoAlt: "Portrait of Yoan Hernalesteen",
     careerCredits: "All my games on MobyGames →",
     casesEyebrow: "Case studies",
     casesTitle: "What I've designed and shipped",

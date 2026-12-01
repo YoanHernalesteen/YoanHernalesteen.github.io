@@ -8,7 +8,8 @@ import { career, games } from "~/content/profile";
 import { site } from "~/content/site";
 import { speedrunActivities } from "~/content/speedrun";
 import { testimonialsFor } from "~/content/testimonials";
-import { i18nFor } from "~/i18n";
+import { i18nFor, LangProvider } from "~/i18n";
+import { LANGS } from "~/i18n/types";
 
 import type { Route } from "./+types/home";
 import Home, { meta } from "./home";
@@ -30,6 +31,25 @@ function renderHome() {
 }
 
 describe("Home", () => {
+  it("montre ma photo dans l'introduction, avec un texte alternatif dans chaque langue", () => {
+    for (const lang of LANGS) {
+      const Stub = createRoutesStub([{ path: "/", Component: Home }]);
+      const { unmount } = render(
+        <LangProvider value={lang}>
+          <Stub />
+        </LangProvider>,
+      );
+
+      const hero = screen.getByRole("heading", { level: 1 }).closest("section");
+      if (!hero) throw new Error("introduction introuvable");
+      const photo = within(hero).getByRole("img", {
+        name: i18nFor(lang).t.home.photoAlt,
+      });
+      expect(photo.getAttribute("src"), lang).toBeTruthy();
+      unmount();
+    }
+  });
+
   it("a un seul titre principal", () => {
     renderHome();
 

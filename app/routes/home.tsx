@@ -1,3 +1,4 @@
+import portrait from "~/assets/portrait.webp";
 import { Link } from "react-router";
 
 import { CareerKindIcon } from "~/components/CareerKindIcon";
@@ -46,6 +47,7 @@ export default function Home() {
         eyebrow={t.home.eyebrow}
         title={t.produit.title}
         lede={t.produit.lede}
+        photo={{ src: portrait, alt: t.home.photoAlt }}
         actions={
           <>
             <a

@@ -16,23 +16,46 @@ interface Props {
   title: string;
   lede: string;
   actions: ReactNode;
+  // Portrait carré (560 px), affiché en rond : à droite du texte à partir de
+  // 1024 px, en petit au-dessus du titre en dessous.
+  photo?: { src: string; alt: string };
 }
 
 // Bandeau coloré en haut de l'accueil et de /dev.
-export function ProfileHero({ track, eyebrow, title, lede, actions }: Props) {
+export function ProfileHero({
+  track,
+  eyebrow,
+  title,
+  lede,
+  actions,
+  photo,
+}: Props) {
   const style = trackStyles[track];
 
   return (
     <section className={`border-b ${style.band}`}>
-      <div className="page pt-16 pb-14 md:pt-22 md:pb-18">
-        <p className={`eyebrow mb-5 ${style.accent}`}>{eyebrow}</p>
-        <h1 className="max-w-[960px] font-display text-[clamp(2.25rem,5vw,4rem)] leading-[1.05] font-bold tracking-[-0.02em]">
-          {title}
-        </h1>
-        <p className="mt-6 max-w-[740px] text-lg leading-[1.6] text-body md:text-xl">
-          {lede}
-        </p>
-        <div className="mt-8 flex flex-wrap gap-3">{actions}</div>
+      <div className="page pt-16 pb-14 md:pt-22 md:pb-18 lg:flex lg:items-center lg:gap-12">
+        {photo && (
+          <img
+            src={photo.src}
+            alt={photo.alt}
+            width={560}
+            height={560}
+            // Au-dessus de la ligne de flottaison : chargée tout de suite.
+            fetchPriority="high"
+            className="mb-8 size-24 shrink-0 rounded-full object-cover lg:order-last lg:mb-0 lg:size-[280px]"
+          />
+        )}
+        <div className="min-w-0">
+          <p className={`eyebrow mb-5 ${style.accent}`}>{eyebrow}</p>
+          <h1 className="max-w-[960px] font-display text-[clamp(2.25rem,5vw,4rem)] leading-[1.05] font-bold tracking-[-0.02em]">
+            {title}
+          </h1>
+          <p className="mt-6 max-w-[740px] text-lg leading-[1.6] text-body md:text-xl">
+            {lede}
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">{actions}</div>
+        </div>
       </div>
     </section>
   );
