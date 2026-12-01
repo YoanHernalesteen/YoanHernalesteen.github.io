@@ -247,25 +247,30 @@ export default function Home() {
                 {activity.text[lang]}
               </p>
               {(activity.links || activity.caseSlug) && (
-                <p className="mt-auto flex flex-wrap gap-x-4 gap-y-1 pt-1 text-[15px] font-semibold">
+                // L'étude de cas sur sa ligne, les chaînes ensemble en dessous.
+                <div className="mt-auto flex flex-col gap-1 pt-1 text-[15px] font-semibold">
                   {activity.caseSlug && (
                     <Link
                       to={casePath(lang, activity.caseSlug)}
-                      className="underline-offset-4 hover:underline"
+                      className="self-start underline-offset-4 hover:underline"
                     >
                       {t.home.speedrunCase}
                     </Link>
                   )}
-                  {activity.links?.map((link) => (
-                    <SocialLink
-                      key={link.href}
-                      href={link.href}
-                      className="underline-offset-4 hover:underline"
-                    >
-                      {link.label}
-                    </SocialLink>
-                  ))}
-                </p>
+                  {activity.links && (
+                    <p className="flex flex-wrap gap-x-4 gap-y-1">
+                      {activity.links.map((link) => (
+                        <SocialLink
+                          key={link.href}
+                          href={link.href}
+                          className="underline-offset-4 hover:underline"
+                        >
+                          {link.label}
+                        </SocialLink>
+                      ))}
+                    </p>
+                  )}
+                </div>
               )}
             </article>
           ))}
