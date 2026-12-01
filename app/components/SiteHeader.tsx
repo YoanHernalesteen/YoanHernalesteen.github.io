@@ -51,9 +51,10 @@ export function SiteHeader() {
           {site.name}
         </Link>
 
-        {/* Mobile : à droite du nom, ou à droite de la ligne suivante quand la
-            place manque (ml-auto). Bureau : après la navigation (order-last). */}
-        <div className="ml-auto flex items-center gap-2 md:order-last md:ml-0">
+        {/* Sous 1024 px : à droite du nom, ou à droite de la ligne suivante
+            quand la place manque (ml-auto). À partir de 1024 px : après la
+            navigation (order-last). */}
+        <div className="ml-auto flex items-center gap-2 lg:order-last lg:ml-0">
           <LanguageToggle />
           <ThemeToggle />
           <button
@@ -63,7 +64,7 @@ export function SiteHeader() {
             aria-controls={MENU_ID}
             aria-label={open ? t.header.menuClose : t.header.menuOpen}
             onClick={() => setOpen((value) => !value)}
-            className="inline-flex size-11 items-center justify-center rounded-[10px] border border-line-strong bg-surface md:hidden"
+            className="inline-flex size-11 items-center justify-center rounded-[10px] border border-line-strong bg-surface lg:hidden"
           >
             <FontAwesomeIcon
               icon={open ? faXmark : faBars}
@@ -77,7 +78,7 @@ export function SiteHeader() {
           id={MENU_ID}
           aria-label={t.nav.label}
           onKeyDown={onKeyDown}
-          className={`${open ? "flex" : "hidden"} w-full flex-col gap-1 py-3 md:ml-auto md:flex md:w-auto md:flex-row md:items-center md:gap-6 md:py-0`}
+          className={`${open ? "flex" : "hidden"} w-full flex-col gap-1 py-3 lg:ml-auto lg:flex lg:w-auto lg:flex-row lg:items-center lg:gap-6 lg:py-0`}
         >
           <NavLink
             to={pagePath(lang, "cases")}
