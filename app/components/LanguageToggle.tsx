@@ -1,5 +1,6 @@
 import { Link, useLocation } from "react-router";
 
+import { track } from "~/analytics";
 import { useI18n } from "~/i18n";
 import { pathInLang } from "~/i18n/paths";
 import { LANGS } from "~/i18n/types";
@@ -20,7 +21,11 @@ export function LanguageToggle() {
       to={pathInLang(pathname, next)}
       hrefLang={next}
       onClick={(event) => {
-        if (!clickCounts()) event.preventDefault();
+        if (!clickCounts()) {
+          event.preventDefault();
+          return;
+        }
+        track("language_switched", { from: lang, to: next });
       }}
       className="inline-flex size-11 items-center justify-center rounded-[10px] border border-line-strong bg-surface font-mono text-sm font-semibold text-ink"
     >

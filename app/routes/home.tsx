@@ -1,3 +1,4 @@
+import { track } from "~/analytics";
 import portrait from "~/assets/portrait.webp";
 import { Link } from "react-router";
 
@@ -74,6 +75,7 @@ export default function Home() {
           <>
             <a
               href={positionings.pm.cvHref[lang]}
+              onClick={() => track("cv_downloaded", { place: "hero", lang })}
               className={heroButton.primary("produit")}
             >
               {t.produit.cvCta}

@@ -1,12 +1,15 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { createRoutesStub } from "react-router";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { positionings } from "~/content/positioning";
 import { i18nFor, LangProvider, langFromPath } from "~/i18n";
 import { casePath } from "~/i18n/paths";
 
 import { SiteHeader } from "./SiteHeader";
+
+const analytics = vi.hoisted(() => ({ track: vi.fn() }));
+vi.mock("~/analytics", () => analytics);
 
 // Comme dans le site, la langue vient de l'adresse (fournie par la mise en
 // page racine).
@@ -101,5 +104,18 @@ describe("SiteHeader", () => {
       "href",
       casePath("fr", slug),
     );
+  });
+
+  it("mesure le téléchargement du CV depuis l'en-tête, avec la langue", () => {
+    renderHeaderAt("/en");
+
+    fireEvent.click(
+      screen.getByRole("link", { name: i18nFor("en").t.header.cv }),
+    );
+
+    expect(analytics.track).toHaveBeenCalledWith("cv_downloaded", {
+      place: "header",
+      lang: "en",
+    });
   });
 });

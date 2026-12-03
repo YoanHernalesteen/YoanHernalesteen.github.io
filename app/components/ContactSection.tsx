@@ -1,3 +1,4 @@
+import { track } from "~/analytics";
 import { positionings, type Focus } from "~/content/positioning";
 import { site } from "~/content/site";
 import { useI18n } from "~/i18n";
@@ -42,6 +43,7 @@ export function ContactSection({ title, lede, cvs }: Props) {
             <a
               key={focus}
               href={positionings[focus].cvHref[lang]}
+              onClick={() => track("cv_downloaded", { place: "contact", lang })}
               className="flex min-h-13 items-center justify-between rounded-[10px] bg-night-ink px-5 font-semibold text-night hover:opacity-90"
             >
               {t.header.cvByFocus[focus]}

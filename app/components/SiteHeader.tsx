@@ -3,6 +3,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useRef, useState, type KeyboardEvent } from "react";
 import { Link, NavLink, useLocation } from "react-router";
 
+import { track } from "~/analytics";
 import { positionings } from "~/content/positioning";
 import { site } from "~/content/site";
 import { useI18n } from "~/i18n";
@@ -95,7 +96,10 @@ export function SiteHeader() {
           </a>
           <a
             href={positionings.pm.cvHref[lang]}
-            onClick={close}
+            onClick={() => {
+              close();
+              track("cv_downloaded", { place: "header", lang });
+            }}
             className="inline-flex min-h-11 items-center justify-center rounded-[10px] bg-ink px-[18px] font-semibold text-bg hover:opacity-90"
           >
             {t.header.cv}

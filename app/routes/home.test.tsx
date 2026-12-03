@@ -1,6 +1,6 @@
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { createRoutesStub } from "react-router";
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { cases, featuredCases } from "~/content/cases";
 import { positionings } from "~/content/positioning";
@@ -15,6 +15,13 @@ import type { Route } from "./+types/home";
 import Home, { meta } from "./home";
 
 const { t } = i18nFor("fr");
+
+const analytics = vi.hoisted(() => ({ track: vi.fn() }));
+vi.mock("~/analytics", () => analytics);
+
+beforeEach(() => {
+  analytics.track.mockClear();
+});
 
 function homeMeta(pathname = "/") {
   return meta({ location: { pathname } } as Route.MetaArgs);
@@ -313,5 +320,26 @@ describe("Home", () => {
     expect(cvLinks.map((link) => link.getAttribute("href"))).toEqual([
       positionings.pm.cvHref.fr,
     ]);
+  });
+
+  it("mesure le téléchargement du CV, depuis l'introduction et depuis le contact", () => {
+    renderHome();
+
+    const hero = screen.getByRole("heading", { level: 1 }).closest("section");
+    const contact = document.getElementById("contact");
+    if (!hero || !contact) throw new Error("section introuvable");
+    for (const [container, place] of [
+      [hero, "hero"],
+      [contact, "contact"],
+    ] as const) {
+      const link = container.querySelector('a[href$=".pdf"]');
+      if (!link) throw new Error(`pas de CV : ${place}`);
+      fireEvent.click(link);
+
+      expect(analytics.track).toHaveBeenLastCalledWith("cv_downloaded", {
+        place,
+        lang: "fr",
+      });
+    }
   });
 });

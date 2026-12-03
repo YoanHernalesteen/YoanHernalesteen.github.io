@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 
+import { track } from "~/analytics";
 import { CaseCard } from "~/components/CaseCard";
 import { ContactSection } from "~/components/ContactSection";
 import { heroButton, ProfileHero } from "~/components/ProfileHero";
@@ -43,6 +44,7 @@ export default function Dev() {
           <>
             <a
               href={positionings.pm.cvHref[lang]}
+              onClick={() => track("cv_downloaded", { place: "hero", lang })}
               className={heroButton.primary("dev")}
             >
               {text.cvCta}
