@@ -1,4 +1,5 @@
 import { config } from "@fortawesome/fontawesome-svg-core";
+import { useEffect } from "react";
 import {
   isRouteErrorResponse,
   Link,
@@ -10,6 +11,7 @@ import {
   ScrollRestoration,
 } from "react-router";
 
+import { startAnalytics } from "~/analytics";
 import { SiteFooter } from "~/components/SiteFooter";
 import { SiteHeader } from "~/components/SiteHeader";
 import { i18nFor, LangProvider, langFromPath, useI18n } from "~/i18n";
@@ -73,6 +75,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 export default function App() {
+  useEffect(() => startAnalytics(), []);
   return <Outlet />;
 }
 

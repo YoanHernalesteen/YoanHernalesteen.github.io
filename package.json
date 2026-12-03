@@ -22,6 +22,7 @@
     "@fortawesome/react-fontawesome": "^3.5.0",
     "@react-router/node": "^8.5.1",
     "isbot": "^5.1.36",
+    "posthog-js": "^1.457.5",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "react-router": "^8.5.1"
