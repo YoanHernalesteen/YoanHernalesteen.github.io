@@ -54,11 +54,15 @@ addresses are built in [`app/i18n/paths.ts`](app/i18n/paths.ts), which also
 finds the same page in the other language for the language switcher and the
 `hreflang` tags.
 
-**No third-party requests by default.** Fonts (Inter, Space Grotesk,
-JetBrains Mono) are bundled with the site instead of loaded from Google
-Fonts: better for privacy (GDPR) and for performance. YouTube videos show a
-local thumbnail and only load the `youtube-nocookie.com` player when the
-visitor clicks play ([`YouTubeVideo`](app/components/YouTubeVideo.tsx)).
+**Privacy first.** Fonts (Inter, Space Grotesk, JetBrains Mono) are bundled
+with the site instead of loaded from Google Fonts: better for privacy (GDPR)
+and for performance. YouTube videos show a local thumbnail and only load the
+`youtube-nocookie.com` player when the visitor clicks play
+([`YouTubeVideo`](app/components/YouTubeVideo.tsx)). The only other request
+is audience measurement with PostHog, in production only, hosted in the EU
+and in cookieless mode: page views, CV downloads and language changes
+([`app/analytics.ts`](app/analytics.ts)). The library loads after the page,
+so it does not slow it down.
 
 **Drafts stay out of the build.** Unfinished case studies live in
 [`app/content/caseDrafts.ts`](app/content/caseDrafts.ts) and

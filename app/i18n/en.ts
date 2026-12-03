@@ -37,7 +37,7 @@ export const en = {
     hostTitle: "Host",
     host: "GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States.",
     dataTitle: "Personal data",
-    data: "This site sets no cookies and collects no personal data.",
+    data: "This site sets no cookies and stores nothing in your browser. It measures its audience with PostHog, hosted in the European Union: page views, CV downloads and language changes. Visits are counted anonymously, without keeping your IP address.",
     youtube:
       "YouTube videos only load when you click on them. YouTube may then set cookies, under its own privacy policy.",
   },

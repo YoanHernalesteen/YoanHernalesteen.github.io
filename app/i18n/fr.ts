@@ -36,7 +36,7 @@ export const fr = {
     hostTitle: "Hébergeur",
     host: "GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.",
     dataTitle: "Données personnelles",
-    data: "Ce site ne dépose aucun cookie et ne collecte aucune donnée personnelle.",
+    data: "Ce site ne dépose aucun cookie et n'écrit rien dans votre navigateur. Il mesure son audience avec PostHog, hébergé dans l'Union européenne : pages vues, téléchargements du CV et changements de langue. Les visites sont comptées de façon anonyme, sans conserver votre adresse IP.",
     youtube:
       "Les vidéos YouTube ne se chargent que si vous cliquez dessus. YouTube peut alors déposer des cookies, selon sa propre politique de confidentialité.",
   },
