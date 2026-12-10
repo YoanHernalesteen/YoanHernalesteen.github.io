@@ -12,17 +12,12 @@ export function MethodSection() {
         title={text.methodTitle}
       />
       <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {text.method.map((step, index) => (
+        {text.method.map((step) => (
           <li
             key={step.title}
             className="rounded-xl border border-line bg-surface p-6"
           >
-            <p className="font-mono text-[13px] text-produit">
-              {String(index + 1).padStart(2, "0")}
-            </p>
-            <h3 className="mt-2 font-display text-[22px] font-bold">
-              {step.title}
-            </h3>
+            <h3 className="font-display text-[22px] font-bold">{step.title}</h3>
             <p className="mt-2.5 text-[15px] leading-[1.6] text-muted">
               {step.text}
             </p>
