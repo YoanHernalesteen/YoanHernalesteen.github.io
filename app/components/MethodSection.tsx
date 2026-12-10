@@ -17,11 +17,10 @@ export function MethodSection() {
             key={step.title}
             className="rounded-xl border border-line bg-surface p-6"
           >
-            <h3 className="font-display text-[22px] font-bold">
-              {/* Décoratif : la liste ordonnée annonce déjà la position. */}
-              <span aria-hidden="true" className="text-produit">
-                {String(index + 1).padStart(2, "0")} –{" "}
-              </span>
+            <p className="font-mono text-[13px] text-produit">
+              {String(index + 1).padStart(2, "0")}
+            </p>
+            <h3 className="mt-2 font-display text-[22px] font-bold">
               {step.title}
             </h3>
             <p className="mt-2.5 text-[15px] leading-[1.6] text-muted">
