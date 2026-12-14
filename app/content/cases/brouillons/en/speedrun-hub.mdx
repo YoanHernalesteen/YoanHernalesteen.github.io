@@ -1,0 +1,38 @@
+{/* Brouillon : couverture et captures à venir. Chiffres tirés de la base de développement, à recompter sur la base de production au lancement. */}
+
+## The context
+
+While co-founding [JPP Speedrun](/en/cases/jpp-speedrun), I saw how scattered information about the French-speaking scene is. Marathons are on Oengus, schedules on Horaro, records on speedrun.com, live streams on Twitch, communities on Discord. I also noticed that few people knew about French-speaking speedrun events, apart from Speedons. No site simply answers “who runs what in France, and what's happening this month?”.
+
+## The problem
+
+An empty directory interests no one, and no one fills in a directory that no one reads. So the site had to start from public data that already existed, without becoming a rough copy of other platforms, and without exposing people who hadn't asked for anything.
+
+## The approach
+
+1. **Map.** I listed the sources where the information already lives: Oengus, Horaro, speedrun.com, Twitch, YouTube, Altstream and Discord. For each one, I noted what it provides and what it doesn't guarantee.
+2. **Import.** One adapter per source, background jobs that keep the database up to date, and deduplication on the source and the external ID. The site reads the “live” status from its own database, never directly from Twitch on each visit.
+3. **Pre-fill.** Every runner signed up for an Oengus marathon already has a profile, which they can claim, complete or hide.
+4. **Mock up.** I designed the screens in Figma before the visual redesign: home, communities, runners, games, calendar, event page.
+5. **Ship in small steps.** One pull request per topic, with tests written first, then continuous integration: tests, lint, type checking, Brakeman and bundler-audit.
+
+## Decisions and trade-offs
+
+- **What a runner enters always wins over imported data.** The option set aside: automatically merging speedrun.com, Oengus and Twitch. The reason: when 2 sources contradict each other, the site shows nothing rather than choosing on the person's behalf.
+- **A streamer's channel never becomes a community.** The option set aside: creating a community for every Twitch channel that broadcasts an event. The reason: a large channel broadcasting one marathon would show up all year round as a community live stream.
+- **The Twitch player only loads after a click.** The option set aside: embedding live streams directly in the page. The reason: the player sets third-party cookies, so the visitor's consent comes first.
+- **Profiles are public by default, with clear information.** The option set aside: asking every runner for explicit consent. The reason: an empty directory is useless. The data comes from sources that are already public, and anyone can hide their profile or delete their account.
+- **Never match 2 events by their name.** The option set aside: deduplicating Horaro schedules by title. The reason: event names repeat from one year to the next. The site matches them by link, by community and by overlapping dates.
+
+## Results
+
+- **A directory of 1,243 runners**, built from Oengus marathon sign-ups and speedrun.com records.
+- **Communities and events already listed:** 24 communities and 99 events (3 upcoming, 96 past).
+- **Always fresh data:** Twitch and Altstream live streams refreshed every 2 minutes, Horaro schedules every hour, Oengus events and speedrun.com records every day.
+- **All mock-ups delivered:** home, calendar, communities, runners, games, contact.
+- **No usage data yet:** the site isn't live. At launch, I'll track the number of claimed profiles and visits to the calendar.
+
+## What I would do differently
+
+- **Have the mock-up tested before building it.** By showing it to a few runners before starting development, I would have anticipated some of the problems.
+- **Set the branching model from the start.** A pull request opened on a feature branch was merged into an abandoned branch. I now work with a develop branch, a main branch for production and feature flags.
