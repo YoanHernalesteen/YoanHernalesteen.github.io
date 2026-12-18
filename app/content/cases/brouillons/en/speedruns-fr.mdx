@@ -1,0 +1,45 @@
+{/* Brouillon : couverture et captures à venir. Chiffres tirés de la base de développement, à recompter sur la base de production au lancement. */}
+
+## The context
+
+I co-founded [JPP Speedrun](/en/cases/jpp-speedrun), a community that runs live speedrun marathons. Preparing one means finding runners, knowing who runs which game and avoiding another event's weekend.
+
+This information exists, but each piece lives on its own platform: submissions on Oengus, schedules on Horaro, records on speedrun.com, live streams on Twitch and Altstream, communities on Discord. None of them answers the question “what's happening in French-speaking speedrunning right now?”.
+
+## The problem
+
+The same information is missing for 3 audiences:
+
+- **Viewers** want to know which marathons are coming up and who is live.
+- **Runners** want to be visible and find where to submit their games.
+- **Organisers** want to recruit runners and announce their events without entering everything again.
+
+The hard part isn't displaying data, it's connecting it: a runner goes by different names on different platforms, a game has several titles, a marathon can come from 2 sources. And an empty directory interests no one: the site needed content from day one.
+
+## The approach
+
+1. **Scope.** I listed each audience's questions and the sources that answer them, then set one rule: anyone can read, only approved accounts can edit.
+2. **Import.** Each source has its own adapter, and background jobs keep the database up to date. Runners who appear in Oengus schedules already have a profile.
+3. **Mock up.** I designed 6 screens in Figma: home, calendar, communities, runners, games and contact.
+4. **Ship in small steps.** One pull request per topic, tests, and feature flags for anything that isn't ready.
+5. **Put admins in control.** Imports are bound to get things wrong. I built the tools to correct them: merging duplicate games or profiles, moving an event to another community.
+
+## Decisions and trade-offs
+
+- **Show profiles before runners sign up.** The option set aside: listing only registered members. The reason: the directory would have opened empty, even though this information is already public on Oengus.
+- **Never match 2 events by their name.** The option set aside: deduplicating schedules by title. The reason: 2 editions of a marathon often share the same name, and a wrong merge costs more than a visible duplicate.
+- **A streamer's channel never becomes a community.** The option set aside: copying event channels into communities. The reason: a streamer who broadcasts one marathon a year would have shown up as a community all year round.
+- **The Twitch player only loads after a click.** The option set aside: embedding it directly. The reason: it sets third-party cookies before any consent.
+- **Claiming an existing profile will take proof or an admin's approval (in development).** If the Oengus account shows the member's Twitch channel, the profile will be theirs straight away. Otherwise, an admin will decide. The option set aside: also accepting Discord as proof. The reason: someone else can take over an abandoned Discord name.
+
+## Results
+
+- **A directory already filled before opening:** 1,243 runners, 24 communities and 99 events.
+- **5 sources imported automatically:** Oengus, Horaro, speedrun.com, Twitch and Altstream.
+- **Fresh data:** live streams are checked every 2 minutes, Horaro schedules every hour, Oengus events and records every day.
+- **No usage data yet:** the site isn't live. It will open in 3 stages: read-only, then a few organisers, then everyone. The first thing I'll track is the number of visitors who come back within the month.
+
+## What I would do differently
+
+- **Show my work to users sooner.** I should have had the mock-up tested by a few runners before building it, then opened a smaller version to a few organisers. Instead, I built a lot of admin tools first, and found some of the problems late.
+- **Set the branching model from the start.** A pull request opened on a feature branch was merged into an abandoned branch. I now work with a develop branch, a main branch for production and feature flags.

@@ -1,0 +1,45 @@
+{/* Brouillon : couverture et captures à venir. Chiffres tirés de la base de développement, à recompter sur la base de production au lancement. */}
+
+## Le contexte
+
+J'ai cofondé [JPP Speedrun](/cas/jpp-speedrun), une communauté qui organise des marathons de speedrun en direct. Pour en préparer un, il faut trouver des runners, savoir qui court quel jeu et éviter le week-end d'un autre événement.
+
+Ces informations existent, mais chacune vit sur sa plateforme : les candidatures sur Oengus, les plannings sur Horaro, les records sur speedrun.com, les lives sur Twitch et Altstream, les communautés sur Discord. Aucune ne répond à la question « que se passe-t-il dans le speedrun francophone en ce moment ? ».
+
+## Le problème
+
+La même information manque à 3 publics :
+
+- **Les spectateurs** veulent savoir quels marathons arrivent et qui est en live.
+- **Les runners** veulent être visibles et trouver où proposer leurs jeux.
+- **Les organisateurs** veulent recruter des runners et annoncer leurs événements sans tout ressaisir.
+
+La difficulté n'est pas d'afficher des données, c'est de les relier : un runner change de pseudo selon la plateforme, un jeu a plusieurs noms, un marathon peut venir de 2 sources. Et un annuaire vide n'intéresse personne : il fallait du contenu dès l'ouverture.
+
+## La démarche
+
+1. **Cadrer.** J'ai listé les questions de chaque public et les sources qui y répondent, puis fixé une règle : tout le monde peut lire, seuls les comptes approuvés peuvent modifier.
+2. **Importer.** Chaque source a son adaptateur, et des tâches en arrière-plan tiennent la base à jour. Les runners présents dans les plannings Oengus ont déjà un profil.
+3. **Maquetter.** J'ai dessiné 6 écrans dans Figma : accueil, calendrier, communautés, runners, jeux et contact.
+4. **Livrer par petites étapes.** Une pull request par sujet, des tests, et des feature flags pour ce qui n'est pas prêt.
+5. **Donner la main aux admins.** Les imports se trompent forcément. J'ai construit les outils pour corriger : fusion de jeux ou de profils en double, transfert d'un événement vers une autre communauté.
+
+## Les décisions et les arbitrages
+
+- **Montrer les profils avant l'inscription des runners.** L'option écartée : n'afficher que les inscrits. La raison : l'annuaire aurait ouvert vide, alors que ces informations sont déjà publiques sur Oengus.
+- **Ne jamais rapprocher 2 événements par leur nom.** L'option écartée : dédoublonner les plannings sur le titre. La raison : 2 éditions d'un marathon portent souvent le même nom, et une fusion à tort coûte plus cher qu'un doublon visible.
+- **Une chaîne de streamer ne devient jamais une communauté.** L'option écartée : copier les chaînes des événements dans les communautés. La raison : un streamer qui diffuse un marathon par an serait apparu comme une communauté toute l'année.
+- **Le lecteur Twitch ne se charge qu'après un clic.** L'option écartée : l'intégrer directement. La raison : il dépose des cookies tiers avant tout consentement.
+- **Un profil existant ne s'obtiendra qu'avec une preuve ou l'accord d'un admin (en cours de développement).** Si le compte Oengus affiche la chaîne Twitch du membre, le profil sera à lui tout de suite. Sinon, un admin décidera. L'option écartée : accepter aussi Discord comme preuve. La raison : un nom Discord abandonné peut être repris par quelqu'un d'autre.
+
+## Les résultats
+
+- **Un annuaire déjà rempli avant l'ouverture :** 1 243 runners, 24 communautés et 99 événements.
+- **5 sources importées automatiquement :** Oengus, Horaro, speedrun.com, Twitch et Altstream.
+- **Des données fraîches :** les lives sont vérifiés toutes les 2 minutes, les plannings Horaro toutes les heures, les événements Oengus et les records chaque jour.
+- **Pas encore de mesure d'usage :** le site n'est pas en ligne. Il ouvrira en 3 étapes : lecture seule, puis quelques organisateurs, puis tout le monde. Je suivrai d'abord le nombre de visiteurs qui reviennent dans le mois.
+
+## Ce que je ferais autrement
+
+- **Montrer mon travail plus tôt aux utilisateurs.** J'aurais dû faire tester la maquette par quelques runners avant de développer, puis ouvrir une version réduite à quelques organisateurs. J'ai préféré construire d'abord beaucoup d'outils d'administration, et j'ai découvert tard une partie des problèmes.
+- **Fixer le modèle de branches dès le départ.** Une pull request ouverte sur une branche de fonctionnalité a été fusionnée dans une branche abandonnée. Je travaille maintenant avec une branche develop, une branche main pour la production et des feature flags.
