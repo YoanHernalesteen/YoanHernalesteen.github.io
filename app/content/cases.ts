@@ -11,13 +11,14 @@ import type { Localized } from "~/i18n/types";
 export type Track = "dev" | "produit";
 export type TrackFilter = Track | "tous";
 
-// Encadré « En bref » de la page d'un cas.
+// Résumé « En bref », sous le titre de la page d'un cas.
 export interface CaseBrief {
-  role: string;
+  problem: string;
+  action: string;
+  result: string;
   period: string;
   team: string;
   tools: string;
-  shows: string;
 }
 
 // Les métadonnées vivent ici, typées. Le texte de chaque cas vit dans
@@ -75,24 +76,30 @@ export const cases: readonly CaseStudy[] = [
     },
     brief: {
       fr: {
-        role: "Produit et développement full-stack : protocole de test, conduite des 12 tests, synthèse et recommandations, participation au plan de suivi PostHog, campagnes Customer.io, mesure de l'impact ; développement d'une partie des pages publiques (accueil, pages partenaires, FAQ, navigation)",
+        problem:
+          "Les membres trouvaient le site terne, mais facile à utiliser. Une refonte risquait de bousculer leurs habitudes et de faire fuir les plus fidèles.",
+        action:
+          "J'ai développé une partie des pages publiques, testé la refonte avec 12 membres seniors et mis en place des relances automatiques.",
+        result:
+          "Visuels notés 4,7 sur 5, contre 3,8 avant. Abandons au paiement passés de 23 % à 15 % avec la refonte et les relances, absences aux ateliers divisées par 2.",
         period:
           "2026 · avril → novembre (refonte mise en ligne début septembre)",
         team: "CTO, développeur front",
         tools:
           "Ruby on Rails, RSpec, Hotwire (Turbo/Stimulus), ViewComponent, Tailwind, Figma, PostHog, Customer.io",
-        shows:
-          "Recherche utilisateur, décisions produit, développement front et back, mesure de l'impact avec PostHog, relance des membres avec Customer.io",
       },
       en: {
-        role: "Product and full-stack development: test protocol, running the 12 tests, synthesis and recommendations, contribution to the PostHog tracking plan, Customer.io campaigns, impact measurement; development of part of the public pages (home, partner pages, FAQ, navigation)",
+        problem:
+          "Members found the site dull but easy to use. A redesign risked disrupting their habits and driving the most loyal ones away.",
+        action:
+          "I built part of the public pages, tested the redesign with 12 senior members and set up automated reminders.",
+        result:
+          "Visuals rated 4.7 out of 5, up from 3.8. Checkout drop-off down from 23% to 15% with the redesign and the reminders, workshop no-shows halved.",
         period:
           "2026 · April → November (redesign launched in early September)",
         team: "CTO, front-end developer",
         tools:
           "Ruby on Rails, RSpec, Hotwire (Turbo/Stimulus), ViewComponent, Tailwind, Figma, PostHog, Customer.io",
-        shows:
-          "User research, product decisions, front-end and back-end development, impact measurement with PostHog, member re-engagement with Customer.io",
       },
     },
   },
@@ -124,21 +131,28 @@ export const cases: readonly CaseStudy[] = [
     },
     brief: {
       fr: {
-        role: "Produit et développement full-stack : analyse des données, conception et validation du modèle de prévision, propositions de planning ; intégration dans l'application (back, front, tests)",
+        problem:
+          "Une part importante des séances étaient annulées. Chaque annulation déçoit un senior, prive un animateur de sa séance et fait perdre du temps à l'équipe.",
+        action:
+          "J'ai analysé les données, conçu un modèle qui prévoit le risque d'annulation avant la publication, puis intégré l'outil dans l'application.",
+        result:
+          "+38 % de réservations sur les premières semaines de novembre 2026 par rapport à un an plus tôt, hors effet estimé de la refonte.",
         period: "2026 · septembre → novembre",
         team: "En autonomie, avec une revue du code par l'équipe technique",
         tools:
           "Ruby on Rails, Minitest, Turbo/Stimulus, PostgreSQL, Solid Cache, PostHog, Linear",
-        shows:
-          "Analyse de données, décision produit, développement d'un outil interne",
       },
       en: {
-        role: "Product and full-stack development: data analysis, design and validation of the forecasting model, schedule proposals; integration into the app (back end, front end, tests)",
+        problem:
+          "A large share of sessions were being cancelled. Each cancellation disappoints a senior, costs an instructor their session and wastes the team's time.",
+        action:
+          "I analysed the data, designed a model that predicts the risk of cancellation before publication, then built the tool into the app.",
+        result:
+          "+38% bookings over the first weeks of November 2026 compared with a year earlier, excluding the estimated effect of the redesign.",
         period: "2026 · September → November",
         team: "Independently, with code review by the tech team",
         tools:
           "Ruby on Rails, Minitest, Turbo/Stimulus, PostgreSQL, Solid Cache, PostHog, Linear",
-        shows: "Data analysis, product decisions, building an internal tool",
       },
     },
   },
@@ -170,20 +184,28 @@ export const cases: readonly CaseStudy[] = [
     },
     brief: {
       fr: {
-        role: "Senior Game Designer, faisant fonction de lead design pendant 2 ans",
+        problem:
+          "Le jeu manquait de profondeur, et sa monétisation n'était pas assez efficace.",
+        action:
+          "Senior Game Designer, j'ai dirigé le design pendant 2 ans et encadré 4 game designers. J'ai travaillé sur les mécaniques de jeu, la monétisation et l'UX, et départagé 2 tutoriels en A/B test.",
+        result:
+          "Tutoriel guidé : 80 % de complétion, contre moins de 50 % pour la version libre, et près de 2 fois plus de joueurs revenus le lendemain.",
         period:
           "Septembre 2016 – avril 2019 · soft launch en janvier 2017, sortie mondiale en juillet 2019",
         team: "4 game designers encadrés (level design, monétisation, systèmes), dont un stagiaire",
         tools: "Unity, Confluence, Excel",
-        shows: "Direction du design, A/B tests, onboarding, monétisation",
       },
       en: {
-        role: "Senior Game Designer, acting lead designer for 2 years",
+        problem:
+          "The game lacked depth, and its monetisation wasn't effective enough.",
+        action:
+          "As Senior Game Designer, I led the design for 2 years and managed 4 game designers. I worked on game mechanics, monetisation and UX, and chose between two tutorials with an A/B test.",
+        result:
+          "Guided tutorial: 80% completion, compared with under 50% for the open version, and nearly twice as many players back the next day.",
         period:
           "September 2016 – April 2019 · soft launch in January 2017, worldwide release in July 2019",
         team: "4 game designers managed (level design, monetisation, systems), including 1 intern",
         tools: "Unity, Confluence, Excel",
-        shows: "Design leadership, A/B tests, onboarding, monetisation",
       },
     },
   },
@@ -215,22 +237,28 @@ export const cases: readonly CaseStudy[] = [
     },
     brief: {
       fr: {
-        role: "Game Content Manager : veille, concepts, revue mensuelle des versions, A/B tests, accompagnement de 6 studios",
+        problem:
+          "Il fallait garantir la qualité de 15 jeux développés par 6 studios, à distance, avec jusqu'à 9 h de décalage horaire.",
+        action:
+          "J'ai suivi ces jeux du concept aux mises à jour : veille, revue mensuelle des versions, A/B tests et prototypes.",
+        result:
+          "Dragon Mania Legends dépasse les 100 millions de téléchargements, et un prototype que j'ai co-réalisé est devenu Iron Blade.",
         period: "2014 – 2016 · 2 ans et demi",
         team: "6 studios internationaux : Australie, Canada, Roumanie, Espagne, États-Unis, Hongrie",
         tools:
           "Confluence, PowerPoint, Excel, Unity 3D pour le prototypage, capture vidéo des sessions de jeu",
-        shows:
-          "Pilotage de plusieurs studios, veille et pitchs, revue de versions, game design et monétisation",
       },
       en: {
-        role: "Game Content Manager: market watch, concepts, monthly build reviews, A/B tests, supporting 6 studios",
+        problem:
+          "The quality of 15 games developed by 6 studios had to be guaranteed remotely, with a time difference of up to 9 hours.",
+        action:
+          "I followed these games from concept to updates: market watch, monthly build reviews, A/B tests and prototypes.",
+        result:
+          "Dragon Mania Legends passed 100 million downloads, and a prototype I co-created became Iron Blade.",
         period: "2014 – 2016 · 2 and a half years",
         team: "6 international studios: Australia, Canada, Romania, Spain, United States, Hungary",
         tools:
           "Confluence, PowerPoint, Excel, Unity 3D for prototyping, video capture of play sessions",
-        shows:
-          "Managing several studios, market watch and pitches, build reviews, game design and monetisation",
       },
     },
   },
@@ -263,22 +291,28 @@ export const cases: readonly CaseStudy[] = [
     },
     brief: {
       fr: {
-        role: "Game et level designer : options d'accessibilité liées aux contrôles, contrôles clavier et souris",
+        problem:
+          "Pour grimper, il fallait alterner et maintenir les gâchettes sans arrêt. Des joueurs avaient des crampes, et le jeu était impossible avec un handicap moteur.",
+        action:
+          "Game et level designer, j'ai coordonné programmeurs, artistes et sound designers pour créer des mécaniques et des niveaux. J'ai aussi conçu les options d'accessibilité liées aux contrôles, et les contrôles clavier et souris.",
+        result:
+          "Les options, ajoutées quelques semaines après la sortie, ont été bien utilisées et sont détaillées dans un guide de l'association SpecialEffect.",
         period:
           "3 ans de projet, dont 6 mois sur l'accessibilité · sortie en 2023",
         team: "Une trentaine de personnes en moyenne",
         tools: "Unreal Engine 5",
-        shows:
-          "Accessibilité, conception à partir des difficultés des joueurs, options de jeu",
       },
       en: {
-        role: "Game and level designer: control-related accessibility options, keyboard and mouse controls",
+        problem:
+          "Climbing meant constantly alternating and holding the triggers. Some players got cramps, and the game was impossible to play with a motor disability.",
+        action:
+          "As a game and level designer, I coordinated programmers, artists and sound designers to create mechanics and levels. I also designed the control-related accessibility options, and the keyboard and mouse controls.",
+        result:
+          "The options, added a few weeks after release, were widely used and are covered in a guide by the UK charity SpecialEffect.",
         period:
           "3-year project, including 6 months on accessibility · released in 2023",
         team: "Around thirty people on average",
         tools: "Unreal Engine 5",
-        shows:
-          "Accessibility, designing from players' difficulties, game options",
       },
     },
   },
@@ -313,20 +347,26 @@ export const cases: readonly CaseStudy[] = [
     },
     brief: {
       fr: {
-        role: "Cofondateur : processus de diffusion, formulaires de soumission, lien avec les restreams, revue des soumissions, planning",
+        problem:
+          "L'événement partait de zéro : ni communauté, ni identité visuelle, ni solution technique pour la diffusion.",
+        action:
+          "J'ai cofondé l'événement, puis mis en place la diffusion, les formulaires de soumission et le planning avec l'équipe.",
+        result:
+          "Plus de 70 soumissions pour le premier événement, 28 runs diffusés sur plus de 13 h et aucun problème technique critique.",
         period: "Depuis 2026 · 2 événements en 2026",
         team: "5 cofondateurs : direction artistique, communication, Discord, modération ; tous participent à la revue des soumissions et au planning",
         tools: "Twitch, YouTube, Bluesky, Discord, CryptPad",
-        shows:
-          "Pilotage d'un projet à date fixe, coordination de bénévoles, décisions en direct",
       },
       en: {
-        role: "Co-founder: broadcast process, submission forms, liaison with restreams, submission review, schedule",
+        problem:
+          "The event started from scratch: no community, no visual identity and no technical setup for the broadcast.",
+        action:
+          "I co-founded the event, then set up the broadcast, the submission forms and the schedule with the team.",
+        result:
+          "More than 70 submissions for the first event, 28 runs broadcast over more than 13 hours and no critical technical issues.",
         period: "Since 2026 · 2 events in 2026",
         team: "5 co-founders: art direction, communication, Discord, moderation; everyone takes part in reviewing submissions and building the schedule",
         tools: "Twitch, YouTube, Bluesky, Discord, CryptPad",
-        shows:
-          "Running a fixed-date project, coordinating volunteers, making decisions live",
       },
     },
   },
@@ -357,20 +397,28 @@ export const cases: readonly CaseStudy[] = [
     },
     brief: {
       fr: {
-        role: "Porteur du concept et lead technique (back-end, API et chatbot IA)",
+        problem:
+          "Il faut une application différente pour les films, les livres et les jeux, et aucune n'aide à trouver quoi découvrir ensuite.",
+        action:
+          "J'ai porté le concept et dirigé la technique : back-end, connexion aux 3 API et chatbot IA.",
+        result:
+          "Une application livrée et présentée en 2 semaines, qui réunit les 3 types de médias et recommande la suite.",
         period: "Décembre 2025 · 2 semaines, puis évolutions en solo",
         team: "3 développeurs",
         tools:
           "Ruby on Rails, Hotwire, OMDb, IGDB, Open Library, OpenAI (ruby_llm), Heroku",
-        shows: "Intégration d'API, travail d'équipe, livraison rapide",
       },
       en: {
-        role: "Concept owner and tech lead (back end, APIs and AI chatbot)",
+        problem:
+          "You need one app for films, another for books and another for games, and none of them helps you find what to discover next.",
+        action:
+          "I owned the concept and led the technical side: back end, integration of the 3 APIs and AI chatbot.",
+        result:
+          "An app delivered and presented in 2 weeks, which brings the 3 types of media together and recommends what's next.",
         period: "December 2025 · 2 weeks, then solo improvements",
         team: "3 developers",
         tools:
           "Ruby on Rails, Hotwire, OMDb, IGDB, Open Library, OpenAI (ruby_llm), Heroku",
-        shows: "API integration, teamwork, fast delivery",
       },
     },
   },
@@ -402,18 +450,26 @@ export const cases: readonly CaseStudy[] = [
     },
     brief: {
       fr: {
-        role: "Développeur pour un client : cadrage, direction artistique définie avec le client, développement, déploiement et maintenance",
+        problem:
+          "Le client voulait un site à l'image de son podcast, où retrouver facilement les épisodes, sans changer sa façon de publier.",
+        action:
+          "J'ai cadré, conçu et développé le site, puis je l'ai migré vers Next.js en 2023. Je le maintiens toujours.",
+        result:
+          "Cinq ans de maintenance continue, plus de 60 épisodes publiés et 0 € d'hébergement.",
         period: "Depuis 2021",
         team: "1 développeur (moi), avec la personne qui anime le podcast comme client (contenu et validation de la direction artistique)",
         tools: "React, Next.js, TypeScript, Vitest, GitHub Actions",
-        shows: "Un site maintenu dans la durée, une migration technique",
       },
       en: {
-        role: "Developer for a client: scoping, art direction defined with the client, development, deployment and maintenance",
+        problem:
+          "The client wanted a website that reflected their podcast, where episodes are easy to find, without changing the way they publish.",
+        action:
+          "I scoped, designed and built the site, then moved it to Next.js in 2023. I still maintain it.",
+        result:
+          "Five years of continuous maintenance, more than 60 episodes published and €0 in hosting costs.",
         period: "Since 2021",
         team: "1 developer (me), with the podcast's host as the client (content and sign-off on the art direction)",
         tools: "React, Next.js, TypeScript, Vitest, GitHub Actions",
-        shows: "A website maintained over time, a technical migration",
       },
     },
   },

@@ -30,20 +30,26 @@ export const draftCases: readonly CaseStudy[] = [
     featured: false,
     brief: {
       fr: {
-        role: "Conception et développement",
+        problem:
+          "Présenter mon travail sur un site rapide et accessible, facile à faire évoluer.",
+        action:
+          "J'ai conçu et développé le site en TypeScript strict, avec des tests et un déploiement continu.",
+        result:
+          "Un site en ligne, testé et vérifié automatiquement à chaque modification.",
         period: "2026",
         team: "Seul",
         tools: "React, TypeScript, React Router, Vitest, GitHub Actions",
-        shows:
-          "TypeScript strict, tests, intégration et déploiement continus, accessibilité",
       },
       en: {
-        role: "Design and development",
+        problem:
+          "Presenting my work on a fast, accessible site that is easy to develop further.",
+        action:
+          "I designed and built the site in strict TypeScript, with tests and continuous deployment.",
+        result:
+          "A live site, automatically tested and checked with every change.",
         period: "2026",
         team: "Solo",
         tools: "React, TypeScript, React Router, Vitest, GitHub Actions",
-        shows:
-          "Strict TypeScript, tests, continuous integration and deployment, accessibility",
       },
     },
   },
@@ -68,22 +74,28 @@ export const draftCases: readonly CaseStudy[] = [
     featured: false,
     brief: {
       fr: {
-        role: "Porteur du projet, product manager et développeur full-stack : conception, maquettes, back-end, front-end, tests, sécurité",
+        problem:
+          "Les informations sur la scène speedrun francophone sont dispersées, et un annuaire vide n'intéresse personne.",
+        action:
+          "J'ai cadré, dessiné et développé seul un site qui importe ses données de 7 sources externes.",
+        result:
+          "Un annuaire de 1 243 runners, 24 communautés et 99 événements avant même l'ouverture.",
         period: "Depuis octobre 2026 · en développement, pas encore en ligne",
         team: "Seul, avec des retours de runners et d'organisateurs de la scène francophone",
         tools:
           "Ruby on Rails 8 (API), React et TypeScript, PostgreSQL, Solid Queue, RSpec, Vitest, GitHub Actions, Figma",
-        shows:
-          "Cadrer un produit seul, arbitrer entre données importées et données saisies, livrer par petites étapes vérifiées",
       },
       en: {
-        role: "Project owner, product manager and full-stack developer: design, mock-ups, back end, front end, tests, security",
+        problem:
+          "Information about the French-speaking speedrun scene is scattered, and nobody is interested in an empty directory.",
+        action:
+          "I scoped, designed and built, on my own, a site that imports its data from 7 external sources.",
+        result:
+          "A directory of 1,243 runners, 24 communities and 99 events before the site even opens.",
         period: "Since October 2026 · in development, not yet live",
         team: "Solo, with feedback from runners and organisers on the French-speaking scene",
         tools:
           "Ruby on Rails 8 (API), React and TypeScript, PostgreSQL, Solid Queue, RSpec, Vitest, GitHub Actions, Figma",
-        shows:
-          "Scoping a product on my own, choosing between imported and user-entered data, shipping in small verified steps",
       },
     },
   },

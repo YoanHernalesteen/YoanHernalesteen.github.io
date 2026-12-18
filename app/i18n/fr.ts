@@ -195,11 +195,12 @@ export const fr = {
     next: "Étude suivante",
     brief: {
       title: "En bref",
-      role: "Mon rôle",
+      problem: "Le problème",
+      action: "Ce que j'ai fait",
+      result: "Le résultat",
       period: "Période",
       team: "Équipe",
       tools: "Outils",
-      shows: "Ce que ce cas montre",
     },
   },
   tracks: {

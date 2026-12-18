@@ -109,12 +109,14 @@ describe("la liste des études de cas", () => {
     }
   });
 
-  it("donne à chaque cas une année, des mots-clés et un encadré complet", () => {
+  it("donne à chaque cas une année, des mots-clés et un résumé complet", () => {
     for (const c of cases) {
       expect(c.year.fr.trim(), c.slug).not.toBe("");
       expect(c.tags.fr.length, c.slug).toBeGreaterThan(0);
-      for (const value of Object.values(c.brief.fr)) {
-        expect(value.trim(), c.slug).not.toBe("");
+      for (const lang of LANGS) {
+        for (const value of Object.values(c.brief[lang])) {
+          expect(value.trim(), `${lang}/${c.slug}`).not.toBe("");
+        }
       }
     }
   });

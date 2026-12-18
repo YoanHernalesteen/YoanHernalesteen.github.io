@@ -1,11 +1,12 @@
-import { render, screen, within } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import { createRoutesStub } from "react-router";
 import { describe, expect, it } from "vitest";
 
 import { CaseArticle } from "~/components/CaseArticle";
 import { cases, getCase, nextCase, type CaseStudy } from "~/content/cases";
 import { testimonialsForCase } from "~/content/testimonials";
-import { i18nFor } from "~/i18n";
+import { i18nFor, LangProvider } from "~/i18n";
+import { LANGS, type Lang } from "~/i18n/types";
 
 const { t } = i18nFor("fr");
 
@@ -15,13 +16,15 @@ function requireCase(slug: string): CaseStudy {
   return study;
 }
 
-function renderArticle(study: CaseStudy) {
+function renderArticle(study: CaseStudy, lang: Lang = "fr") {
   // L'article contient des liens : il a besoin d'un routeur.
   const Stub = createRoutesStub([
     {
       path: "/",
       Component: () => (
-        <CaseArticle study={study} next={nextCase(cases, study.slug)} />
+        <LangProvider value={lang}>
+          <CaseArticle study={study} next={nextCase(cases, study.slug)} />
+        </LangProvider>
       ),
     },
   ]);
@@ -42,25 +45,29 @@ describe("CaseArticle", () => {
     );
   });
 
-  it("résume le cas dans l'encadré « En bref », lu avant le texte", () => {
+  it.each(LANGS)("résume le cas avant le visuel et le texte (%s)", (lang) => {
     const study = requireCase("media-trackr");
+    if (!study.cover) throw new Error("media-trackr devrait avoir un visuel");
 
-    renderArticle(study);
+    renderArticle(study, lang);
 
-    const aside = screen.getByRole("complementary", { name: "En bref" });
-    for (const value of Object.values(study.brief.fr)) {
-      expect(within(aside).getByText(value)).toBeInTheDocument();
+    const brief = screen.getByRole("region", {
+      name: i18nFor(lang).t.cases.brief.title,
+    });
+    for (const value of Object.values(study.brief[lang])) {
+      expect(brief.textContent).toContain(value);
     }
-    // Sur téléphone, l'encadré s'affiche au-dessus du texte : un lecteur
-    // d'écran doit le lire dans le même ordre.
     const firstBodyHeading = screen
       .getAllByRole("heading", { level: 2 })
-      .find((heading) => !aside.contains(heading));
+      .find((heading) => !brief.contains(heading));
     if (!firstBodyHeading) throw new Error("texte du cas introuvable");
-    expect(
-      aside.compareDocumentPosition(firstBodyHeading) &
-        Node.DOCUMENT_POSITION_FOLLOWING,
-    ).toBeTruthy();
+    const cover = screen.getByRole("img", { name: study.cover.alt[lang] });
+    for (const element of [cover, firstBodyHeading]) {
+      expect(
+        brief.compareDocumentPosition(element) &
+          Node.DOCUMENT_POSITION_FOLLOWING,
+      ).toBeTruthy();
+    }
   });
 
   it("propose l'étude de cas suivante", () => {
