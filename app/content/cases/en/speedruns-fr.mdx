@@ -1,6 +1,6 @@
 import planning from "../../../assets/cases/speedruns-fr/planning.webp";
 import evenements from "../../../assets/cases/speedruns-fr/evenements.webp";
-import jeux from "../../../assets/cases/speedruns-fr/jeux.webp";
+import pageJeu from "../../../assets/cases/speedruns-fr/page-jeu.webp";
 
 {/* Chiffres affichés par le site le 2026-12-19, veille de l'ouverture. */}
 
@@ -49,7 +49,7 @@ The hard part isn't displaying data, it's connecting it: a runner goes by differ
 
 ## Results
 
-- **A directory already filled before opening:** 1,222 runners, 15 communities, 95 events and 2,659 games.
+- **A directory already filled before opening:** 1,222 runners, 15 communities, 92 events and 2,659 games.
 - **5 sources imported automatically:** Oengus, Horaro, speedrun.com, Twitch and Altstream.
 - **Fresh data:** live streams are checked every 2 minutes, Horaro schedules every hour, Oengus events and records every day.
 - **No usage data yet:** the site has just opened, in read-only mode. It will then open to a few organisers, and later to everyone. The first thing I'll track is the number of visitors who come back within the month.
@@ -57,22 +57,20 @@ The hard part isn't displaying data, it's connecting it: a runner goes by differ
 <figure>
   <img
     src={evenements}
-    alt="The list of past events, sorted by month, with filters by name, format, charity event and year."
+    alt="The list of upcoming events: 3 marathons in February 2027 with open submissions, each with its deadline and a sign-up button; filters by name, status, format and charity event."
     loading="lazy"
   />
-  <figcaption>
-    Past events, seen from my account: 92 of the site's 95 events.
-  </figcaption>
+  <figcaption>Upcoming marathons and their open submissions.</figcaption>
 </figure>
 
 <figure>
   <img
-    src={jeux}
-    alt="The game catalogue filtered on the Nintendo 64: each card shows the box art, the platforms, the number of runners and the number of past events."
+    src={pageJeu}
+    alt="The Crash Bandicoot: N. Sane Trilogy page: its platforms, 6 of its 9 runners with their personal best, and the past events where the game was run."
     loading="lazy"
   />
   <figcaption>
-    The game catalogue, here showing the most-run Nintendo 64 games.
+    A game's page: its runners, their records and its events.
   </figcaption>
 </figure>
 

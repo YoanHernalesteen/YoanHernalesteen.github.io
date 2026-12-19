@@ -164,8 +164,8 @@ export const cases: readonly CaseStudy[] = [
       en: "Speedruns.fr: bringing the French-speaking speedrun scene together on one site",
     },
     summary: {
-      fr: "Concevoir et développer seul un annuaire des runners et des communautés de speedrun francophones, qui relie 5 sources externes : 1 222 runners, 15 communautés et 95 événements répertoriés dès l'ouverture.",
-      en: "Designing and building, on my own, a directory of French-speaking speedrun runners and communities that connects 5 external sources: 1,222 runners, 15 communities and 95 events listed from day one.",
+      fr: "Concevoir et développer seul un annuaire des runners et des communautés de speedrun francophones, qui relie 5 sources externes : 1 222 runners, 15 communautés et 92 événements répertoriés dès l'ouverture.",
+      en: "Designing and building, on my own, a directory of French-speaking speedrun runners and communities that connects 5 external sources: 1,222 runners, 15 communities and 92 events listed from day one.",
     },
     tracks: ["produit", "dev"],
     year: { fr: "Depuis 2026", en: "Since 2026" },
@@ -189,7 +189,7 @@ export const cases: readonly CaseStudy[] = [
         action:
           "J'ai cadré, dessiné et développé seul un annuaire qui importe ces informations et les relie entre elles.",
         result:
-          "Un annuaire de 1 222 runners, 15 communautés et 95 événements dès l'ouverture.",
+          "Un annuaire de 1 222 runners, 15 communautés et 92 événements dès l'ouverture.",
         period: "Depuis janvier 2026 · en ligne depuis décembre 2026",
         team: "Seul, avec des retours de runners et d'organisateurs",
         tools:
@@ -201,7 +201,7 @@ export const cases: readonly CaseStudy[] = [
         action:
           "I scoped, designed and built, on my own, a directory that imports this information and connects it.",
         result:
-          "A directory of 1,222 runners, 15 communities and 95 events from day one.",
+          "A directory of 1,222 runners, 15 communities and 92 events from day one.",
         period: "Since January 2026 · live since December 2026",
         team: "Solo, with feedback from runners and organisers",
         tools:
