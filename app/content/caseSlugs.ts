@@ -5,6 +5,7 @@
 export const translatedCaseSlugs: Record<string, { en: string }> = {
   "ellii-refonte-tests-seniors": { en: "ellii-redesign-senior-testing" },
   "ellii-recommandation-ateliers": { en: "ellii-workshop-recommendations" },
+  "speedruns-fr": { en: "speedruns-fr" },
   "ubisoft-mighty-quest": { en: "ubisoft-mighty-quest" },
   "gameloft-multi-studios": { en: "gameloft-multi-studio" },
   "dont-nod-jusant-accessibilite": { en: "dont-nod-jusant-accessibility" },

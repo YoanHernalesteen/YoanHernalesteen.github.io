@@ -1,4 +1,8 @@
-{/* Brouillon : couverture et captures à venir. Chiffres tirés de la base de développement, à recompter sur la base de production au lancement. */}
+import planning from "../../../assets/cases/speedruns-fr/planning.webp";
+import evenements from "../../../assets/cases/speedruns-fr/evenements.webp";
+import jeux from "../../../assets/cases/speedruns-fr/jeux.webp";
+
+{/* Chiffres affichés par le site le 2026-12-19, veille de l'ouverture. */}
 
 ## The context
 
@@ -24,6 +28,17 @@ The hard part isn't displaying data, it's connecting it: a runner goes by differ
 4. **Ship in small steps.** One pull request per topic, tests, and feature flags for anything that isn't ready.
 5. **Put admins in control.** Imports are bound to get things wrong. I built the tools to correct them: merging duplicate games or profiles, moving an event to another community.
 
+<figure>
+  <img
+    src={planning}
+    alt="A marathon's page: its introduction, practical details, and its schedule by day, with the time, game, category, runner and duration of each run."
+    loading="lazy"
+  />
+  <figcaption>
+    An event page: each run in the schedule links to the runner's profile.
+  </figcaption>
+</figure>
+
 ## Decisions and trade-offs
 
 - **Show profiles before runners sign up.** The option set aside: listing only registered members. The reason: the directory would have opened empty, even though this information is already public on Oengus.
@@ -34,12 +49,38 @@ The hard part isn't displaying data, it's connecting it: a runner goes by differ
 
 ## Results
 
-- **A directory already filled before opening:** 1,243 runners, 24 communities and 99 events.
+- **A directory already filled before opening:** 1,222 runners, 15 communities, 95 events and 2,659 games.
 - **5 sources imported automatically:** Oengus, Horaro, speedrun.com, Twitch and Altstream.
 - **Fresh data:** live streams are checked every 2 minutes, Horaro schedules every hour, Oengus events and records every day.
-- **No usage data yet:** the site isn't live. It will open in 3 stages: read-only, then a few organisers, then everyone. The first thing I'll track is the number of visitors who come back within the month.
+- **No usage data yet:** the site has just opened, in read-only mode. It will then open to a few organisers, and later to everyone. The first thing I'll track is the number of visitors who come back within the month.
+
+<figure>
+  <img
+    src={evenements}
+    alt="The list of past events, sorted by month, with filters by name, format, charity event and year."
+    loading="lazy"
+  />
+  <figcaption>
+    Past events, seen from my account: 92 of the site's 95 events.
+  </figcaption>
+</figure>
+
+<figure>
+  <img
+    src={jeux}
+    alt="The game catalogue filtered on the Nintendo 64: each card shows the box art, the platforms, the number of runners and the number of past events."
+    loading="lazy"
+  />
+  <figcaption>
+    The game catalogue, here showing the most-run Nintendo 64 games.
+  </figcaption>
+</figure>
 
 ## What I would do differently
 
 - **Show my work to users sooner.** I should have had the mock-up tested by a few runners before building it, then opened a smaller version to a few organisers. Instead, I built a lot of admin tools first, and found some of the problems late.
 - **Set the branching model from the start.** A pull request opened on a feature branch was merged into an abandoned branch. I now work with a develop branch, a main branch for production and feature flags.
+
+## Further reading
+
+- [The website](https://speedruns.fr)

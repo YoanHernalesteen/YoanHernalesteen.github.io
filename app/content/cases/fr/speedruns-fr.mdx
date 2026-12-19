@@ -1,4 +1,8 @@
-{/* Brouillon : couverture et captures à venir. Chiffres tirés de la base de développement, à recompter sur la base de production au lancement. */}
+import planning from "../../../assets/cases/speedruns-fr/planning.webp";
+import evenements from "../../../assets/cases/speedruns-fr/evenements.webp";
+import jeux from "../../../assets/cases/speedruns-fr/jeux.webp";
+
+{/* Chiffres affichés par le site le 2026-12-19, veille de l'ouverture. */}
 
 ## Le contexte
 
@@ -24,6 +28,17 @@ La difficulté n'est pas d'afficher des données, c'est de les relier : un runne
 4. **Livrer par petites étapes.** Une pull request par sujet, des tests, et des feature flags pour ce qui n'est pas prêt.
 5. **Donner la main aux admins.** Les imports se trompent forcément. J'ai construit les outils pour corriger : fusion de jeux ou de profils en double, transfert d'un événement vers une autre communauté.
 
+<figure>
+  <img
+    src={planning}
+    alt="La page d'un marathon : sa présentation, ses infos pratiques, et son planning par jour, avec pour chaque run l'heure, le jeu, la catégorie, le runner et la durée."
+    loading="lazy"
+  />
+  <figcaption>
+    La page d'un événement : chaque run du planning renvoie au profil du runner.
+  </figcaption>
+</figure>
+
 ## Les décisions et les arbitrages
 
 - **Montrer les profils avant l'inscription des runners.** L'option écartée : n'afficher que les inscrits. La raison : l'annuaire aurait ouvert vide, alors que ces informations sont déjà publiques sur Oengus.
@@ -34,12 +49,38 @@ La difficulté n'est pas d'afficher des données, c'est de les relier : un runne
 
 ## Les résultats
 
-- **Un annuaire déjà rempli avant l'ouverture :** 1 243 runners, 24 communautés et 99 événements.
+- **Un annuaire déjà rempli avant l'ouverture :** 1 222 runners, 15 communautés, 95 événements et 2 659 jeux.
 - **5 sources importées automatiquement :** Oengus, Horaro, speedrun.com, Twitch et Altstream.
 - **Des données fraîches :** les lives sont vérifiés toutes les 2 minutes, les plannings Horaro toutes les heures, les événements Oengus et les records chaque jour.
-- **Pas encore de mesure d'usage :** le site n'est pas en ligne. Il ouvrira en 3 étapes : lecture seule, puis quelques organisateurs, puis tout le monde. Je suivrai d'abord le nombre de visiteurs qui reviennent dans le mois.
+- **Pas encore de mesure d'usage :** le site vient d'ouvrir, en lecture seule. Il s'ouvrira ensuite à quelques organisateurs, puis à tout le monde. Je suivrai d'abord le nombre de visiteurs qui reviennent dans le mois.
+
+<figure>
+  <img
+    src={evenements}
+    alt="La liste des événements passés, classés par mois, avec des filtres par nom, format, événement caritatif et année."
+    loading="lazy"
+  />
+  <figcaption>
+    Les événements passés, vus depuis mon compte : 92 des 95 événements du site.
+  </figcaption>
+</figure>
+
+<figure>
+  <img
+    src={jeux}
+    alt="Le catalogue des jeux filtré sur la Nintendo 64 : chaque fiche montre la jaquette, les plateformes, le nombre de runners et le nombre d'événements passés."
+    loading="lazy"
+  />
+  <figcaption>
+    Le catalogue des jeux, ici ceux de la Nintendo 64 les plus courus.
+  </figcaption>
+</figure>
 
 ## Ce que je ferais autrement
 
 - **Montrer mon travail plus tôt aux utilisateurs.** J'aurais dû faire tester la maquette par quelques runners avant de développer, puis ouvrir une version réduite à quelques organisateurs. J'ai préféré construire d'abord beaucoup d'outils d'administration, et j'ai découvert tard une partie des problèmes.
 - **Fixer le modèle de branches dès le départ.** Une pull request ouverte sur une branche de fonctionnalité a été fusionnée dans une branche abandonnée. Je travaille maintenant avec une branche develop, une branche main pour la production et des feature flags.
+
+## Pour aller plus loin
+
+- [Le site](https://speedruns.fr)

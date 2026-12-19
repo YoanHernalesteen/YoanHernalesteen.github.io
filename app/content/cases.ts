@@ -3,6 +3,7 @@ import elliiRefonteCover from "~/assets/cases/ellii-refonte-tests-seniors/cover.
 import elliiRecommandationCover from "~/assets/cases/ellii-recommandation-ateliers/cover.webp";
 import jppCover from "~/assets/cases/jpp-speedrun/logo.webp";
 import mediaTrackrCover from "~/assets/cases/media-trackr/cover.webp";
+import speedrunsCover from "~/assets/cases/speedruns-fr/cover.webp";
 import rolistesCover from "~/assets/cases/the-rolistes/cover.webp";
 import dragonManiaCover from "~/assets/games/dragon-mania-legends.webp";
 import mightyQuestCover from "~/assets/games/mighty-quest.webp";
@@ -153,6 +154,58 @@ export const cases: readonly CaseStudy[] = [
         team: "Independently, with code review by the tech team",
         tools:
           "Ruby on Rails, Minitest, Turbo/Stimulus, PostgreSQL, Solid Cache, PostHog, Linear",
+      },
+    },
+  },
+  {
+    slug: "speedruns-fr",
+    title: {
+      fr: "Speedruns.fr : réunir la scène speedrun francophone sur un seul site",
+      en: "Speedruns.fr: bringing the French-speaking speedrun scene together on one site",
+    },
+    summary: {
+      fr: "Concevoir et développer seul un annuaire des runners et des communautés de speedrun francophones, qui relie 5 sources externes : 1 222 runners, 15 communautés et 95 événements répertoriés dès l'ouverture.",
+      en: "Designing and building, on my own, a directory of French-speaking speedrun runners and communities that connects 5 external sources: 1,222 runners, 15 communities and 95 events listed from day one.",
+    },
+    tracks: ["produit", "dev"],
+    year: { fr: "Depuis 2026", en: "Since 2026" },
+    org: "Speedruns.fr",
+    tags: {
+      fr: ["Cadrage produit", "Agrégation de données", "Rails et React"],
+      en: ["Product scoping", "Data aggregation", "Rails and React"],
+    },
+    featured: false,
+    cover: {
+      src: speedrunsCover,
+      alt: {
+        fr: "L'accueil de Speedruns.fr : le slogan « Gotta go francophone ! », les chiffres clés du site et les chaînes en live.",
+        en: "The Speedruns.fr home page: the tagline “Gotta go francophone !”, the site's key figures and the channels currently live.",
+      },
+    },
+    brief: {
+      fr: {
+        problem:
+          "Les marathons, les runners et les lives francophones sont éparpillés entre Oengus, Horaro, speedrun.com, Twitch et Discord.",
+        action:
+          "J'ai cadré, dessiné et développé seul un annuaire qui importe ces informations et les relie entre elles.",
+        result:
+          "Un annuaire de 1 222 runners, 15 communautés et 95 événements dès l'ouverture.",
+        period: "Depuis janvier 2026 · en ligne depuis décembre 2026",
+        team: "Seul, avec des retours de runners et d'organisateurs",
+        tools:
+          "Ruby on Rails 8 (API), React et TypeScript, PostgreSQL, Solid Queue, RSpec, Vitest, GitHub Actions, Figma",
+      },
+      en: {
+        problem:
+          "French-speaking marathons, runners and live streams are scattered across Oengus, Horaro, speedrun.com, Twitch and Discord.",
+        action:
+          "I scoped, designed and built, on my own, a directory that imports this information and connects it.",
+        result:
+          "A directory of 1,222 runners, 15 communities and 95 events from day one.",
+        period: "Since January 2026 · live since December 2026",
+        team: "Solo, with feedback from runners and organisers",
+        tools:
+          "Ruby on Rails 8 (API), React and TypeScript, PostgreSQL, Solid Queue, RSpec, Vitest, GitHub Actions, Figma",
       },
     },
   },
