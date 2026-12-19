@@ -49,6 +49,59 @@ export interface CaseStudy {
 // caseDrafts.ts : aucune page ne l'importe, ils ne partent donc pas en ligne.
 export const cases: readonly CaseStudy[] = [
   {
+    // Ne montrer aucun nom ni classement d'animateurs : décrire la méthode.
+    slug: "ellii-recommandation-ateliers",
+    title: {
+      fr: "Ellii : recommander les ateliers à programmer à partir des données",
+      en: "Ellii: recommending which workshops to schedule from the data",
+    },
+    summary: {
+      fr: "Prévoir, avant de publier une séance, son risque d'annulation et le nombre de participants attendus, pour aider l'équipe à construire le planning : +38 % de réservations sur les premières semaines, hors effet de la refonte.",
+      en: "Predicting, before a session is published, its risk of cancellation and expected attendance, to help the team build the schedule: +38% bookings over the first weeks, excluding the effect of the redesign.",
+    },
+    tracks: ["produit", "dev"],
+    year: { fr: "2026", en: "2026" },
+    org: "Ellii",
+    tags: {
+      fr: ["Modèle de prévision", "Aide à la décision", "Ruby on Rails"],
+      en: ["Forecasting model", "Decision support", "Ruby on Rails"],
+    },
+    featured: true,
+    cover: {
+      src: elliiRecommandationCover,
+      alt: {
+        fr: "L'onglet Diagnostic de l'outil : pour chaque atelier, le risque d'annulation, les inscrits et présents attendus, le rythme récent et la tendance.",
+        en: "The tool's Diagnostic tab: for each workshop, the cancellation risk, expected sign-ups and attendees, recent pace and trend.",
+      },
+    },
+    brief: {
+      fr: {
+        problem:
+          "Une part importante des séances étaient annulées. Chaque annulation déçoit un senior, prive un animateur de sa séance et fait perdre du temps à l'équipe.",
+        action:
+          "J'ai analysé les données, conçu un modèle qui prévoit le risque d'annulation avant la publication, puis intégré l'outil dans l'application.",
+        result:
+          "+38 % de réservations sur les premières semaines de novembre 2026 par rapport à un an plus tôt, hors effet estimé de la refonte.",
+        period: "2026 · septembre → novembre",
+        team: "En autonomie, avec une revue du code par l'équipe technique",
+        tools:
+          "Ruby on Rails, Minitest, Turbo/Stimulus, PostgreSQL, Solid Cache, PostHog, Linear",
+      },
+      en: {
+        problem:
+          "A large share of sessions were being cancelled. Each cancellation disappoints a senior, costs an instructor their session and wastes the team's time.",
+        action:
+          "I analysed the data, designed a model that predicts the risk of cancellation before publication, then built the tool into the app.",
+        result:
+          "+38% bookings over the first weeks of November 2026 compared with a year earlier, excluding the estimated effect of the redesign.",
+        period: "2026 · September → November",
+        team: "Independently, with code review by the tech team",
+        tools:
+          "Ruby on Rails, Minitest, Turbo/Stimulus, PostgreSQL, Solid Cache, PostHog, Linear",
+      },
+    },
+  },
+  {
     // Fusion des anciens cas « tests avec 12 seniors » et « feature de la
     // refonte » : les tests ont servi à valider la refonte.
     slug: "ellii-refonte-tests-seniors",
@@ -101,59 +154,6 @@ export const cases: readonly CaseStudy[] = [
         team: "CTO, front-end developer",
         tools:
           "Ruby on Rails, RSpec, Hotwire (Turbo/Stimulus), ViewComponent, Tailwind, Figma, PostHog, Customer.io",
-      },
-    },
-  },
-  {
-    // Ne montrer aucun nom ni classement d'animateurs : décrire la méthode.
-    slug: "ellii-recommandation-ateliers",
-    title: {
-      fr: "Ellii : recommander les ateliers à programmer à partir des données",
-      en: "Ellii: recommending which workshops to schedule from the data",
-    },
-    summary: {
-      fr: "Prévoir, avant de publier une séance, son risque d'annulation et le nombre de participants attendus, pour aider l'équipe à construire le planning : +38 % de réservations sur les premières semaines, hors effet de la refonte.",
-      en: "Predicting, before a session is published, its risk of cancellation and expected attendance, to help the team build the schedule: +38% bookings over the first weeks, excluding the effect of the redesign.",
-    },
-    tracks: ["produit", "dev"],
-    year: { fr: "2026", en: "2026" },
-    org: "Ellii",
-    tags: {
-      fr: ["Modèle de prévision", "Aide à la décision", "Ruby on Rails"],
-      en: ["Forecasting model", "Decision support", "Ruby on Rails"],
-    },
-    featured: true,
-    cover: {
-      src: elliiRecommandationCover,
-      alt: {
-        fr: "L'onglet Diagnostic de l'outil : pour chaque atelier, le risque d'annulation, les inscrits et présents attendus, le rythme récent et la tendance.",
-        en: "The tool's Diagnostic tab: for each workshop, the cancellation risk, expected sign-ups and attendees, recent pace and trend.",
-      },
-    },
-    brief: {
-      fr: {
-        problem:
-          "Une part importante des séances étaient annulées. Chaque annulation déçoit un senior, prive un animateur de sa séance et fait perdre du temps à l'équipe.",
-        action:
-          "J'ai analysé les données, conçu un modèle qui prévoit le risque d'annulation avant la publication, puis intégré l'outil dans l'application.",
-        result:
-          "+38 % de réservations sur les premières semaines de novembre 2026 par rapport à un an plus tôt, hors effet estimé de la refonte.",
-        period: "2026 · septembre → novembre",
-        team: "En autonomie, avec une revue du code par l'équipe technique",
-        tools:
-          "Ruby on Rails, Minitest, Turbo/Stimulus, PostgreSQL, Solid Cache, PostHog, Linear",
-      },
-      en: {
-        problem:
-          "A large share of sessions were being cancelled. Each cancellation disappoints a senior, costs an instructor their session and wastes the team's time.",
-        action:
-          "I analysed the data, designed a model that predicts the risk of cancellation before publication, then built the tool into the app.",
-        result:
-          "+38% bookings over the first weeks of November 2026 compared with a year earlier, excluding the estimated effect of the redesign.",
-        period: "2026 · September → November",
-        team: "Independently, with code review by the tech team",
-        tools:
-          "Ruby on Rails, Minitest, Turbo/Stimulus, PostgreSQL, Solid Cache, PostHog, Linear",
       },
     },
   },
