@@ -6,17 +6,17 @@ import pageJeu from "../../../assets/cases/speedruns-fr/page-jeu.webp";
 
 ## The context
 
-The French-speaking speedrun scene brings together runners, communities and marathons streamed live. But the information is scattered: submissions are on Oengus, schedules on Horaro, records on speedrun.com, live streams on Twitch and Altstream, communities on Discord. None of these platforms answers the question “what's happening in French-speaking speedrunning right now?”.
+The French-speaking speedrun scene brings together runners, communities and marathons streamed live. But the information is scattered: submissions are on Oengus, schedules on Horaro, records on speedrun.com, live streams on Twitch and Altstream, communities on Discord. None of these platforms answers the question “what's happening in the French-speaking speedrun scene right now?”.
 
-Organisers run into this with every marathon: they have to find runners, know who runs which game and avoid another event's weekend. That is where the idea for the site came from, while preparing the marathons of [JPP Speedrun](/en/cases/jpp-speedrun), a community I co-founded.
+Organisers run into this with every marathon: they have to find runners, know who runs which game and avoid another event's weekend. The idea for the site came from there, while I was preparing the marathons of [JPP Speedrun](/en/cases/jpp-speedrun), a community I co-founded.
 
 ## The problem
 
-The same information is missing for 3 audiences:
+The same gap affects 3 audiences:
 
 - **Viewers** want to know which marathons are coming up and who is live.
 - **Runners** want to be visible and find where to submit their games.
-- **Organisers** want to recruit runners and announce their events without entering everything again.
+- **Organisers** want to recruit runners and announce their events without re-entering everything.
 
 The hard part isn't displaying data, it's connecting it: a runner goes by different names on different platforms, a game has several titles, a marathon can come from 2 sources. And an empty directory interests no one: the site needed content from day one.
 
@@ -70,13 +70,13 @@ The hard part isn't displaying data, it's connecting it: a runner goes by differ
     loading="lazy"
   />
   <figcaption>
-    A game's page: its runners, their records and its events.
+    A game page: its runners, their records and its events.
   </figcaption>
 </figure>
 
 ## What I would do differently
 
-- **Show my work to users sooner.** I should have had the mock-up tested by a few runners before building it, then opened a smaller version to a few organisers. Instead, I built a lot of admin tools first, and found some of the problems late.
+- **Show my work to users sooner.** I should have had the mock-up tested by a few runners before building the site, then opened a smaller version to a few organisers. Instead, I built a lot of admin tools first, and found some of the problems late.
 - **Set the branching model from the start.** A pull request opened on a feature branch was merged into an abandoned branch. I now work with a develop branch, a main branch for production and feature flags.
 
 ## Further reading
