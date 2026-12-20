@@ -9,6 +9,7 @@ import { site } from "~/content/site";
 import { speedrunActivities } from "~/content/speedrun";
 import { testimonialsFor } from "~/content/testimonials";
 import { i18nFor, LangProvider } from "~/i18n";
+import { pagePath } from "~/i18n/paths";
 import { LANGS } from "~/i18n/types";
 
 import type { Route } from "./+types/home";
@@ -102,11 +103,25 @@ describe("Home", () => {
     expect(hrefs).toContain(positionings.pm.cvHref.fr);
     // L'accueil reste centré sur le Product Management.
     expect(hrefs).not.toContain("/dev");
-    // Le lien vers les études de cas vise bien la section des cas.
-    const anchor = hrefs.find((href) => href.startsWith("#")) ?? "";
-    const target = document.getElementById(anchor.slice(1));
-    if (!target) throw new Error(`cible introuvable : ${anchor}`);
-    expect(target.querySelector('a[href^="/cas/"]')).not.toBeNull();
+  });
+
+  it("mène depuis l'introduction à la page de toutes les études de cas, dans chaque langue", () => {
+    for (const lang of LANGS) {
+      const Stub = createRoutesStub([{ path: "/", Component: Home }]);
+      const { unmount } = render(
+        <LangProvider value={lang}>
+          <Stub />
+        </LangProvider>,
+      );
+
+      const hero = screen.getByRole("heading", { level: 1 }).closest("section");
+      if (!hero) throw new Error("introduction introuvable");
+      const hrefs = within(hero)
+        .getAllByRole("link")
+        .map((link) => link.getAttribute("href"));
+      expect(hrefs, lang).toContain(pagePath(lang, "cases"));
+      unmount();
+    }
   });
 
   it("nomme les entreprises de mon parcours sous l'introduction, logos en décoration", () => {

@@ -116,7 +116,7 @@ export const fr = {
     title: "Un Product Manager qui comprend le code.",
     lede: "16 ans à concevoir des produits pour des publics très différents : joueurs mobiles chez Gameloft et Ubisoft, joueurs console et PC chez Don't Nod, puis seniors chez Ellii. J'écris les specs, je priorise avec l'équipe, je teste avec les utilisateurs et je suis les KPI. Chez Ubisoft, j'ai encadré 4 game designers ; chez Ellii, j'ai tenu un rôle hybride produit et tech, jusqu'au code en Ruby on Rails.",
     cvCta: "Télécharger mon CV",
-    casesCta: "Voir les études de cas produit",
+    casesCta: "Voir les études de cas",
     methodEyebrow: "Ma méthode",
     methodTitle: "Comprendre, prioriser, livrer, mesurer",
     method: [

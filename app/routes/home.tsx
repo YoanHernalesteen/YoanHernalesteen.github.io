@@ -80,12 +80,12 @@ export default function Home() {
             >
               {t.produit.cvCta}
             </a>
-            <a
-              href="#etudes-de-cas"
+            <Link
+              to={pagePath(lang, "cases")}
               className={heroButton.secondary("produit")}
             >
               {t.produit.casesCta}
-            </a>
+            </Link>
           </>
         }
       />
