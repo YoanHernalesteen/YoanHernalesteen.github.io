@@ -178,8 +178,8 @@ export const cases: readonly CaseStudy[] = [
     cover: {
       src: speedrunsCover,
       alt: {
-        fr: "L'accueil de Speedruns.fr : le slogan « Gotta go francophone ! », les chiffres clés du site et les chaînes en live.",
-        en: "The Speedruns.fr home page: the tagline “Gotta go francophone !”, the site's key figures and the channels currently live.",
+        fr: "La section « En live » de l'accueil de Speedruns.fr : un run d'Elden Ring en direct, à côté de la liste des chaînes en live.",
+        en: "The “En live” section of the Speedruns.fr home page: an Elden Ring run streaming live, next to the list of live channels.",
       },
     },
     brief: {
